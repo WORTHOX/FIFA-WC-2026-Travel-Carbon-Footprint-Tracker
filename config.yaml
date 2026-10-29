@@ -1,0 +1,67 @@
+# ============================================================
+# FIFA World Cup 2026 Carbon Tracker — Project Configuration
+# ============================================================
+# All scripts read this file so paths are never hardcoded.
+# To change a folder location, edit it here ONCE.
+# ============================================================
+
+# --- Folder Paths ---
+paths:
+  raw_data: "data/raw"
+  reference_data: "data/reference"
+  bronze_data: "data/bronze"
+  silver_data: "data/silver"
+  gold_data: "data/gold"
+  duckdb_file: "data/gold/fifa_wc2026.duckdb"
+
+# --- Dataset Download URLs ---
+datasets:
+  kaggle_results: "https://www.kaggle.com/datasets/martj42/international-football-results-from-1872-to-2017"
+  openflights_airports: "https://raw.githubusercontent.com/jpatokal/openflights/master/data/airports.dat"
+  openflights_routes: "https://raw.githubusercontent.com/jpatokal/openflights/master/data/routes.dat"
+  defra_factors: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025"
+  epa_factors: "https://www.epa.gov/climateleadership/ghg-emission-factors-hub"
+  fifa_schedule: "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/match-schedule-fixtures-results-teams-stadiums"
+
+# --- Tournament Parameters ---
+tournaments:
+  - year: 2010
+    host: "South Africa"
+    teams: 32
+    matches: 64
+    groups: 8
+  - year: 2014
+    host: "Brazil"
+    teams: 32
+    matches: 64
+    groups: 8
+  - year: 2018
+    host: "Russia"
+    teams: 32
+    matches: 64
+    groups: 8
+  - year: 2022
+    host: "Qatar"
+    teams: 32
+    matches: 64
+    groups: 8
+  - year: 2026
+    host: "USA, Canada, Mexico"
+    teams: 48
+    matches: 104
+    groups: 12
+
+# --- Hybrid Mode Switcher Thresholds ---
+mode_switcher:
+  ground_threshold_km: 150        # Below this = Ground Coach
+  short_haul_max_km: 1500         # Below this = Short-haul Air
+  medium_haul_max_km: 3500        # Below this = Medium-haul Air
+  road_tortuosity_factor: 1.20    # Road distance = Haversine × 1.20
+
+# --- Emission Factor Toggle ---
+emission_factors:
+  default_source: "DEFRA"         # Options: "DEFRA" or "EPA"
+  include_radiative_forcing: true # DEFRA includes 1.9× RF for aviation
+
+# --- Earth Radius for Haversine ---
+earth_radius_km: 6371

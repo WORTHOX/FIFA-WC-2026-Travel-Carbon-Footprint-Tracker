@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+*.pkl
+
+# Data (too large for git — download from source)
+data/raw/*.csv
+data/raw/*.dat
+data/bronze/*.parquet
+data/silver/*.parquet
+data/gold/*.parquet
+data/gold/*.duckdb
+data/bronze/provenance_log.csv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testing
+.pytest_cache/
+htmlcov/
+
+# Streamlit
+.streamlit/
+
+# Jupyter
+.ipynb_checkpoints/

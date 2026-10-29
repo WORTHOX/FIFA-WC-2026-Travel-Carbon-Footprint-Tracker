@@ -1,0 +1,59 @@
+venue_id,tournament_year,kaggle_city_name,stadium_name,city_clean,country,venue_lat,venue_lon,airport_iata,airport_lat,airport_lon,regional_hub,capacity
+SA01,2010,Johannesburg,FNB Stadium (Soccer City),Johannesburg,South Africa,-26.2328,27.9827,JNB,-26.1392,28.2460,Gauteng,94736
+SA02,2010,Johannesburg,Ellis Park Stadium,Johannesburg,South Africa,-26.1974,28.0634,JNB,-26.1392,28.2460,Gauteng,62567
+SA03,2010,Cape Town,Cape Town Stadium,Cape Town,South Africa,-33.9036,18.4117,CPT,-33.9649,18.6017,Western Cape,64100
+SA04,2010,Durban,Moses Mabhida Stadium,Durban,South Africa,-29.8285,31.0272,DUR,-29.6144,31.1197,KwaZulu-Natal,62760
+SA05,2010,Pretoria,Loftus Versfeld Stadium,Pretoria,South Africa,-25.7520,28.2228,JNB,-26.1392,28.2460,Gauteng,51762
+SA06,2010,Port Elizabeth,Nelson Mandela Bay Stadium,Port Elizabeth,South Africa,-33.9756,25.5958,PLZ,-33.9849,25.6173,Eastern Cape,48459
+SA07,2010,Bloemfontein,Free State Stadium,Bloemfontein,South Africa,-29.1176,26.2195,BFN,-29.0927,26.3024,Free State,48000
+SA08,2010,Polokwane,Peter Mokaba Stadium,Polokwane,South Africa,-23.9152,29.4588,PTG,-23.8451,29.4586,Limpopo,46000
+SA09,2010,Nelspruit,Mbombela Stadium,Nelspruit,South Africa,-25.4619,30.9291,MQP,-25.3832,31.1056,Mpumalanga,43589
+SA10,2010,Phokeng,Royal Bafokeng Stadium,Rustenburg,South Africa,-25.5705,27.1351,JNB,-26.1392,28.2460,North West,42000
+BR01,2014,Rio de Janeiro,Maracana,Rio de Janeiro,Brazil,-22.9121,-43.2302,GIG,-22.8090,-43.2436,Southeast,74738
+BR02,2014,Sao Paulo,Arena Corinthians,Sao Paulo,Brazil,-23.5454,-46.4742,GRU,-23.4356,-46.4731,Southeast,61606
+BR03,2014,Belo Horizonte,Mineirao,Belo Horizonte,Brazil,-19.8659,-43.9701,CNF,-19.6244,-43.9719,Southeast,58170
+BR04,2014,Brasilia,Estadio Nacional Mane Garrincha,Brasilia,Brazil,-15.7835,-47.8994,BSB,-15.8691,-47.9208,Central-West,68009
+BR05,2014,Fortaleza,Castelao,Fortaleza,Brazil,-3.8072,-38.5224,FOR,-3.7763,-38.5326,Northeast,63903
+BR06,2014,Salvador,Fonte Nova,Salvador,Brazil,-12.9788,-38.5044,SSA,-12.9086,-38.3225,Northeast,48747
+BR07,2014,Porto Alegre,Beira-Rio,Porto Alegre,Brazil,-30.0651,-51.2353,POA,-29.9944,-51.1714,South,51300
+BR08,2014,Sao Lourenco da Mata,Arena Pernambuco,Recife,Brazil,-8.0399,-35.0082,REC,-8.1265,-34.9236,Northeast,46154
+BR09,2014,Cuiaba,Arena Pantanal,Cuiaba,Brazil,-15.6034,-56.1214,CGB,-15.6529,-56.1167,Central-West,41112
+BR10,2014,Manaus,Arena Amazonia,Manaus,Brazil,-3.0833,-60.0281,MAO,-3.0386,-60.0497,North,40549
+BR11,2014,Natal,Arena das Dunas,Natal,Brazil,-5.8268,-35.2120,NAT,-5.7680,-35.3661,Northeast,42086
+BR12,2014,Curitiba,Arena da Baixada,Curitiba,Brazil,-25.4483,-49.2770,CWB,-25.5285,-49.1758,South,41456
+RU01,2018,Moscow,Luzhniki Stadium,Moscow,Russia,55.7156,37.5534,SVO,55.9726,37.4146,Central,81000
+RU02,2018,Moscow,Spartak Stadium,Moscow,Russia,55.8184,37.4401,SVO,55.9726,37.4146,Central,45360
+RU03,2018,Saint Petersburg,Saint Petersburg Stadium,Saint Petersburg,Russia,59.9725,30.2207,LED,59.8003,30.2625,Northwest,68134
+RU04,2018,Sochi,Fisht Olympic Stadium,Sochi,Russia,43.4021,39.9559,AER,43.4500,39.9566,Southern,47659
+RU05,2018,Kazan,Kazan Arena,Kazan,Russia,55.8205,49.1600,KZN,55.6062,49.2787,Volga,45379
+RU06,2018,Nizhny Novgorod,Nizhny Novgorod Stadium,Nizhny Novgorod,Russia,56.3376,43.9630,GOJ,56.2301,43.7840,Volga,44899
+RU07,2018,Samara,Samara Arena,Samara,Russia,53.2765,50.8063,KUF,53.5049,50.1643,Volga,44918
+RU08,2018,Volgograd,Volgograd Arena,Volgograd,Russia,48.7445,44.5502,VOG,48.7825,44.3455,Southern,45568
+RU09,2018,Rostov-on-Don,Rostov Arena,Rostov-on-Don,Russia,47.2089,39.7395,ROV,47.4939,39.9247,Southern,45000
+RU10,2018,Kaliningrad,Kaliningrad Stadium,Kaliningrad,Russia,54.7235,20.5342,KGD,54.8900,20.5926,Northwest,35212
+RU11,2018,Yekaterinburg,Ekaterinburg Arena,Yekaterinburg,Russia,56.8326,60.5726,SVX,56.7431,60.8027,Urals,35696
+RU12,2018,Saransk,Mordovia Arena,Saransk,Russia,54.1856,45.2038,SKX,54.1251,45.2123,Volga,44442
+QA01,2022,Lusail,Lusail Stadium,Lusail,Qatar,25.4175,51.4903,DOH,25.2731,51.6081,Doha Metro,80000
+QA02,2022,Al Khor,Al Bayt Stadium,Al Khor,Qatar,25.6527,51.4876,DOH,25.2731,51.6081,Doha Metro,60000
+QA03,2022,Doha,Stadium 974,Doha,Qatar,25.2884,51.5466,DOH,25.2731,51.6081,Doha Metro,40000
+QA04,2022,Doha,Al Thumama Stadium,Doha,Qatar,25.2364,51.4371,DOH,25.2731,51.6081,Doha Metro,40000
+QA05,2022,Al Rayyan,Khalifa International Stadium,Al Rayyan,Qatar,25.2631,51.4483,DOH,25.2731,51.6081,Doha Metro,40000
+QA06,2022,Al Rayyan,Education City Stadium,Al Rayyan,Qatar,25.3116,51.4245,DOH,25.2731,51.6081,Doha Metro,40000
+QA07,2022,Al Rayyan,Ahmad Bin Ali Stadium,Al Rayyan,Qatar,25.2143,51.4172,DOH,25.2731,51.6081,Doha Metro,40000
+QA08,2022,Al Wakrah,Al Janoub Stadium,Al Wakrah,Qatar,25.1573,51.6059,DOH,25.2731,51.6081,Doha Metro,40000
+US01,2026,Vancouver,BC Place,Vancouver,Canada,49.2768,-123.1116,YVR,49.1947,-123.1839,West Hub,54500
+US02,2026,Seattle,Lumen Field,Seattle,USA,47.5952,-122.3316,SEA,47.4490,-122.3088,West Hub,69000
+US03,2026,San Francisco Bay Area,Levis Stadium,Santa Clara,USA,37.4033,-121.9694,SFO,37.6213,-122.3790,West Hub,68500
+US04,2026,Los Angeles,SoFi Stadium,Inglewood,USA,33.9534,-118.3390,LAX,33.9425,-118.4081,West Hub,70240
+US05,2026,Guadalajara,Estadio Akron,Guadalajara,Mexico,20.6818,-103.4624,GDL,20.5218,-103.3113,Central Hub,49850
+US06,2026,Mexico City,Estadio Azteca,Mexico City,Mexico,19.3029,-99.1505,MEX,19.4363,-99.0721,Central Hub,87523
+US07,2026,Monterrey,Estadio BBVA,Monterrey,Mexico,25.6699,-100.2454,MTY,25.7785,-100.1069,Central Hub,53500
+US08,2026,Houston,NRG Stadium,Houston,USA,29.6848,-95.4107,IAH,29.9844,-95.3414,Central Hub,72220
+US09,2026,Dallas,AT&T Stadium,Arlington,USA,32.7473,-97.0945,DFW,32.8968,-97.0380,Central Hub,80000
+US10,2026,Kansas City,GEHA Field at Arrowhead Stadium,Kansas City,USA,39.0489,-94.4839,MCI,39.2976,-94.7139,Central Hub,76416
+US11,2026,Atlanta,Mercedes-Benz Stadium,Atlanta,USA,33.7554,-84.4010,ATL,33.6367,-84.4281,East Hub,71000
+US12,2026,Miami,Hard Rock Stadium,Miami Gardens,USA,25.9580,-80.2389,MIA,25.7959,-80.2870,East Hub,64767
+US13,2026,Toronto,BMO Field,Toronto,Canada,43.6332,-79.4186,YYZ,43.6772,-79.6306,East Hub,30000
+US14,2026,Boston,Gillette Stadium,Foxborough,USA,42.0909,-71.2643,BOS,42.3643,-71.0052,East Hub,65878
+US15,2026,Philadelphia,Lincoln Financial Field,Philadelphia,USA,39.9008,-75.1675,PHL,39.8721,-75.2411,East Hub,69176
+US16,2026,New York New Jersey,MetLife Stadium,East Rutherford,USA,40.8128,-74.0742,EWR,40.6925,-74.1687,East Hub,82500

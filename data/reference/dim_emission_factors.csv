@@ -1,0 +1,11 @@
+transport_mode,haul_class,defra_factor_kg_per_km,epa_factor_kg_per_km,defra_includes_rf,description,source_document
+Same_Venue,Same_Venue,0.0,0.0,N/A,No travel needed - same stadium,N/A
+Ground_Coach,Ground_Bus,1.12,0.89,No,Diesel team charter coach (2-bus delegation),DEFRA 2025 Table 8 / EPA GHG Hub
+Charter_Air,Short_Haul_Air,15.99,8.42,Yes (1.9x RF),Charter flight under 1500 km,DEFRA 2025 Table 6 / EPA GHG Hub
+Charter_Air,Medium_Haul_Air,19.59,10.31,Yes (1.9x RF),Charter flight 1500-3500 km,DEFRA 2025 Table 6 / EPA GHG Hub
+Charter_Air,Long_Haul_Air,37.01,19.48,Yes (1.9x RF),Charter flight over 3500 km,DEFRA 2025 Table 6 / EPA GHG Hub
+Commercial_Air,Short_Haul_Economy,0.156,0.133,Yes (1.9x RF),Economy class under 1500 km per passenger-km,DEFRA 2025 Table 6 / EPA GHG Hub
+Commercial_Air,Medium_Haul_Economy,0.101,0.091,Yes (1.9x RF),Economy class 1500-3500 km per passenger-km,DEFRA 2025 Table 6 / EPA GHG Hub
+Commercial_Air,Long_Haul_Economy,0.246,0.182,Yes (1.9x RF),Economy class over 3500 km per passenger-km,DEFRA 2025 Table 6 / EPA GHG Hub
+Intercity_Rail,Electric_Rail,0.028,0.041,No,Intercity electric train per passenger-km,DEFRA 2025 Table 10 / EPA GHG Hub
+Passenger_Car,Personal_Car,0.171,0.210,No,Average passenger car per vehicle-km (1.6 occupancy),DEFRA 2025 Table 9 / EPA GHG Hub

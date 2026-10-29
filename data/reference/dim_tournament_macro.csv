@@ -1,0 +1,6 @@
+tournament_year,host_country,teams,matches,total_ticketed_attendance,avg_attendance_per_match,international_fan_pct,domestic_air_fan_pct,domestic_road_fan_pct,grid_intensity_gco2_per_kwh,venue_infra_tco2e,benchmark_total_tco2e,source_notes
+2010,South Africa,32,64,3178856,49670,0.25,0.45,0.30,900,350000,2750000,FIFA Official Report 2010
+2014,Brazil,32,64,3429873,53592,0.30,0.50,0.20,82,500000,2720000,FIFA Official Report 2014
+2018,Russia,32,64,3031768,47371,0.28,0.48,0.24,328,280000,2160000,FIFA Official Report 2018
+2022,Qatar,32,64,3404052,53188,0.85,0.05,0.10,500,1200000,3630000,FIFA Official Report 2022 / Qatar CSR
+2026,"USA, Canada, Mexico",48,104,6000000,57692,0.35,0.52,0.13,380,238000,7800000,Greenly 2026 estimate / EPA grid data
