@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LLM Council Report — FIFA 2026 Venue Optimizer</title>
+<style>
+  :root{--bg:#f8f9fa;--card:#fff;--accent:#1a73e8;--accent2:#34a853;--warn:#ea4335;--border:#e1e4e8;--text:#24292e;--muted:#6a737d}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;padding:2rem}
+  h1{font-size:1.6rem;font-weight:700;margin-bottom:.25rem}
+  h2{font-size:1.1rem;font-weight:600;margin:1.5rem 0 .5rem;color:var(--accent)}
+  h3{font-size:.95rem;font-weight:600;margin:.75rem 0 .25rem}
+  .meta{color:var(--muted);font-size:.85rem;margin-bottom:2rem}
+  .question-box{background:#e8f0fe;border-left:4px solid var(--accent);border-radius:6px;padding:1rem 1.25rem;margin-bottom:2rem}
+  .verdict-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.5rem;margin-bottom:2rem;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+  .verdict-card h2{margin-top:0}
+  .agree-badge{background:#e6f4ea;color:#137333;border-radius:4px;padding:.15rem .5rem;font-size:.8rem;font-weight:600;display:inline-block;margin:.15rem}
+  .clash-badge{background:#fce8e6;color:#c5221f;border-radius:4px;padding:.15rem .5rem;font-size:.8rem;font-weight:600;display:inline-block;margin:.15rem}
+  .blind-badge{background:#fef7e0;color:#7b5800;border-radius:4px;padding:.15rem .5rem;font-size:.8rem;font-weight:600;display:inline-block;margin:.15rem}
+  .reco-box{background:#e6f4ea;border-left:4px solid var(--accent2);border-radius:6px;padding:1rem 1.25rem;margin-top:1rem}
+  .one-thing{background:#1a73e8;color:#fff;border-radius:8px;padding:1rem 1.25rem;margin-top:1rem;font-weight:600}
+  .advisor-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.75rem;margin-bottom:1.5rem}
+  .advisor-chip{border-radius:8px;padding:.5rem .75rem;font-size:.82rem}
+  .chip-contrarian{background:#fce8e6;border:1px solid #f5b7b1}
+  .chip-fp{background:#e8f0fe;border:1px solid #aecbfa}
+  .chip-expansionist{background:#e6f4ea;border:1px solid #a8d5b5}
+  .chip-outsider{background:#fef7e0;border:1px solid #fde293}
+  .chip-executor{background:#f3e8fd;border:1px solid #d7b5f9}
+  details{background:var(--card);border:1px solid var(--border);border-radius:8px;margin:.5rem 0}
+  summary{padding:.75rem 1rem;cursor:pointer;font-weight:600;font-size:.9rem;user-select:none;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"▶ ";font-size:.7rem;transition:.2s}
+  details[open] summary::before{content:"▼ "}
+  .advisor-body{padding:.75rem 1rem 1rem;border-top:1px solid var(--border);font-size:.88rem;line-height:1.65}
+  footer{color:var(--muted);font-size:.78rem;margin-top:3rem;text-align:center;border-top:1px solid var(--border);padding-top:1rem}
+  strong{color:var(--text)}
+  ul{margin:.5rem 0 .5rem 1.25rem}
+  li{margin:.2rem 0}
+  .alignment-table{width:100%;border-collapse:collapse;font-size:.85rem;margin:1rem 0}
+  .alignment-table th{background:#f1f3f4;padding:.4rem .6rem;text-align:left;border:1px solid var(--border)}
+  .alignment-table td{padding:.35rem .6rem;border:1px solid var(--border)}
+  .yes{color:#137333;font-weight:600}
+  .no{color:#c5221f}
+  .partial{color:#7b5800}
+</style>
+</head>
+<body>
+
+<h1>⚖️ LLM Council Report</h1>
+<div class="meta">FIFA 2026 Venue Allocation Optimizer · Counciled: 2026-11-22 · 5 Advisors · Full Protocol</div>
+
+<div class="question-box">
+  <strong>Council Question:</strong> What is the optimal approach to formulate and solve the FIFA 2026 venue allocation problem — CP-SAT (OR-Tools), greedy regional heuristic, or MIP? What constraints matter most? How should travel distance be modeled for teams with unknown knockout opponents?<br><br>
+  <strong>Context:</strong> 104 matches · 16 host cities · 3 regional clusters (East/Central/West) · Full 16×16 Haversine distance matrix · OR-Tools CP-SAT specified · Academic capstone project · Must run locally in &lt;30 min
+</div>
+
+<!-- CHAIRMAN VERDICT -->
+<div class="verdict-card">
+  <h2>🏛️ Chairman's Verdict</h2>
+
+  <h3>Where the Council Agrees</h3>
+  <span class="agree-badge">✓ Full CP-SAT</span>
+  <span class="agree-badge">✓ Pre-compute distance matrix as integers</span>
+  <span class="agree-badge">✓ MIP is unnecessary</span>
+  <span class="agree-badge">✓ Define travel as sequential team match distances</span>
+  <p style="margin-top:.75rem">All five advisors converge: <strong>MIP is dead on arrival</strong> — CP-SAT already does branch-and-bound with better propagation and symmetry-breaking. The 104×16 problem (1,664 binary variables) is small for CP-SAT; it will solve in minutes, not hours. All five also agree that total team travel distance (sum of sequential haversine between consecutive match cities per team) is the right objective function shape.</p>
+
+  <h3>Where the Council Clashes</h3>
+  <span class="clash-badge">⚡ Full CP-SAT vs. Greedy + CP-SAT</span>
+  <p style="margin-top:.5rem">The Executor and First Principles Thinker say go full CP-SAT with no pre-clustering — greedy pre-assignment encodes the answer into the method and invalidates optimality claims. The Outsider disagrees: greedy regional assignment is "obviously correct" (12 groups ÷ 3 clusters = 4 groups each) and the full model just rediscovers it, so use greedy + CP-SAT for explainability. <strong>Resolution:</strong> The First Principles argument wins for an academic paper — you cannot claim optimality if your method pre-constrains the search space. Full CP-SAT with group-stage cluster constraint enforced as a hard constraint (not a pre-assignment) is the defensible choice.</p>
+
+  <span class="clash-badge">⚡ Baseline definition</span>
+  <p style="margin-top:.5rem">The Contrarian says the objective function (minimize team travel) isn't what FIFA cares about. The Expansionist says build three baselines. The Executor says use the official FIFA 2026 published schedule. <strong>Resolution:</strong> Use a greedy regional cluster assignment as the baseline (clear, reproducible, documented) and frame it honestly as an internal comparison of "regional greedy" vs. "CP-SAT optimized" — not a claim about beating FIFA's actual schedule.</p>
+
+  <h3>Blind Spots the Council Caught</h3>
+  <span class="blind-badge">👁 Knockout round stochasticity</span>
+  <p style="margin-top:.5rem">The peer review identified the most critical miss: <strong>all five advisors ignored that knockout participants are determined by group stage results.</strong> The pre-tournament schedule has teams listed (this is a simulation), but the academic framing must state explicitly: "We model knockout travel using the pre-tournament projected bracket. This is a constrained scenario analysis, not a prediction of optimal venue assignments for all possible bracket outcomes." Without this disclaimer, reviewers will flag it.</p>
+
+  <span class="blind-badge">👁 Degenerate solutions without minimum-venue-spread constraint</span>
+  <p style="margin-top:.5rem">CP-SAT will happily assign all 6 group matches to the same single city (perfectly satisfying the "same cluster" constraint). You need a minimum 2-venue spread constraint per group, or a maximum matches-per-venue-per-day cap, to prevent this.</p>
+
+  <div class="reco-box">
+    <h3>✅ The Recommendation</h3>
+    <p><strong>Use full CP-SAT (Option 1) with these exact model decisions:</strong></p>
+    <ul>
+      <li>Decision variable: <code>venue[match_i] ∈ {city_indices}</code> — integer per match</li>
+      <li>Objective: minimize Σ dist_km[venue[a]][venue[b]] for each team's consecutive match pairs (pre-computed 16×16 integer matrix)</li>
+      <li>Hard constraints: (a) no two same-date matches at same venue, (b) group stage — all matches in same cluster (AllowedAssignments table), (c) knockout capacity floors (Final ≥ 70k, SF ≥ 68k, QF ≥ 65k), (d) rest/travel feasibility — if gap &lt; 4 days, same cluster required</li>
+      <li>Add minimum-spread constraint: each group must use ≥ 2 distinct venues</li>
+      <li>Baseline: greedy regional cluster (highest-capacity city per cluster) — documented and reproducible</li>
+      <li>Frame knockout assignments as "scenario analysis on pre-tournament bracket"</li>
+    </ul>
+  </div>
+
+  <div class="one-thing">
+    🎯 The One Thing to Do First: Pre-compute the 16×16 integer distance matrix, linearize the travel objective using AddElement over the flattened matrix, and add a minimum 2-venue-per-group spread constraint before running the solver.
+  </div>
+</div>
+
+<!-- ALIGNMENT TABLE -->
+<div class="verdict-card">
+  <h2>📊 Advisor Alignment</h2>
+  <table class="alignment-table">
+    <tr>
+      <th>Position</th>
+      <th>Contrarian</th>
+      <th>First Principles</th>
+      <th>Expansionist</th>
+      <th>Outsider</th>
+      <th>Executor</th>
+    </tr>
+    <tr>
+      <td>Full CP-SAT over greedy</td>
+      <td class="partial">Partial (validate runtime)</td>
+      <td class="yes">YES</td>
+      <td class="yes">YES</td>
+      <td class="no">NO (greedy+CP-SAT)</td>
+      <td class="yes">YES</td>
+    </tr>
+    <tr>
+      <td>MIP is unnecessary</td>
+      <td class="yes">YES</td>
+      <td class="yes">YES</td>
+      <td class="yes">YES</td>
+      <td class="yes">YES</td>
+      <td class="yes">YES</td>
+    </tr>
+    <tr>
+      <td>Pre-compute distance matrix</td>
+      <td class="partial">Implicit</td>
+      <td class="yes">YES (key insight)</td>
+      <td class="partial">Implicit</td>
+      <td class="partial">Implicit</td>
+      <td class="yes">YES</td>
+    </tr>
+    <tr>
+      <td>Knockout stochasticity is a problem</td>
+      <td class="yes">YES (flag it)</td>
+      <td class="no">Missed</td>
+      <td class="no">Missed</td>
+      <td class="no">Missed</td>
+      <td class="no">Missed</td>
+    </tr>
+    <tr>
+      <td>Multi-objective / Pareto</td>
+      <td class="no">No</td>
+      <td class="no">No</td>
+      <td class="yes">YES (expand it)</td>
+      <td class="no">No</td>
+      <td class="no">No</td>
+    </tr>
+  </table>
+</div>
+
+<!-- ADVISOR RESPONSES (collapsed) -->
+<h2 style="margin-bottom:.5rem">📋 Full Advisor Responses</h2>
+
+<details>
+  <summary class="chip-contrarian">🔴 The Contrarian</summary>
+  <div class="advisor-body">
+    <p>The framing of this problem has a buried assumption that invalidates the entire optimization: <strong>travel distance minimization is not the actual objective FIFA uses</strong>, and the constraints described are incomplete to the point of producing meaningless results.</p>
+    <p><strong>Fatal flaw #1:</strong> The objective function is wrong. FIFA's actual allocation decisions weight broadcast scheduling windows, host nation political commitments, stadium revenue tiers, and confederation equity — not raw team travel. An "optimized" solution that minimizes haversine distance may be objectively worse by every metric FIFA actually cares about.</p>
+    <p><strong>Fatal flaw #2:</strong> Group stage geographic consistency is underspecified. "Same 1-3 cities" — which 1-3? This constraint has exponential ambiguity. CP-SAT will find degenerate solutions (all matches in one city per group) that satisfy constraints but are logistically absurd.</p>
+    <p><strong>Fatal flaw #3:</strong> The 30-minute runtime claim is unvalidated. CP-SAT on 104 matches with rest-time constraints and a full distance matrix can blow past 30 minutes depending on branching. Option 2 (Greedy + CP-SAT for knockouts) may be the only option that actually terminates.</p>
+    <p><strong>Fatal flaw #4:</strong> "Knockout round teams are pre-determined" contradicts tournament reality. Frame it as a constrained scenario analysis, not optimization — reviewers will flag this as academically dishonest.</p>
+    <p>Fix the objective function first. Everything else is downstream of that.</p>
+  </div>
+</details>
+
+<details>
+  <summary class="chip-fp">🔵 The First Principles Thinker</summary>
+  <div class="advisor-body">
+    <p>You're not solving a scheduling problem. You're solving an <strong>assignment problem with a travel cost objective</strong> — and once you see that clearly, most of the complexity dissolves.</p>
+    <p>What you actually have: 104 matches, each needing exactly one venue assigned. A cost function: sum of team travel distances between consecutive matches. A set of feasibility constraints. That's a minimum-cost assignment problem. CP-SAT is the right hammer.</p>
+    <p><strong>The wrong assumption to kill:</strong> Option 2 (greedy cluster pre-assignment) encodes the answer into the method. If geographic clustering is optimal, CP-SAT will find it. If it isn't, you'll never know — fatal flaw for an academic comparison paper.</p>
+    <p><strong>The real bottleneck:</strong> travel cost linearization. Haversine is nonlinear. Pre-compute the full 16×16 distance matrix as integer constants (meters, rounded). Now your objective is purely linear over binary selection variables. CP-SAT handles this natively.</p>
+    <p><strong>Verdict:</strong> Full CP-SAT, no pre-clustering, pre-computed distance matrix as constants. Under 30 minutes, locally, without question.</p>
+  </div>
+</details>
+
+<details>
+  <summary class="chip-expansionist">🟢 The Expansionist</summary>
+  <div class="advisor-body">
+    <p>Everyone's debating CP-SAT vs. greedy vs. MIP like this is just an optimization problem. It's a <strong>multi-objective showcase in disguise</strong>, and you're underselling it badly.</p>
+    <p>Minimize travel distance is <em>one</em> objective. Simultaneously optimize for fan attendance likelihood, broadcast timezone spread, and stadium revenue maximization and you have a Pareto frontier, not a single solution. That's publishable. CP-SAT handles multi-objective natively via weighted scalarization.</p>
+    <p>The 104-match problem with 16 venues is <em>small</em> for CP-SAT — it'll solve in minutes. Use that headroom for a <strong>sensitivity analysis</strong>: how does the optimal assignment shift as you weight fan proximity vs. travel distance?</p>
+    <p>Build three baselines — random assignment, regional greedy, and the FIFA actual 2026 schedule (it's public). Your % reduction against the <em>real</em> FIFA schedule is the credible headline number.</p>
+    <p>Package this as a generalizable <strong>tournament venue optimizer</strong> framework — FIFA 2030 has six host countries. Someone will need this.</p>
+  </div>
+</details>
+
+<details>
+  <summary class="chip-outsider">🟡 The Outsider</summary>
+  <div class="advisor-body">
+    <p><strong>You already know the answer.</strong> "12 groups, 3 regional clusters" — that's 4 groups per cluster. The geographic assignment is essentially solved by the problem's own structure. Acknowledge this or the "optimization" looks trivially obvious.</p>
+    <p><strong>The objective function is doing hidden work.</strong> "Minimize total team travel distance" — but whose travel? All 48 teams equally? A team flying coast-to-coast once looks the same as a team doing it six times. Specify this clearly or the comparison is meaningless.</p>
+    <p><strong>Option 2 (Greedy + CP-SAT) is the right answer</strong>, but for a different reason than listed: it's the only one you can actually debug in &lt;30 min on a laptop and explain to reviewers. For a capstone, explainability beats optimality.</p>
+    <p><strong>Concrete recommendation:</strong> Use Option 2. Assign groups to clusters (it's obvious). Run CP-SAT only on intra-cluster city assignment and knockout rounds. Define travel distance as sum of each team's sequential match-to-match distances. Defensible and auditable.</p>
+  </div>
+</details>
+
+<details>
+  <summary class="chip-executor">🟣 The Executor</summary>
+  <div class="advisor-body">
+    <p><strong>Option 1. Full CP-SAT. Do it now.</strong></p>
+    <p>You have 104 matches, 16 venues, and a fixed schedule. That's not a large problem — CP-SAT handles millions of variables. This isn't a case where you need a heuristic warm-start.</p>
+    <ul>
+      <li><strong>Data layer:</strong> Build 16×16 Haversine distance matrix, load 104 matches, map each team's sequence.</li>
+      <li><strong>Decision variables:</strong> x[match][venue] binary — 104 × 16 = 1,664 variables. Trivial.</li>
+      <li><strong>Hard constraints:</strong> One match per venue per timeslot; min rest/travel time; knockout capacity filter; group stage co-location.</li>
+      <li><strong>Objective:</strong> Minimize sum of travel distances. Pre-compute team travel cost per venue, wire into Minimize().</li>
+      <li><strong>Baseline:</strong> Run actual FIFA 2026 published schedule through same distance calculator.</li>
+    </ul>
+    <p>Timeline: model in a day, tuning in another. Don't touch greedy — you'll spend more time justifying the heuristic in your paper. Ship Option 1.</p>
+  </div>
+</details>
+
+<!-- PEER REVIEW -->
+<details>
+  <summary style="background:#f1f3f4">🔍 Peer Review Highlights &amp; Blind Spots</summary>
+  <div class="advisor-body">
+    <h3>Strongest Response: First Principles Thinker (B)</h3>
+    <p>Correctly reframes the problem as a minimum-cost assignment, identifies the critical technical move (pre-computing 16×16 distance matrix as integer constants to linearize Haversine), and gives a principled reason to reject pre-clustering: it encodes the answer into the method and invalidates optimality claims.</p>
+
+    <h3>Biggest Blind Spot: The Executor (E)</h3>
+    <p>Confident and actionable but glosses over the hardest part: linearizing team travel cost. "Pre-compute team travel cost per venue assignment, wire into Minimize()" hides a dependency chain — you can't compute team travel until you know venue assignments, which are your decision variables. This circularity is exactly where naive CP-SAT models break.</p>
+
+    <h3>What All Five Missed</h3>
+    <p><strong>Qualification uncertainty in the knockout stage.</strong> All five treat team-to-match assignment as fixed. In reality, knockout participants are determined by group stage results. Any model that pre-assigns travel costs to knockout matches is optimizing over a distribution of possible team combinations, not a deterministic schedule. Requires explicit scenario assumptions.</p>
+  </div>
+</details>
+
+<footer>
+  LLM Council · FIFA 2026 Venue Allocation Optimizer · Generated 2026-11-22 · 5 advisors · Full protocol with peer review
+</footer>
+
+</body>
+</html>

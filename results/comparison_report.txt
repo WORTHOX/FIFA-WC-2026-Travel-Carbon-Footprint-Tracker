@@ -1,0 +1,46 @@
+
+=== FIFA 2026 VENUE OPTIMIZATION REPORT ===
+Generated: 2026-11-22 16:40:55
+Solver status: FEASIBLE
+Solve time: 180.1s
+Solver objective: 56,395 km
+
+BASELINE (Greedy Regional Cluster Assignment):
+  Total team travel:       140,031 km
+  CO2e emissions:            201.1 tonnes
+
+OPTIMIZED (CP-SAT Full Model):
+  Total team travel:        56,395 km
+  CO2e emissions:             54.4 tonnes
+
+REDUCTION:
+  Travel distance:          83,636 km  (59.7%)
+  CO2e emissions:            146.7 tonnes  (73.0%)
+
+TOP 10 TEAM IMPROVEMENTS:
+       team  baseline_km  optimized_km  pct_reduction
+  Argentina        13975           752           94.6
+Switzerland        11188             0          100.0
+      Spain         9730           376           96.1
+     France        10423          2499           76.0
+        USA         6623          1496           77.4
+    Morocco         8382          3638           56.6
+    England         7160          2665           62.8
+     Norway         7070          2940           58.4
+   Paraguay         4289           376           91.2
+    Senegal         3855           274           92.9
+
+VENUE ASSIGNMENT SUMMARY (Optimized):
+optimized_city
+Dallas                    31
+Houston                   24
+Philadelphia               9
+New York / New Jersey      8
+Seattle                    7
+Kansas City                6
+San Francisco Bay Area     6
+Vancouver                  6
+Los Angeles                3
+Monterrey                  2
+Boston                     1
+Toronto                    1

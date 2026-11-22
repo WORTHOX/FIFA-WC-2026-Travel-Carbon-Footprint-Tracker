@@ -1,0 +1,105 @@
+match_index,match_date,round,group,team1,team2,optimized_city,baseline_city,cluster,capacity
+0,2026-06-11,Matchday 1,Group A,Mexico,South Africa,Los Angeles,Mexico City,West,70492
+1,2026-06-11,Matchday 1,Group A,South Korea,Czech Republic,San Francisco Bay Area,Mexico City,West,68827
+2,2026-06-12,Matchday 2,Group B,Canada,Bosnia & Herzegovina,Dallas,New York / New Jersey,Central,70649
+3,2026-06-12,Matchday 2,Group D,USA,Paraguay,Houston,Los Angeles,Central,68777
+4,2026-06-13,Matchday 3,Group B,Qatar,Switzerland,Dallas,New York / New Jersey,Central,70649
+5,2026-06-13,Matchday 3,Group D,Australia,Turkey,Houston,Los Angeles,Central,68777
+6,2026-06-13,Matchday 3,Group C,Brazil,Morocco,Vancouver,New York / New Jersey,West,52497
+7,2026-06-13,Matchday 3,Group C,Haiti,Scotland,Seattle,New York / New Jersey,West,66925
+8,2026-06-14,Matchday 4,Group F,Sweden,Tunisia,Vancouver,New York / New Jersey,West,52497
+9,2026-06-14,Matchday 4,Group F,Netherlands,Japan,Seattle,New York / New Jersey,West,66925
+10,2026-06-14,Matchday 4,Group E,Ivory Coast,Ecuador,Dallas,Mexico City,Central,70649
+11,2026-06-14,Matchday 4,Group E,Germany,Curaçao,Houston,Mexico City,Central,68777
+12,2026-06-15,Matchday 5,Group G,Iran,New Zealand,New York / New Jersey,Los Angeles,East,80663
+13,2026-06-15,Matchday 5,Group G,Belgium,Egypt,Philadelphia,Los Angeles,East,68324
+14,2026-06-15,Matchday 5,Group H,Saudi Arabia,Uruguay,Dallas,Mexico City,Central,70649
+15,2026-06-15,Matchday 5,Group H,Spain,Cape Verde,Houston,Mexico City,Central,68777
+16,2026-06-16,Matchday 6,Group I,Iraq,Norway,New York / New Jersey,New York / New Jersey,East,80663
+17,2026-06-16,Matchday 6,Group I,France,Senegal,Philadelphia,New York / New Jersey,East,68324
+18,2026-06-16,Matchday 6,Group J,Austria,Jordan,Houston,Los Angeles,Central,68777
+19,2026-06-16,Matchday 6,Group J,Argentina,Algeria,Dallas,Los Angeles,Central,70649
+20,2026-06-17,Matchday 7,Group K,Portugal,DR Congo,Houston,Mexico City,Central,68777
+21,2026-06-17,Matchday 7,Group K,Uzbekistan,Colombia,Dallas,Mexico City,Central,70649
+22,2026-06-17,Matchday 7,Group L,Ghana,Panama,Philadelphia,New York / New Jersey,East,68324
+23,2026-06-17,Matchday 7,Group L,England,Croatia,New York / New Jersey,New York / New Jersey,East,80663
+24,2026-06-18,Matchday 8,Group A,Czech Republic,South Africa,Los Angeles,Mexico City,West,70492
+25,2026-06-18,Matchday 8,Group A,Mexico,South Korea,San Francisco Bay Area,Mexico City,West,68827
+26,2026-06-18,Matchday 8,Group B,Canada,Qatar,Houston,New York / New Jersey,Central,68777
+27,2026-06-18,Matchday 8,Group B,Switzerland,Bosnia & Herzegovina,Dallas,New York / New Jersey,Central,70649
+28,2026-06-19,Matchday 9,Group C,Brazil,Haiti,Seattle,New York / New Jersey,West,66925
+29,2026-06-19,Matchday 9,Group D,Turkey,Paraguay,Dallas,Los Angeles,Central,70649
+30,2026-06-19,Matchday 9,Group D,USA,Australia,Houston,Los Angeles,Central,68777
+31,2026-06-19,Matchday 9,Group C,Scotland,Morocco,Vancouver,New York / New Jersey,West,52497
+32,2026-06-20,Matchday 10,Group E,Ecuador,Curaçao,Houston,Mexico City,Central,68777
+33,2026-06-20,Matchday 10,Group E,Germany,Ivory Coast,Dallas,Mexico City,Central,70649
+34,2026-06-20,Matchday 10,Group F,Netherlands,Sweden,Vancouver,New York / New Jersey,West,52497
+35,2026-06-20,Matchday 10,Group F,Tunisia,Japan,Seattle,New York / New Jersey,West,66925
+36,2026-06-21,Matchday 11,Group H,Uruguay,Cape Verde,Dallas,Mexico City,Central,70649
+37,2026-06-21,Matchday 11,Group G,Belgium,Iran,New York / New Jersey,Los Angeles,East,80663
+38,2026-06-21,Matchday 11,Group G,New Zealand,Egypt,Philadelphia,Los Angeles,East,68324
+39,2026-06-21,Matchday 11,Group H,Spain,Saudi Arabia,Houston,Mexico City,Central,68777
+40,2026-06-22,Matchday 12,Group J,Argentina,Austria,Houston,Los Angeles,Central,68777
+41,2026-06-22,Matchday 12,Group I,France,Iraq,Philadelphia,New York / New Jersey,East,68324
+42,2026-06-22,Matchday 12,Group J,Jordan,Algeria,Dallas,Los Angeles,Central,70649
+43,2026-06-22,Matchday 12,Group I,Norway,Senegal,New York / New Jersey,New York / New Jersey,East,80663
+44,2026-06-23,Matchday 13,Group K,Portugal,Uzbekistan,Houston,Mexico City,Central,68777
+45,2026-06-23,Matchday 13,Group L,Panama,Croatia,Philadelphia,New York / New Jersey,East,68324
+46,2026-06-23,Matchday 13,Group L,England,Ghana,New York / New Jersey,New York / New Jersey,East,80663
+47,2026-06-23,Matchday 13,Group K,Colombia,DR Congo,Dallas,Mexico City,Central,70649
+48,2026-06-24,Matchday 14,Group A,South Africa,South Korea,San Francisco Bay Area,Mexico City,West,68827
+49,2026-06-24,Matchday 14,Group C,Scotland,Brazil,Seattle,New York / New Jersey,West,66925
+50,2026-06-24,Matchday 14,Group C,Morocco,Haiti,Vancouver,New York / New Jersey,West,52497
+51,2026-06-24,Matchday 14,Group B,Switzerland,Canada,Dallas,New York / New Jersey,Central,70649
+52,2026-06-24,Matchday 14,Group B,Bosnia & Herzegovina,Qatar,Houston,New York / New Jersey,Central,68777
+53,2026-06-24,Matchday 14,Group A,Czech Republic,Mexico,Los Angeles,Mexico City,West,70492
+54,2026-06-25,Matchday 15,Group E,Curaçao,Ivory Coast,Kansas City,Mexico City,Central,69045
+55,2026-06-25,Matchday 15,Group D,Paraguay,Australia,Dallas,Los Angeles,Central,70649
+56,2026-06-25,Matchday 15,Group D,Turkey,USA,Monterrey,Los Angeles,Central,51243
+57,2026-06-25,Matchday 15,Group E,Ecuador,Germany,Houston,Mexico City,Central,68777
+58,2026-06-25,Matchday 15,Group F,Japan,Sweden,Seattle,New York / New Jersey,West,66925
+59,2026-06-25,Matchday 15,Group F,Tunisia,Netherlands,Vancouver,New York / New Jersey,West,52497
+60,2026-06-26,Matchday 16,Group G,Egypt,Iran,Boston,Los Angeles,East,64146
+61,2026-06-26,Matchday 16,Group G,New Zealand,Belgium,New York / New Jersey,Los Angeles,East,80663
+62,2026-06-26,Matchday 16,Group I,Senegal,Iraq,Philadelphia,New York / New Jersey,East,68324
+63,2026-06-26,Matchday 16,Group I,Norway,France,Toronto,New York / New Jersey,East,43036
+64,2026-06-26,Matchday 16,Group H,Uruguay,Spain,Houston,Mexico City,Central,68777
+65,2026-06-26,Matchday 16,Group H,Cape Verde,Saudi Arabia,Dallas,Mexico City,Central,70649
+66,2026-06-27,Matchday 17,Group K,Colombia,Portugal,Kansas City,Mexico City,Central,69045
+67,2026-06-27,Matchday 17,Group K,DR Congo,Uzbekistan,Monterrey,Mexico City,Central,51243
+68,2026-06-27,Matchday 17,Group L,Panama,England,New York / New Jersey,New York / New Jersey,East,80663
+69,2026-06-27,Matchday 17,Group L,Croatia,Ghana,Philadelphia,New York / New Jersey,East,68324
+70,2026-06-27,Matchday 17,Group J,Jordan,Argentina,Houston,Los Angeles,Central,68777
+71,2026-06-27,Matchday 17,Group J,Algeria,Austria,Dallas,Los Angeles,Central,70649
+72,2026-06-28,Round of 32,,South Africa,Canada,San Francisco Bay Area,Mexico City,West,68827
+73,2026-06-29,Round of 32,,Brazil,Japan,Seattle,New York / New Jersey,West,66925
+74,2026-06-29,Round of 32,,Germany,Paraguay,Dallas,Dallas,Central,70649
+75,2026-06-29,Round of 32,,Netherlands,Morocco,San Francisco Bay Area,Los Angeles,West,68827
+76,2026-06-30,Round of 32,,France,Sweden,Dallas,Kansas City,Central,70649
+77,2026-06-30,Round of 32,,Ivory Coast,Norway,Kansas City,San Francisco Bay Area,Central,69045
+78,2026-06-30,Round of 32,,Mexico,Ecuador,Houston,Houston,Central,68777
+79,2026-07-01,Round of 32,,England,DR Congo,Houston,Philadelphia,Central,68777
+80,2026-07-01,Round of 32,,USA,Bosnia & Herzegovina,Dallas,Atlanta,Central,70649
+81,2026-07-01,Round of 32,,Belgium,Senegal,Philadelphia,Seattle,East,68324
+82,2026-07-02,Round of 32,,Portugal,Croatia,Kansas City,Miami,Central,69045
+83,2026-07-02,Round of 32,,Spain,Austria,Houston,Boston,Central,68777
+84,2026-07-02,Round of 32,,Switzerland,Algeria,Dallas,Mexico City,Central,70649
+85,2026-07-03,Round of 32,,Argentina,Cape Verde,Houston,New York / New Jersey,Central,68777
+86,2026-07-03,Round of 32,,Colombia,Ghana,Kansas City,Dallas,Central,69045
+87,2026-07-03,Round of 32,,Australia,Egypt,Dallas,Los Angeles,Central,70649
+88,2026-07-04,Round of 16,,Canada,Morocco,San Francisco Bay Area,Kansas City,West,68827
+89,2026-07-04,Round of 16,,Paraguay,France,Dallas,San Francisco Bay Area,Central,70649
+90,2026-07-05,Round of 16,,Brazil,Norway,Kansas City,Houston,Central,69045
+91,2026-07-05,Round of 16,,Mexico,England,Houston,Philadelphia,Central,68777
+92,2026-07-06,Round of 16,,Portugal,Spain,Houston,Atlanta,Central,68777
+93,2026-07-06,Round of 16,,USA,Belgium,Dallas,Seattle,Central,70649
+94,2026-07-07,Round of 16,,Argentina,Egypt,Houston,Miami,Central,68777
+95,2026-07-07,Round of 16,,Switzerland,Colombia,Dallas,Boston,Central,70649
+96,2026-07-09,Quarter-final,,France,Morocco,Dallas,Mexico City,Central,70649
+97,2026-07-10,Quarter-final,,Spain,Belgium,Dallas,New York / New Jersey,Central,70649
+98,2026-07-11,Quarter-final,,Norway,England,Houston,Dallas,Central,68777
+99,2026-07-11,Quarter-final,,Argentina,Switzerland,Dallas,Los Angeles,Central,70649
+100,2026-07-14,Semi-final,,France,Spain,Dallas,Kansas City,Central,70649
+101,2026-07-15,Semi-final,,England,Argentina,Dallas,San Francisco Bay Area,Central,70649
+102,2026-07-18,Match for third place,,France,England,Dallas,Houston,Central,70649
+103,2026-07-19,Final,,Spain,Argentina,Dallas,Philadelphia,Central,70649
