@@ -1,3 +1,5 @@
+ARCHIVED 2026-11-22 DISTANCE EXPERIMENT
+The tonne values below were printed with an incorrect kg conversion and an extra delegation multiplier. Use the schedule_optimizer outputs for the current model.
 
 === FIFA 2026 VENUE OPTIMIZATION REPORT ===
 Generated: 2026-11-22 16:40:55

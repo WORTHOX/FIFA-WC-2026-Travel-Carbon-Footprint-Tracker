@@ -1,0 +1,14 @@
+source_id,name,publisher,url,date,verification_tier
+SRC-01,FIFA 2026 Team Base Camps Official Announcement,FIFA Inside,https://inside.fifa.com/organisation/media-releases/world-cup-2026-team-base-camps-tbc-48-nations-usa-mexico-canada,2026-05-25,PRIMARY_AUTHORITATIVE
+SRC-02,FIFA World Cup 2026 by the Numbers - Fan Experience,FIFA Inside,https://inside.fifa.com/en/tournament-organisation/fifa-world-cup-2026-by-the-numbers/fan-experience,2026-07-20,PRIMARY_AUTHORITATIVE
+SRC-03,FIFA World Cup 2026 Official Match Schedule (PDF),FIFA,https://digitalhub.fifa.com/m/17d0910f54546522/original/FWC26-Match-Schedule_English.pdf,2024-02-04,PRIMARY_AUTHORITATIVE
+SRC-04,FIFA World Cup 2026 Host Cities Announcement,FIFA,https://inside.fifa.com/tournament-organisation/host-cities-2026,2022-06-16,PRIMARY_AUTHORITATIVE
+SRC-05,Fjelstul World Cup Matches Database (1930-2022),Joshua C. Fjelstul / Dataverse,https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/20QZ3T,2023-01-01,CURATED_HISTORICAL_RESEARCH
+SRC-06,International Football Results from 1872 to 2024,Mart Jürisoo / Kaggle,https://www.kaggle.com/datasets/martj42/international-football-results-from-1872-to-2017,2024-07-01,SECONDARY_COMMUNITY
+SRC-07,OpenFlights Global Airport Database,OpenFlights.org,https://openflights.org/data.html,2024-01-01,PRIMARY_AUTHORITATIVE_TRANSIT
+SRC-08,UK DESNZ Government GHG Conversion Factors 2025,UK Department for Energy Security and Net Zero,https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025,2025-06-05,PRIMARY_GOVERNMENT_ENVIRONMENTAL
+SRC-09,US EPA GHG Emission Factors Hub 2025,US Environmental Protection Agency,https://www.epa.gov/climateleadership/ghg-emission-factors-hub,2025-04-15,PRIMARY_GOVERNMENT_ENVIRONMENTAL
+SRC-10,Green Goal 2006 Legacy Report,Öko-Institut e.V. & BMU,https://www.oeko.de/oekodoc/292/2006-011-en.pdf,2006-12-01,LEGACY_TOURNAMENT_AUDIT
+SRC-11,2010 FIFA World Cup South Africa Carbon Footprint Report,Econ Pöyry & DEAT,https://www.dffe.gov.za/sites/default/files/docs/carbonfootprint_report.pdf,2009-06-01,LEGACY_TOURNAMENT_AUDIT
+SRC-12,FIFA World Cup 2014 Carbon Footprint Report,FIFA & Ernst & Young Brazil,https://digitalhub.fifa.com/m/17d0910f54546522/original/fifa-world-cup-2014-carbon-footprint-report.pdf,2014-06-01,LEGACY_TOURNAMENT_AUDIT
+SRC-13,OWID / Ember Global Electricity Carbon Intensity 2024,Our World in Data & Ember Energy,https://ourworldindata.org/grapher/carbon-intensity-electricity,2024-10-01,ENERGY_RESEARCH_BENCHMARK

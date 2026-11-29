@@ -1,0 +1,41 @@
+{
+  "tournament_edition": 2026,
+  "teams_count": 48,
+  "groups_count": 12,
+  "teams_per_group": 4,
+  "group_stage_matches": 72,
+  "knockout_stage_matches": 32,
+  "total_tournament_matches": 104,
+  "knockout_progression": "Top 2 from each of 12 groups (24 teams) plus 8 best 3rd-place teams advance to Round of 32",
+  "regional_clusters": {
+    "West": [
+      "Vancouver",
+      "Seattle",
+      "San Francisco Bay Area",
+      "Los Angeles"
+    ],
+    "Central": [
+      "Guadalajara",
+      "Mexico City",
+      "Monterrey",
+      "Houston",
+      "Dallas",
+      "Kansas City"
+    ],
+    "East": [
+      "Atlanta",
+      "Miami",
+      "Boston",
+      "New York New Jersey",
+      "Philadelphia",
+      "Toronto"
+    ]
+  },
+  "minimum_rest_days_between_matches": 3,
+  "stadium_count": 16,
+  "host_countries": [
+    "United States",
+    "Mexico",
+    "Canada"
+  ]
+}

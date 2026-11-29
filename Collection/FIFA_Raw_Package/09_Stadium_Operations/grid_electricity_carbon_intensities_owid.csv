@@ -1,0 +1,4 @@
+country,iso_code,grid_carbon_intensity_g_co2e_kwh,year,source,classification
+United States,USA,372.5,2024,OWID / Ember Global Electricity Review,PROXY_BENCHMARK
+Canada,CAN,120.4,2024,OWID / Ember Global Electricity Review,PROXY_BENCHMARK
+Mexico,MEX,435.8,2024,OWID / Ember Global Electricity Review,PROXY_BENCHMARK

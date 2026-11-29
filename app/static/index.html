@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIFA Carbon Optimizer &amp; Host Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+    <style>
+        :root {
+            --bg-ground:       #000000;
+            --bg-surface:      #121419;
+            --border-line:     #23262e;
+            --border-faint:    rgba(255, 255, 255, 0.08);
+
+            --text-primary:    #f5f2eb;
+            --text-bright:     #ffffff;
+            --text-muted:      #c2bdb4;
+            --text-faint:      #8f8a81;
+
+            --accent-blue:     #4285f4;
+            --accent-cyan:     #4cc9f0;
+            --accent-green:    #4ade80;
+            --accent-gold:     #ffb020;
+            --accent-red:      #ea4335;
+
+            --font-ui:         'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --font-mono:       'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+
+            --sidebar-w:       244px;
+            --radius:          4px;
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-ground);
+            color: var(--text-primary);
+            font-family: var(--font-ui);
+            font-size: 16px;
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+        }
+
+        /* ── Clean Left Navigation Rail (no cards, no inner descriptions) ── */
+        .side-nav {
+            width: var(--sidebar-w);
+            flex-shrink: 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            z-index: 1000;
+            background: var(--bg-ground);
+            border-right: 1px solid var(--border-line);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 28px 18px;
+        }
+
+        .brand-block {
+            padding-bottom: 18px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid var(--border-line);
+        }
+
+        .brand-title {
+            font-family: var(--font-mono);
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            color: var(--text-bright);
+        }
+
+        .brand-subtitle {
+            margin-top: 4px;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        .nav-label {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-faint);
+            margin-bottom: 10px;
+            padding-left: 10px;
+        }
+
+        .nav-list {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .nav-item-btn {
+            width: 100%;
+            text-align: left;
+            padding: 11px 12px;
+            background: transparent;
+            border: none;
+            border-left: 2px solid transparent;
+            color: var(--text-muted);
+            font-family: var(--font-ui);
+            font-size: 0.98rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: color 120ms ease, border-color 120ms ease;
+        }
+
+        .nav-item-btn:hover { color: var(--text-bright); }
+
+        .nav-item-btn.active {
+            color: var(--text-bright);
+            border-left-color: var(--accent-cyan);
+        }
+
+        .side-note {
+            border-top: 1px solid var(--border-line);
+            padding-top: 14px;
+            font-size: 0.82rem;
+            color: var(--text-faint);
+            line-height: 1.45;
+        }
+
+        /* ── Main Open Workspace ── */
+        .workspace {
+            margin-left: var(--sidebar-w);
+            flex: 1;
+            min-width: 0;
+            padding: 30px 40px 64px;
+            max-width: 1520px;
+        }
+
+        .model-page { display: none; }
+        .model-page.active { display: block; }
+
+        .page-header {
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border-line);
+        }
+
+        .page-eyebrow {
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent-cyan);
+            margin-bottom: 6px;
+        }
+
+        .page-title {
+            font-size: clamp(1.75rem, 2.4vw, 2.25rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            color: var(--text-bright);
+            margin-bottom: 8px;
+        }
+
+        .page-subtitle {
+            color: var(--text-muted);
+            font-size: 1.02rem;
+            max-width: 840px;
+        }
+
+        /* ── Open Controls Row ── */
+        .control-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 18px;
+            padding: 18px 0;
+            border-bottom: 1px solid var(--border-line);
+        }
+
+        .control-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            gap: 14px;
+        }
+
+        .field-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .input-label {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .select-input {
+            background: var(--bg-surface);
+            color: var(--text-bright);
+            border: 1px solid var(--border-line);
+            border-radius: var(--radius);
+            padding: 0 12px;
+            height: 40px;
+            font-family: var(--font-ui);
+            font-size: 0.94rem;
+            font-weight: 500;
+        }
+
+        .range-input {
+            accent-color: var(--accent-cyan);
+            height: 36px;
+            cursor: pointer;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            height: 40px;
+            padding: 0 16px;
+            border-radius: var(--radius);
+            font-family: var(--font-ui);
+            font-size: 0.92rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: 1px solid var(--border-line);
+            background: transparent;
+            color: var(--text-primary);
+            transition: border-color 120ms ease, color 120ms ease, background 120ms ease;
+        }
+
+        .btn-primary {
+            background: var(--accent-blue);
+            border-color: var(--accent-blue);
+            color: #ffffff;
+        }
+        .btn-primary:hover { background: #3b78e7; }
+
+        .btn-surface:hover {
+            border-color: var(--accent-cyan);
+            color: var(--text-bright);
+        }
+
+        .btn-active-pill {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+            background: rgba(76, 201, 240, 0.1);
+        }
+
+        /* ── Plain Inline Status Line (no box) ── */
+        .status-line {
+            margin: 18px 0 4px;
+            padding-left: 12px;
+            border-left: 3px solid var(--accent-cyan);
+            font-size: 0.96rem;
+            color: var(--text-primary);
+        }
+        .status-line.ok { border-left-color: var(--accent-green); }
+        .status-line.warn { border-left-color: var(--accent-gold); }
+        .status-line.error { border-left-color: var(--accent-red); }
+
+        /* ── Open 4-Metric Hairline Strip (no card borders/boxes) ── */
+        .metric-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 28px;
+            padding: 24px 0;
+            border-bottom: 1px solid var(--border-line);
+        }
+
+        .metric-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .metric-label {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+        }
+
+        .metric-value {
+            font-family: var(--font-mono);
+            font-size: 2.05rem;
+            font-weight: 700;
+            color: var(--text-bright);
+            line-height: 1.15;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .metric-sub {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.35;
+        }
+
+        /* ── Borderless Chart Sections ── */
+        .chart-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 36px;
+            padding: 26px 0;
+            border-bottom: 1px solid var(--border-line);
+        }
+
+        .chart-section {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chart-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .chart-title {
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: var(--text-bright);
+        }
+
+        .chart-canvas {
+            width: 100%;
+            height: 410px;
+        }
+
+        .chart-caption {
+            margin-top: 8px;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+
+        /* ── Clean Open Data Tables (no double card boxes) ── */
+        .table-section {
+            padding: 26px 0 8px;
+        }
+
+        .table-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 12px;
+        }
+
+        .table-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-bright);
+        }
+
+        .table-meta {
+            font-family: var(--font-mono);
+            font-size: 0.84rem;
+            color: var(--text-muted);
+        }
+
+        .table-scroll {
+            overflow-x: auto;
+            max-height: 430px;
+            border-top: 1px solid var(--border-line);
+            border-bottom: 1px solid var(--border-line);
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: var(--font-mono);
+            font-size: 0.88rem;
+        }
+
+        .data-table th {
+            position: sticky;
+            top: 0;
+            background: var(--bg-ground);
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            text-align: left;
+            padding: 12px 10px;
+            border-bottom: 1px solid var(--border-line);
+            white-space: nowrap;
+            z-index: 2;
+        }
+
+        .data-table th.num-col, .data-table td.num-col {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .data-table td {
+            padding: 10px 10px;
+            border-bottom: 1px solid var(--border-faint);
+            color: var(--text-primary);
+            white-space: nowrap;
+        }
+
+        .data-table tr:hover td { background: rgba(255, 255, 255, 0.03); }
+
+        .tag {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .tag.green { color: var(--accent-green); }
+        .tag.cyan  { color: var(--accent-cyan); }
+        .tag.gold  { color: var(--accent-gold); }
+        .tag.red   { color: var(--accent-red); }
+        .tag.muted { color: var(--text-faint); }
+
+        .loading-curtain {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.84);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+        .loading-curtain.active { display: flex; }
+
+        .loading-box {
+            padding: 22px 32px;
+            border: 1px solid var(--border-line);
+            background: var(--bg-ground);
+            border-radius: var(--radius);
+            text-align: center;
+        }
+
+        @media (max-width: 1120px) {
+            body { flex-direction: column; }
+            .side-nav {
+                position: static;
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid var(--border-line);
+                padding: 16px;
+            }
+            .side-note { display: none; }
+            .nav-list { flex-direction: row; flex-wrap: wrap; gap: 12px; }
+            .nav-item-btn { width: auto; border-left: none; border-bottom: 2px solid transparent; padding: 8px 4px; }
+            .nav-item-btn.active { border-left: none; border-bottom-color: var(--accent-cyan); }
+            .workspace { margin-left: 0; padding: 20px 18px 48px; }
+            .metric-strip, .chart-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <aside class="side-nav">
+        <div>
+            <div class="brand-block">
+                <div class="brand-title">FIFA Carbon</div>
+                <div class="brand-subtitle">World Cup Travel &amp; Venue Planner</div>
+            </div>
+
+            <div class="nav-label">Models</div>
+            <nav class="nav-list" role="tablist">
+                <button class="nav-item-btn active" data-page="page-model1" role="tab" aria-selected="true">Audit 2026 Schedule</button>
+                <button class="nav-item-btn" data-page="page-model2" role="tab" aria-selected="false">Plan a Host Country</button>
+                <button class="nav-item-btn" data-page="page-model3" role="tab" aria-selected="false">Compare Country Bids</button>
+            </nav>
+        </div>
+
+        <div class="side-note">
+            104 official 2026 matches · 16 verified 2026 grounds · 54 historical stadiums (2006–2022) · DEFRA/OWID factors.
+        </div>
+    </aside>
+
+    <main class="workspace">
+
+        <!-- ═══════════════════════════════════════════════════════════════════
+             MODEL 1: AUDIT 2026 SCHEDULE
+             ═══════════════════════════════════════════════════════════════════ -->
+        <section id="page-model1" class="model-page active">
+            <div class="page-header">
+                <div class="page-eyebrow">Model 1 · 2026 Match Schedule Auditor</div>
+                <h1 class="page-title">How much travel carbon could a venue change save?</h1>
+                <p class="page-subtitle">
+                    Compare the reconstructed 2026 grounds with a schedule for the same fixtures and supporter cohort. Every suggested venue hosts 4–9 matches.
+                </p>
+            </div>
+
+            <div class="control-bar">
+                <div class="control-group">
+                    <div class="field-wrap">
+                        <label class="input-label" for="solve-seconds">Search Budget</label>
+                        <select id="solve-seconds" class="select-input">
+                            <option value="10">10 seconds</option>
+                            <option value="20" selected>20 seconds</option>
+                            <option value="40">40 seconds</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" id="btn-run-cpsat" type="button">Find Lower-Carbon Schedule</button>
+                    <button class="btn btn-surface" id="btn-audit-official" type="button">Check Official 2026 Schedule</button>
+                    <button class="btn btn-surface" id="btn-upload-csv" type="button">Upload CSV</button>
+                    <input type="file" id="csv-file-input" accept=".csv" style="display:none;">
+                </div>
+                <div class="control-group">
+                    <a href="/api/download?kind=official" class="btn btn-surface">Official 2026 CSV</a>
+                    <a href="/api/download?kind=optimized" class="btn btn-surface">Optimized CSV</a>
+                    <a href="/api/download?kind=reference" class="btn btn-surface">Score reference CSV</a>
+                    <a href="/api/download?kind=template" class="btn btn-surface">Blank CSV</a>
+                </div>
+            </div>
+
+            <div id="m1-audit-banner" class="status-line">
+                Loading active 2026 schedule metrics...
+            </div>
+
+            <div class="metric-strip">
+                <div class="metric-item">
+                    <span class="metric-label">Reconstructed grounds</span>
+                    <span class="metric-value" id="m1-kpi-official">—</span>
+                    <span class="metric-sub" id="m1-kpi-official-sub">104 official grounds</span>
+                </div>
+                <div class="metric-item">
+                    <span class="metric-label">Suggested schedule</span>
+                    <span class="metric-value" id="m1-kpi-best">—</span>
+                    <span class="metric-sub" id="m1-kpi-best-sub">4–9 games per city</span>
+                </div>
+                <div class="metric-item">
+                    <span class="metric-label" id="m1-kpi-audit-label">Carbon saved vs reconstructed grounds</span>
+                    <span class="metric-value" id="m1-kpi-audit">—</span>
+                    <span class="metric-sub" id="m1-kpi-audit-sub">Or checked CSV score</span>
+                </div>
+                <div class="metric-item">
+                    <span class="metric-label">Supporter travel in suggestion</span>
+                    <span class="metric-value" id="m1-kpi-fan">—</span>
+                    <span class="metric-sub" id="m1-kpi-fan-sub">6.81M attendees</span>
+                </div>
+            </div>
+
+            <p id="m1-scenario" class="chart-caption"></p>
+            <div id="m1-swaps-panel" class="table-section" style="display:none;">
+                <div class="table-head">
+                    <h2 class="table-title">Venue swaps that save modeled CO₂e</h2>
+                    <span class="table-meta" id="m1-swaps-chip">0 Swaps</span>
+                </div>
+                <div class="table-scroll" id="m1-swaps-wrap"></div>
+            </div>
+
+            <div class="chart-grid">
+                <div class="chart-section">
+                    <div class="chart-head">
+                        <span class="chart-title">Team Distance Comparison (Top 18 Teams)</span>
+                    </div>
+                    <div class="chart-canvas" id="chart-m1-dumbbell"></div>
+                    <p class="chart-caption">Click "Check Official 2026 Schedule" to compare each team’s reconstructed inter-match distance (gold) with the suggested plan (cyan).</p>
+                </div>
+
+                <div class="chart-section">
+                    <div class="chart-head">
+                        <span class="chart-title">Matches per Host City (4–9 Fair Balance)</span>
+                    </div>
+                    <div class="chart-canvas" id="chart-m1-cityload"></div>
+                    <p class="chart-caption">Shows Group, R32/R16, and Quarter/Semi/Final counts across all 16 cities.</p>
+                </div>
+
+                <div class="chart-section">
+                    <div class="chart-head">
+                        <span class="chart-title" id="m1-map-title">2026 Venues &amp; Route</span>
+                        <select id="m1-team-select" class="select-input" style="height:34px; font-size:0.88rem;"></select>
+                    </div>
+                    <div class="chart-canvas" id="chart-m1-geomap"></div>
+                    <p class="chart-caption">Circle size = matches hosted; green line = selected team's chronological path.</p>
+                </div>
+
+                <div class="chart-section">
+                    <div class="chart-head">
+                        <span class="chart-title">Separate attendance scenario · round trips</span>
+                        <div class="control-group" style="gap:8px;">
+                            <button class="btn btn-surface btn-active-pill mc-basis-btn" data-fans="6810966" style="height:32px; padding:0 10px; font-size:0.84rem;" type="button">6.81M Official</button>
+                            <button class="btn btn-surface mc-basis-btn" data-fans="6000000" style="height:32px; padding:0 10px; font-size:0.84rem;" type="button">6.00M Early</button>
+                        </div>
+                    </div>
+                    <div class="chart-canvas" id="chart-m1-mc"></div>
+                    <p class="chart-caption" id="m1-mc-summary">Loading spectator uncertainty range...</p>
+                </div>
+            </div>
+
+            <div class="table-section">
+                <div class="table-head">
+                    <h2 class="table-title">Full 104-Match Venue Schedule</h2>
+                    <span class="table-meta" id="m1-ledger-chip">104 Matches</span>
+                </div>
+                <div class="table-scroll" id="m1-ledger-wrap"></div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════════
+             MODEL 2: PLAN A HOST COUNTRY
+             ═══════════════════════════════════════════════════════════════════ -->
+        <section id="page-model2" class="model-page">
+            <div class="page-header">
+                <div class="page-eyebrow">Model 2 · National Stadium Selector &amp; Match Planner</div>
+                <h1 class="page-title">If a Specific Country Hosts, Which K Stadiums Should It Pick?</h1>
+                <p class="page-subtitle">
+                    Choose venues and compare modeled team and supporter emissions with a feasible reference schedule for the same host, format and stadium count.
+                </p>
+            </div>
+
+            <div class="control-bar">
+                <div class="control-group">
+                    <div class="field-wrap">
+                        <label class="input-label" for="m2-country">Host Country</label>
+                        <select id="m2-country" class="select-input">
+                            <option value="Germany" selected>Germany (12 Stadiums)</option>
+                            <option value="USA_CAN_MEX">North America (16 Stadiums)</option>
+                            <option value="USA">United States (11 Stadiums)</option>
+                            <option value="Brazil">Brazil (12 Stadiums)</option>
+                            <option value="Russia">Russia (12 Stadiums)</option>
+                            <option value="South Africa">South Africa (10 Stadiums)</option>
+                            <option value="Qatar">Qatar (8 Stadiums)</option>
+                        </select>
+                    </div>
+
+                    <div class="field-wrap">
+                        <label class="input-label" for="m2-template">Tournament Size</label>
+                        <select id="m2-template" class="select-input">
+                            <option value="32_64" selected>32 Teams / 64 Matches</option>
+                            <option value="48_104">48 Teams / 104 Matches</option>
+                            <option value="16_32">16 Teams / 32 Matches</option>
+                        </select>
+                    </div>
+
+                    <div class="field-wrap">
+                        <label class="input-label" for="m2-k">Stadiums (K): <strong id="m2-k-val" style="color:var(--accent-cyan);">10</strong></label>
+                        <input type="range" id="m2-k" class="range-input" min="4" max="12" step="1" value="10" style="width:165px;">
+                    </div>
+
+                    <div class="field-wrap">
+                        <label class="input-label" for="m2-balance">Priority</label>
+                        <select id="m2-balance" class="select-input">
+                            <option value="balanced" selected>Largest arenas + lower carbon</option>
+                            <option value="compact">Lowest modeled carbon</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <button class="btn btn-primary" id="btn-run-planner" type="button">Generate Roadmap</button>
+                    <button class="btn btn-surface" id="btn-export-planner" disabled type="button">Download Plan CSV</button>
+                    <button class="btn btn-surface" id="btn-reference-planner" disabled type="button">Reference CSV</button>
+                </div>
+            </div>
+
+            <div id="m2-scope-banner" class="status-line warn" style="display:none;"></div>
+
+            <div class="metric-strip">
+                <div class="metric-item">
+                    <span class="metric-label">Stadiums Selected</span>
+                    <span class="metric-value" id="m2-kpi-k">—</span>
+                    <span class="metric-sub" id="m2-kpi-ksub">Available stadium pool</span>
+                </div>
+                <div class="metric-item">
+                    <span class="metric-label">Planned Team Travel</span>
+                    <span class="metric-value" id="m2-kpi-km">—</span>
+                    <span class="metric-sub" id="m2-kpi-red">Inter-match geodesic km</span>
+                </div>
+                <div class="metric-item">
+                    <span class="metric-label">Team + supporter CO₂e</span>
+                    <span class="metric-value" id="m2-kpi-co2">—</span>
+                    <span class="metric-sub" id="m2-kpi-grid">Grid &amp; rail profile</span>
+                </div>
+                <div class="metric-item">
+                    <span class="metric-label">Avg Capacity &amp; Airport</span>
+                    <span class="metric-value" id="m2-kpi-cap">—</span>
+                    <span class="metric-sub" id="m2-kpi-air">Nearest commercial gateway</span>
+                </div>
+            </div>
+
+            <div class="chart-grid">
+                <div class="chart-section">
+                    <div class="chart-head">
+                        <span class="chart-title" id="m2-map-title">Chosen Host Stadiums &amp; Sample Routes</span>
+                    </div>
+                    <div class="chart-canvas" id="chart-m2-map"></div>
+                    <p class="chart-caption">Green = chosen stadiums (sized by match count); grey × = deferred stadiums; dotted lines = sample team trips.</p>
+                </div>
+
+                <div class="chart-section">
+                    <div class="chart-head">
+                        <span class="chart-title">Matches Assigned per Chosen Stadium</span>
+                    </div>
+                    <div class="chart-canvas" id="chart-m2-load"></div>
+                    <p class="chart-caption">Major knockout stages stay anchored at higher-capacity stadiums while keeping daily schedules conflict-free.</p>
+                </div>
+            </div>
+
+            <div class="table-section">
+                <div class="table-head">
+                    <h2 class="table-title">Stadium Selection Decision Table</h2>
+                    <span class="table-meta" id="m2-roadmap-chip">Candidates</span>
+                </div>
+                <div class="table-scroll" id="m2-roadmap-wrap"></div>
+            </div>
+
+            <div class="table-section">
+                <div class="table-head">
+                    <h2 class="table-title">Generated Match Schedule</h2>
+                    <span class="table-meta" id="m2-sched-chip">Matches</span>
+                </div>
+                <div class="table-scroll" id="m2-sched-wrap"></div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════════
+             MODEL 3: COMPARE COUNTRY BIDS
+             ═══════════════════════════════════════════════════════════════════ -->
+        <section id="page-model3" class="model-page">
+            <div class="page-header">
+                <div class="page-eyebrow">Model 3 · Global Host Eligibility &amp; Trade-Off Ranker</div>
+                <h1 class="page-title">Which Country Fits the Tournament Format Best?</h1>
+                <p class="page-subtitle">
+                    Countries that satisfy the required stadium count always rank ahead of insufficient historical pools. Scores reflect hub-clustered travel distances, stadium readiness, and electricity/rail carbon intensity.
+                </p>
+            </div>
+
+            <div class="control-bar">
+                <div class="control-group">
+                    <div class="field-wrap">
+                        <label class="input-label" for="m3-template">Target Format</label>
+                        <select id="m3-template" class="select-input">
+                            <option value="48_104" selected>48 Teams / 104 Matches (Needs 16 Stadiums)</option>
+                            <option value="32_64">32 Teams / 64 Matches (Needs 12 Stadiums)</option>
+                            <option value="16_32">16 Teams / 32 Matches (Needs 6 Stadiums)</option>
+                        </select>
+                    </div>
+                    <div class="field-wrap">
+                        <label class="input-label" for="m3-wt">Travel Weight: <strong id="m3-wt-v" style="color:var(--accent-cyan);">40</strong></label>
+                        <input type="range" id="m3-wt" class="range-input" min="0" max="100" step="5" value="40" style="width:150px;">
+                    </div>
+                    <div class="field-wrap">
+                        <label class="input-label" for="m3-wv">Readiness Weight: <strong id="m3-wv-v" style="color:var(--accent-green);">35</strong></label>
+                        <input type="range" id="m3-wv" class="range-input" min="0" max="100" step="5" value="35" style="width:150px;">
+                    </div>
+                    <div class="field-wrap">
+                        <label class="input-label" for="m3-wg">Grid &amp; Rail Weight: <strong id="m3-wg-v" style="color:var(--accent-gold);">25</strong></label>
+                        <input type="range" id="m3-wg" class="range-input" min="0" max="100" step="5" value="25" style="width:150px;">
+                    </div>
+                </div>
+            </div>
+
+            <div id="m3-note-line" class="status-line warn">
+                Note: Non-2026 hosts reflect verified 32-team historical World Cup inventories (8–12 stadiums) rather than national all-stadium bids.
+            </div>
+
+            <div class="metric-strip">
+                <div class="metric-item">
+                    <span class="metric-label">Countries Screened</span>
+                    <span class="metric-value" id="m3-kpi-count">—</span>
+                    <span class="metric-sub">Verified 2006–2026 datasets</span>
+                </div>
+                <div class="metric-item">
+                    <span class="metric-label">Pass Stadium Gate</span>
+                    <span class="metric-value" id="m3-kpi-eligible">—</span>
+                    <span class="metric-sub" id="m3-kpi-eligible-sub">Meet format stadium minimum</span>
+                </div>
+                <div class="metric-item">
+                    <span class="metric-label">Shortest Avg Trips</span>
+                    <span class="metric-value" id="m3-kpi-compact">—</span>
+                    <span class="metric-sub" id="m3-kpi-compact-sub">Effective hub distance</span>
+                </div>
+                <div class="metric-item">
+                    <span class="metric-label">#1 Ranked Host</span>
+                    <span class="metric-value" id="m3-kpi-top">—</span>
+                    <span class="metric-sub" id="m3-kpi-top-sub">Eligible hosts rank first</span>
+                </div>
+            </div>
+
+            <div class="chart-grid">
+                <div class="chart-section">
+                    <div class="chart-head">
+                        <span class="chart-title">Hub Travel Distance vs Stadium Readiness</span>
+                    </div>
+                    <div class="chart-canvas" id="chart-m3-pareto"></div>
+                    <p class="chart-caption">Top-Left = short hub trips + high readiness. Ineligible hosts are shown fainter with missing-venue counts.</p>
+                </div>
+
+                <div class="chart-section">
+                    <div class="chart-head">
+                        <span class="chart-title">Sub-Scores by Host (0–100)</span>
+                    </div>
+                    <div class="chart-canvas" id="chart-m3-bars"></div>
+                    <p class="chart-caption">Disqualified hosts that lack enough stadiums for the chosen format remain sorted below passing hosts.</p>
+                </div>
+            </div>
+
+            <div class="table-section">
+                <div class="table-head">
+                    <h2 class="table-title">Host Feasibility &amp; Evidence Matrix</h2>
+                    <span class="table-meta">Sorted: Eligible First, Then Score</span>
+                </div>
+                <div class="table-scroll" id="m3-table-wrap"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <div class="loading-curtain" id="loading-curtain">
+        <div class="loading-box">
+            <div style="font-size:1.05rem; font-weight:700; color:var(--text-bright); margin-bottom:6px;" id="loading-msg">Running Optimization...</div>
+            <div style="font-size:0.88rem; color:var(--text-muted);">Solving stadium assignments and routes</div>
+        </div>
+    </div>
+
+    <script>
+        const PLOTLY_LAYOUT = {
+            paper_bgcolor: 'transparent',
+            plot_bgcolor: 'transparent',
+            font: { color: '#c2bdb4', family: 'Inter Tight, sans-serif', size: 13 },
+            margin: { t: 32, r: 24, b: 56, l: 64 },
+            xaxis: {
+                gridcolor: '#23262e', zerolinecolor: '#23262e', linecolor: '#23262e',
+                tickfont: { color: '#c2bdb4', size: 12.5 }, title: { font: { color: '#f5f2eb', size: 13 } }
+            },
+            yaxis: {
+                gridcolor: '#23262e', zerolinecolor: '#23262e', linecolor: '#23262e',
+                tickfont: { color: '#c2bdb4', size: 12.5 }, title: { font: { color: '#f5f2eb', size: 13 } }
+            },
+            legend: { font: { color: '#f5f2eb', size: 12.5 }, bgcolor: 'rgba(0,0,0,0.6)', bordercolor: '#23262e', borderwidth: 1 },
+            hoverlabel: { bgcolor: '#000000', bordercolor: '#4285f4', font: { color: '#f5f2eb', size: 13 } },
+            autosize: true
+        };
+        const PLOTLY_CFG = { responsive: true, displayModeBar: false };
+        const CLUSTER_COLORS = { East: '#4285f4', Central: '#ffb020', West: '#4cc9f0' };
+
+        const appState = {
+            activePage: 'page-model1',
+            m1Optimizer: null,
+            mcFans: 6810966,
+            m2Loaded: false,
+            plannerResult: null,
+            plannerOptions: null,
+            m3Loaded: false,
+        };
+
+        const esc = (v) => String(v ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+        const fmt = (v) => (v === null || v === undefined || Number.isNaN(Number(v))) ? '—' : Number(v).toLocaleString();
+
+        async function fetchJSON(url, options = {}) {
+            const res = await fetch(url, options);
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.detail || `HTTP ${res.status}`);
+            return data;
+        }
+
+        function showLoading(msg) {
+            document.getElementById('loading-msg').textContent = msg;
+            document.getElementById('loading-curtain').classList.add('active');
+        }
+        function hideLoading() { document.getElementById('loading-curtain').classList.remove('active'); }
+
+        function resizePlots() {
+            document.querySelectorAll('.model-page.active .chart-canvas').forEach(el => {
+                if (el && el.data) { try { Plotly.Plots.resize(el); } catch (_) {} }
+            });
+        }
+
+        function switchPage(pageId) {
+            appState.activePage = pageId;
+            document.querySelectorAll('.model-page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-item-btn').forEach(b => {
+                const on = b.dataset.page === pageId;
+                b.classList.toggle('active', on);
+                b.setAttribute('aria-selected', on ? 'true' : 'false');
+            });
+            document.getElementById(pageId)?.classList.add('active');
+            requestAnimationFrame(resizePlots);
+            if (pageId === 'page-model2' && !appState.m2Loaded) initPlanner().catch(err => alert(err.message));
+            if (pageId === 'page-model3' && !appState.m3Loaded) loadModel3();
+        }
+
+        document.querySelectorAll('.nav-item-btn').forEach(b => b.addEventListener('click', () => switchPage(b.dataset.page)));
+        window.addEventListener('resize', resizePlots);
+
+        function renderTable(rows, cols) {
+            if (!rows || !rows.length) return '<div style="padding:16px; color:var(--text-faint);">No matching rows.</div>';
+            const head = cols.map(c => `<th class="${c.num ? 'num-col' : ''}">${esc(c.label)}</th>`).join('');
+            const body = rows.slice(0, 150).map(r => {
+                const cells = cols.map(c => {
+                    const val = c.render ? c.render(r) : (c.num ? fmt(r[c.key]) : esc(r[c.key] ?? ''));
+                    return `<td class="${c.num ? 'num-col' : ''}">${val}</td>`;
+                }).join('');
+                return `<tr>${cells}</tr>`;
+            }).join('');
+            return `<table class="data-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════════════════
+           MODEL 1: AUDIT 2026 SCHEDULE
+           ═══════════════════════════════════════════════════════════════════════════ */
+        async function loadModel1() {
+            const [opt, mc] = await Promise.all([
+                fetchJSON('/api/optimizer'),
+                fetchJSON(`/api/spectator-mc?fans=${appState.mcFans}&n=10000`)
+            ]);
+            appState.m1Optimizer = opt;
+            renderModel1Optimizer(opt);
+            renderModel1MC(mc);
+        }
+
+        async function runLiveCP() {
+            const sec = Number(document.getElementById('solve-seconds').value || 20);
+            showLoading(`Optimizing balanced 2026 schedule (${sec}s)...`);
+            try {
+                const data = await fetchJSON('/api/optimize', {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ time_limit_seconds: sec })
+                });
+                appState.m1Optimizer = data;
+                renderModel1Optimizer(data);
+            } catch (err) { alert(err.message); }
+            finally { hideLoading(); }
+        }
+
+        async function auditOfficial2026() {
+            showLoading('Checking FIFA 2026 official 104 venues...');
+            try {
+                const data = await fetchJSON('/api/audit-official', { method: 'POST', body: '{}' });
+                appState.m1Optimizer = data;
+                renderModel1Optimizer(data);
+            } catch (err) { alert(err.message); }
+            finally { hideLoading(); }
+        }
+
+        async function uploadCustomCSV(file) {
+            if (!file || !file.name.endsWith('.csv')) return alert('Please select a valid .csv file.');
+            showLoading(`Checking ${file.name}...`);
+            try {
+                const csv_text = await file.text();
+                const data = await fetchJSON('/api/audit-upload', {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ filename: file.name, csv_text, find_swaps: true })
+                });
+                appState.m1Optimizer = data;
+                renderModel1Optimizer(data);
+            } catch (err) { alert(err.message); }
+            finally { hideLoading(); }
+        }
+
+        function renderModel1Optimizer(data) {
+            const tonnes = kg => fmt(Math.round(kg / 1000)) + ' t';
+            const official = data.official_carbon;
+            const active = data.active_carbon;
+            const scenario = data.scenario;
+            const best = data.best;
+            const sub = data.submitted;
+            document.getElementById('m1-kpi-official').textContent = tonnes(official.total_kg);
+            document.getElementById('m1-kpi-official-sub').textContent = fmt(data.official_2026_km) + ' inter-match team km';
+            document.getElementById('m1-kpi-best').textContent = best ? tonnes(best.carbon_kg) : 'Run search';
+            document.getElementById('m1-kpi-best-sub').textContent = best ? fmt(best.distance_km) + ' inter-match team km' : '';
+            document.getElementById('m1-kpi-fan').textContent = best ? tonnes(active.supporter_kg) : '—';
+            document.getElementById('m1-kpi-fan-sub').textContent = best ?
+                tonnes(active.supporter_access_kg) + ' arrival/return · ' + tonnes(active.supporter_intermatch_kg) + ' between games' : '';
+            document.getElementById('m1-scenario').textContent = scenarioText(scenario) +
+                (best ? ' Search: ' + best.status + '. Carbon bound: ' +
+                 (best.best_bound_kg == null ? 'unavailable' : tonnes(best.best_bound_kg)) + '.' : '');
+            const banner = document.getElementById('m1-audit-banner');
+            banner.className = 'status-line';
+            const auditKpi = document.getElementById('m1-kpi-audit');
+            const label = document.getElementById('m1-kpi-audit-label');
+            const detail = document.getElementById('m1-kpi-audit-sub');
+            if (sub) {
+                label.textContent = 'Submitted carbon score';
+                auditKpi.textContent = sub.score_0_100 == null ? 'Unscored' : fmt(sub.score_0_100) + ' / 100';
+                detail.textContent = 'Relative to suggested and high-carbon reference assignments';
+                banner.textContent = sub.label + ' · ' + tonnes(sub.carbon.total_kg) +
+                    ' CO₂e (' + tonnes(sub.carbon.team_kg) + ' teams, ' + tonnes(sub.carbon.supporter_kg) +
+                    ' supporters). ' + (sub.feasible ? 'Passes current planning rules.' : sub.violations.slice(0, 4).join(' · '));
+                banner.classList.add(sub.feasible ? 'ok' : 'error');
+            } else {
+                label.textContent = 'Carbon saved vs reconstructed grounds';
+                const comparable = best && data.official_feasible;
+                auditKpi.textContent = comparable ? tonnes(official.total_kg - best.carbon_kg) : '—';
+                detail.textContent = comparable ? ((1 - best.carbon_kg / official.total_kg) * 100).toFixed(1) + '% of scenario emissions' : '';
+                banner.textContent = best ? 'Suggested schedule: ' + tonnes(active.team_kg) + ' team travel + ' +
+                    tonnes(active.supporter_kg) + ' supporter travel.' : 'Showing reconstructed grounds. Run a search for a feasible suggestion.';
+            }
+
+            const swapsPanel = document.getElementById('m1-swaps-panel');
+            if (data.swaps && data.swaps.length > 0) {
+                swapsPanel.style.display = 'block';
+                document.getElementById('m1-swaps-chip').textContent = `${data.swaps.length} Valid Swaps`;
+                document.getElementById('m1-swaps-wrap').innerHTML = renderTable(data.swaps, [
+                    { key: 'stage', label: 'Stage' },
+                    { key: 'match_a', label: 'Match A' }, { key: 'from_city_a', label: 'Current A' }, { key: 'to_city_a', label: 'Swap To' },
+                    { key: 'match_b', label: 'Match B' }, { key: 'from_city_b', label: 'Current B' }, { key: 'to_city_b', label: 'Swap To' },
+                    { key: 'carbon_kg_saved', label: 'CO₂e saved (kg)', num: true },
+                    { key: 'team_travel_km_saved', label: 'Km Saved', num: true }
+                ]);
+            } else {
+                swapsPanel.style.display = 'none';
+            }
+
+            const rows = (data.team_breakdown || []).slice();
+            const hasSub = rows.some(r => r.submitted_km != null);
+            rows.sort((a, b) => (hasSub ? (b.submitted_km || 0) - (a.submitted_km || 0) : b.team_geodesic_km - a.team_geodesic_km));
+            const top = rows.slice(0, 18).reverse();
+            const traces = [];
+            top.forEach(r => {
+                const x0 = hasSub ? r.team_geodesic_km : 0;
+                const x1 = hasSub ? r.submitted_km : r.team_geodesic_km;
+                const col = !hasSub ? 'rgba(76,201,240,0.45)' : (x1 >= x0 ? 'rgba(74,222,128,0.6)' : 'rgba(234,67,53,0.65)');
+                traces.push({ type: 'scatter', mode: 'lines', x: [x0, x1], y: [r.team, r.team], line: { color: col, width: 2.5 }, showlegend: false, hoverinfo: 'skip' });
+            });
+            if (hasSub) {
+                traces.push({ type: 'scatter', mode: 'markers', name: 'Checked Schedule', x: top.map(r => r.submitted_km), y: top.map(r => r.team), marker: { color: '#ffb020', size: 10, symbol: 'diamond' } });
+            }
+            traces.push({ type: 'scatter', mode: 'markers', name: data.best ? 'Suggested' : 'Displayed assignment', x: top.map(r => r.team_geodesic_km), y: top.map(r => r.team), marker: { color: '#4cc9f0', size: 10 } });
+            Plotly.newPlot('chart-m1-dumbbell', traces, {
+                ...PLOTLY_LAYOUT, showlegend: hasSub, legend: { ...PLOTLY_LAYOUT.legend, orientation: 'h', y: 1.09 },
+                margin: { t: 28, r: 20, b: 50, l: 140 }, xaxis: { ...PLOTLY_LAYOUT.xaxis, title: 'Team Travel Distance (km)' }, yaxis: { ...PLOTLY_LAYOUT.yaxis, automargin: true }
+            }, PLOTLY_CFG);
+
+            const cityRows = (data.city_stage_load || []).slice().reverse();
+            const cities = cityRows.map(r => r.host_city);
+            Plotly.newPlot('chart-m1-cityload', [
+                { type: 'bar', orientation: 'h', name: 'Group Stage', y: cities, x: cityRows.map(r => r.group_matches), marker: { color: '#4285f4' } },
+                { type: 'bar', orientation: 'h', name: 'R32 / R16', y: cities, x: cityRows.map(r => r.early_ko_matches), marker: { color: '#4cc9f0' } },
+                { type: 'bar', orientation: 'h', name: 'QF / SF / Final', y: cities, x: cityRows.map(r => r.late_ko_matches), marker: { color: '#ffb020' } }
+            ], {
+                ...PLOTLY_LAYOUT, barmode: 'stack', showlegend: true, legend: { ...PLOTLY_LAYOUT.legend, orientation: 'h', y: 1.09 },
+                margin: { t: 28, r: 20, b: 50, l: 175 }, xaxis: { ...PLOTLY_LAYOUT.xaxis, title: 'Assigned Matches' }, yaxis: { ...PLOTLY_LAYOUT.yaxis, automargin: true }
+            }, PLOTLY_CFG);
+
+            const sel = document.getElementById('m1-team-select');
+            const teams = Object.keys(data.team_itineraries || {}).sort();
+            const pick = sel.value && teams.includes(sel.value) ? sel.value : (teams.includes('Brazil') ? 'Brazil' : teams[0]);
+            sel.innerHTML = teams.map(t => `<option value="${esc(t)}" ${t === pick ? 'selected' : ''}>${esc(t)}</option>`).join('');
+            sel.onchange = () => renderM1GeoMap(appState.m1Optimizer, sel.value);
+            renderM1GeoMap(data, pick);
+
+            const sched = data.schedule_rows || [];
+            document.getElementById('m1-ledger-chip').textContent = `${sched.length} Matches`;
+            document.getElementById('m1-ledger-wrap').innerHTML = renderTable(sched, [
+                { key: 'match_id', label: 'ID' }, { key: 'match_date', label: 'Date' }, { key: 'round', label: 'Round' },
+                { key: 'team1', label: 'Team 1' }, { key: 'team2', label: 'Team 2' },
+                { key: 'host_city', label: 'Host City' }, { key: 'regional_cluster', label: 'Region' }, { key: 'stadium_capacity', label: 'Seats', num: true }
+            ]);
+        }
+
+        function renderM1GeoMap(data, teamName) {
+            const venues = data.venue_map || [];
+            const legs = (data.team_itineraries && data.team_itineraries[teamName]) || [];
+            const traces = ['East', 'Central', 'West'].map(cluster => {
+                const sub = venues.filter(v => v.regional_cluster_zone === cluster);
+                return {
+                    type: 'scattergeo', mode: 'markers+text', name: `${cluster}`,
+                    lat: sub.map(v => v.latitude), lon: sub.map(v => v.longitude),
+                    text: sub.map(v => v.host_city.replace('San Francisco Bay Area', 'SF Bay').replace('New York / New Jersey', 'NY / NJ')),
+                    textposition: 'top center', textfont: { color: '#c2bdb4', size: 11 },
+                    marker: { size: sub.map(v => Math.max(9, 7 + Number(v.matches || 1) * 1.4)), color: CLUSTER_COLORS[cluster], line: { width: 1.2, color: '#fff' } }
+                };
+            });
+            if (legs.length > 1) {
+                traces.push({
+                    type: 'scattergeo', mode: 'lines+markers', name: `${teamName}`,
+                    lat: legs.map(l => l.lat), lon: legs.map(l => l.lon),
+                    line: { width: 2.8, color: '#4ade80' }, marker: { size: 8, color: '#4ade80', symbol: 'circle-open' }
+                });
+            }
+            const tKm = legs.reduce((a, b) => a + b.leg_km, 0);
+            document.getElementById('m1-map-title').textContent = `2026 Venues — ${teamName} (${fmt(tKm)} km)`;
+            Plotly.newPlot('chart-m1-geomap', traces, {
+                ...PLOTLY_LAYOUT, margin: { t: 8, r: 8, b: 8, l: 8 }, showlegend: true, legend: { ...PLOTLY_LAYOUT.legend, orientation: 'h', y: 0.02 },
+                geo: { scope: 'north america', bgcolor: 'transparent', showland: true, landcolor: '#12151b', showcountries: true, countrycolor: '#23262e', lakecolor: '#000000', projection: { type: 'albers usa' }, lonaxis: { range: [-129, -66] }, lataxis: { range: [15, 55] } }
+            }, PLOTLY_CFG);
+        }
+
+        async function loadSpectatorMCOnly(fans) {
+            appState.mcFans = fans;
+            document.querySelectorAll('.mc-basis-btn').forEach(b => b.classList.toggle('btn-active-pill', Number(b.dataset.fans) === fans));
+            const mc = await fetchJSON(`/api/spectator-mc?fans=${fans}&n=10000`);
+            renderModel1MC(mc);
+        }
+
+        function renderModel1MC(mc) {
+            const s = mc.summary || {};
+            document.getElementById('m1-mc-summary').textContent =
+                `Attendance scenario: ${fmt(mc.unique_visitors)} estimated visitors at ${mc.matches_per_visitor} matches/person. Base: ${mc.point_total_mt} Mt · Median: ${s.median_mt} Mt · 95% scenario range: ${s.ci_low_mt}–${s.ci_high_mt} Mt across ${fmt(mc.n_iterations)} simulations (35% int'l air, 52% domestic air, 13% ground at 1.6 car occupancy).`;
+            Plotly.newPlot('chart-m1-mc', [{
+                type: 'bar', x: mc.histogram.centers, y: mc.histogram.counts, marker: { color: '#4cc9f0', opacity: 0.85 }
+            }], {
+                ...PLOTLY_LAYOUT,
+                margin: { t: 38, r: 22, b: 54, l: 64 },
+                xaxis: { ...PLOTLY_LAYOUT.xaxis, title: 'Spectator Travel Carbon (Mt CO₂e)' },
+                yaxis: { ...PLOTLY_LAYOUT.yaxis, title: 'Simulation Runs' },
+                shapes: [
+                    { type: 'line', x0: s.ci_low_mt, x1: s.ci_low_mt, y0: 0, y1: 1, yref: 'paper', line: { color: '#ea4335', width: 2, dash: 'dash' } },
+                    { type: 'line', x0: s.median_mt, x1: s.median_mt, y0: 0, y1: 1, yref: 'paper', line: { color: '#4ade80', width: 2 } },
+                    { type: 'line', x0: s.ci_high_mt, x1: s.ci_high_mt, y0: 0, y1: 1, yref: 'paper', line: { color: '#ea4335', width: 2, dash: 'dash' } }
+                ],
+                annotations: [
+                    { x: s.ci_low_mt, y: 1.04, yref: 'paper', xanchor: 'center', text: `P2.5: ${s.ci_low_mt}`, showarrow: false, font: { color: '#ea4335', size: 12 } },
+                    { x: s.median_mt, y: 1.04, yref: 'paper', xanchor: 'center', text: `Median: ${s.median_mt}`, showarrow: false, font: { color: '#4ade80', size: 12 } },
+                    { x: s.ci_high_mt, y: 1.04, yref: 'paper', xanchor: 'center', text: `P97.5: ${s.ci_high_mt}`, showarrow: false, font: { color: '#ea4335', size: 12 } }
+                ]
+            }, PLOTLY_CFG);
+        }
+
+        document.getElementById('btn-run-cpsat').addEventListener('click', runLiveCP);
+        document.getElementById('btn-audit-official').addEventListener('click', auditOfficial2026);
+        document.getElementById('btn-upload-csv').addEventListener('click', () => document.getElementById('csv-file-input').click());
+        document.getElementById('csv-file-input').addEventListener('change', e => { if (e.target.files.length) uploadCustomCSV(e.target.files[0]); });
+        document.querySelectorAll('.mc-basis-btn').forEach(b => b.addEventListener('click', () => loadSpectatorMCOnly(Number(b.dataset.fans))));
+
+        /* ═══════════════════════════════════════════════════════════════════════════
+           MODEL 2: PLAN A HOST COUNTRY
+           ═══════════════════════════════════════════════════════════════════════════ */
+        function scenarioText(s) {
+            return s.origin_basis + '. ' + fmt(s.supporters_per_team) + ' repeat supporters per team. ' +
+                'Each cohort travels to its first match, follows the team and returns home once. ' +
+                'Road below ' + s.road_limit_km + ' km (×' + s.road_distance_multiplier + ', ' +
+                s.car_occupancy + ' people/car), otherwise air. Project 2025 factor proxies. ' +
+                s.pitch_interval_hours + ' h minimum between stadium kickoffs.';
+        }
+
+        async function initPlanner() {
+            appState.plannerOptions = await fetchJSON('/api/planner-options');
+            syncKBounds();
+            if (!document.getElementById('btn-run-planner').disabled) await runModel2();
+        }
+
+        function syncKBounds() {
+            if (!appState.plannerOptions) return;
+            const country = document.getElementById('m2-country').value;
+            const template = document.getElementById('m2-template').value;
+            const maxK = appState.plannerOptions.pool_sizes[country];
+            const minK = appState.plannerOptions.min_k[template];
+            const slider = document.getElementById('m2-k');
+            slider.min = String(Math.min(minK, maxK));
+            slider.max = String(maxK);
+            slider.disabled = minK > maxK;
+            document.getElementById('btn-run-planner').disabled = slider.disabled;
+            if (slider.disabled) {
+                const banner = document.getElementById('m2-scope-banner');
+                banner.style.display = 'block';
+                banner.textContent = 'This calendar needs at least ' + minK + ' stadiums for the recovery interval. This pool has ' + maxK + '.';
+            }
+            if (Number(slider.value) > maxK) slider.value = String(maxK);
+            if (Number(slider.value) < minK) slider.value = slider.min;
+            document.getElementById('m2-k-val').textContent = slider.value;
+        }
+        function invalidatePlan() {
+            appState.plannerResult = null;
+            for (const id of ['btn-export-planner', 'btn-reference-planner']) document.getElementById(id).disabled = true;
+            const banner = document.getElementById('m2-scope-banner');
+            banner.style.display = 'block';
+            banner.textContent = 'Generate a roadmap for these settings. Previous figures are from the last run.';
+            syncKBounds();
+        }
+        for (const id of ['m2-country', 'm2-template', 'm2-balance', 'm2-k']) {
+            document.getElementById(id).addEventListener('input', invalidatePlan);
+        }
+
+        async function runModel2() {
+            const country = document.getElementById('m2-country').value;
+            const template = document.getElementById('m2-template').value;
+            const k = Number(document.getElementById('m2-k').value);
+            const balance = document.getElementById('m2-balance').value;
+            showLoading(`Planning ${country} with ${k} stadiums...`);
+            try {
+                const res = await fetchJSON('/api/planner', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ country, template, k, balance })
+                });
+                appState.m2Loaded = true;
+                appState.plannerResult = res;
+                for (const id of ['btn-export-planner', 'btn-reference-planner']) document.getElementById(id).disabled = false;
+                renderModel2(res);
+            } catch (err) { alert('Planner error: ' + err.message); }
+            finally { hideLoading(); }
+        }
+
+        function exportModel2Csv(reference) {
+            const result = appState.plannerResult;
+            if (!result) { alert('Generate a roadmap first.'); return; }
+            const blob = new Blob([reference ? result.reference_csv : result.csv_text], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `worldcup_${result.country_code}_${result.template_key}_${result.k_selected}_${reference ? 'reference' : 'plan'}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+        }
+
+        function renderModel2(d) {
+            const scopeBanner = document.getElementById('m2-scope-banner');
+            scopeBanner.style.display = 'block';
+            scopeBanner.textContent = scenarioText(d.scenario) + ' Template kickoffs: 18:00 UTC. Search: ' + d.solver_status +
+                '. Carbon bound: ' + (d.best_bound_kg == null ? 'unavailable' : fmt(Math.round(d.best_bound_kg / 1000)) + ' t') + '.';
+
+            document.getElementById('m2-kpi-k').textContent = `${d.k_selected} of ${d.k_available}`;
+            document.getElementById('m2-kpi-ksub').textContent = `Recommended ${d.recommended_k}+ for format`;
+            document.getElementById('m2-kpi-km').textContent = `${fmt(d.optimized_team_km)} km`;
+            document.getElementById('m2-kpi-red').textContent = 'Between consecutive matches';
+            document.getElementById('m2-kpi-co2').textContent = `${fmt(Math.round(d.carbon.total_kg / 1000))} t`;
+            document.getElementById('m2-kpi-grid').textContent = fmt(Math.round((d.reference_carbon.total_kg - d.carbon.total_kg) / 1000)) + ' t saved vs feasible reference · ' + fmt(Math.round(d.carbon.supporter_kg / 1000)) + ' t supporters';
+            document.getElementById('m2-kpi-cap').textContent = fmt(d.avg_capacity);
+            document.getElementById('m2-kpi-air').textContent = `Avg airport distance: ${d.avg_airport_km} km`;
+
+            const selVenues = (d.roadmap || []).filter(r => r.selected);
+            const exVenues = (d.roadmap || []).filter(r => !r.selected);
+            const allLats = (d.roadmap || []).map(v => v.lat);
+            const allLons = (d.roadmap || []).map(v => v.lon);
+            const latPad = Math.max(2.0, (Math.max(...allLats) - Math.min(...allLats)) * 0.25);
+            const lonPad = Math.max(2.5, (Math.max(...allLons) - Math.min(...allLons)) * 0.25);
+
+            const mapTraces = [
+                {
+                    type: 'scattergeo', mode: 'markers+text', name: `Selected (${d.k_selected})`,
+                    lat: selVenues.map(v => v.lat), lon: selVenues.map(v => v.lon),
+                    text: selVenues.map(v => v.host_city.replace('San Francisco Bay Area', 'SF Bay').replace('New York / New Jersey', 'NY / NJ')),
+                    textposition: 'top center', textfont: { color: '#f5f2eb', size: 11.5 },
+                    customdata: selVenues.map(v => `${v.stadium_name} · ${fmt(v.capacity)} seats · ${v.matches_assigned} games (${v.ko_matches_assigned} KO) · ${v.airport_iata} ${v.airport_km}km`),
+                    hovertemplate: '<b>%{text}</b><br>%{customdata}<extra></extra>',
+                    marker: { size: selVenues.map(v => 10 + v.matches_assigned * 1.4), color: '#4ade80', line: { width: 1.4, color: '#fff' } }
+                }
+            ];
+            if (exVenues.length) {
+                mapTraces.push({
+                    type: 'scattergeo', mode: 'markers', name: 'Deferred',
+                    lat: exVenues.map(v => v.lat), lon: exVenues.map(v => v.lon),
+                    text: exVenues.map(v => `${v.host_city} (${v.stadium_name})`),
+                    marker: { size: 9, color: '#8f8a81', symbol: 'x' }
+                });
+            }
+            (d.sample_paths || []).slice(0, 3).forEach((sp, i) => {
+                mapTraces.push({
+                    type: 'scattergeo', mode: 'lines', name: `Team ${sp.team}`,
+                    lat: sp.lats, lon: sp.lons,
+                    line: { width: 2.2, color: ['#4cc9f0', '#4285f4', '#ffb020'][i % 3], dash: 'dot' }
+                });
+            });
+            document.getElementById('m2-map-title').textContent = `${d.country_label} — Selected Stadiums`;
+            Plotly.newPlot('chart-m2-map', mapTraces, {
+                ...PLOTLY_LAYOUT, margin: { t: 8, r: 8, b: 8, l: 8 }, showlegend: true, legend: { ...PLOTLY_LAYOUT.legend, orientation: 'h', y: 0.02 },
+                geo: {
+                    scope: d.geo_scope === 'north america' ? 'north america' : 'world',
+                    lataxis: { range: [Math.min(...allLats) - latPad, Math.max(...allLats) + latPad] },
+                    lonaxis: { range: [Math.min(...allLons) - lonPad, Math.max(...allLons) + lonPad] },
+                    bgcolor: 'transparent', showland: true, landcolor: '#12151b', showcountries: true, countrycolor: '#23262e', lakecolor: '#000000'
+                }
+            }, PLOTLY_CFG);
+
+            const sortedSel = selVenues.slice().sort((a, b) => a.matches_assigned - b.matches_assigned);
+            const names = sortedSel.map(s => `${s.host_city} (${fmt(s.capacity)})`);
+            Plotly.newPlot('chart-m2-load', [
+                { type: 'bar', orientation: 'h', name: 'Group Stage', y: names, x: sortedSel.map(s => s.matches_assigned - s.ko_matches_assigned), marker: { color: '#4285f4' } },
+                { type: 'bar', orientation: 'h', name: 'Knockout', y: names, x: sortedSel.map(s => s.ko_matches_assigned), marker: { color: '#ffb020' } }
+            ], {
+                ...PLOTLY_LAYOUT, barmode: 'stack', showlegend: true, legend: { ...PLOTLY_LAYOUT.legend, orientation: 'h', y: 1.09 },
+                margin: { t: 28, r: 20, b: 50, l: 195 }, xaxis: { ...PLOTLY_LAYOUT.xaxis, title: 'Planned Matches' }, yaxis: { ...PLOTLY_LAYOUT.yaxis, automargin: true }
+            }, PLOTLY_CFG);
+
+            document.getElementById('m2-roadmap-chip').textContent = `${d.k_selected} Selected / ${d.k_available} Verified`;
+            document.getElementById('m2-roadmap-wrap').innerHTML = renderTable(d.roadmap || [], [
+                { key: 'selected', label: 'Status', render: r => r.selected ? '<span class="tag green">Selected</span>' : '<span class="tag muted">Deferred</span>' },
+                { key: 'host_city', label: 'City' },
+                { key: 'stadium_name', label: 'Stadium' },
+                { key: 'capacity', label: 'Seats', num: true },
+                { key: 'airport_iata', label: 'Airport' },
+                { key: 'airport_km', label: 'Dist km', num: true },
+                { key: 'readiness_score', label: 'Score', num: true },
+                { key: 'matches_assigned', label: 'Total M', num: true },
+                { key: 'ko_matches_assigned', label: 'KO M', num: true }
+            ]);
+
+            const sRows = d.schedule_rows || [];
+            document.getElementById('m2-sched-chip').textContent = `${sRows.length} Planned Fixtures`;
+            document.getElementById('m2-sched-wrap').innerHTML = renderTable(sRows, [
+                { key: 'match_id', label: 'ID' }, { key: 'match_date', label: 'Date' }, { key: 'round', label: 'Round' },
+                { key: 'team1', label: 'Side A' }, { key: 'team2', label: 'Side B' },
+                { key: 'host_city', label: 'City' }, { key: 'stadium_name', label: 'Stadium' }, { key: 'capacity', label: 'Seats', num: true }
+            ]);
+        }
+
+        document.getElementById('btn-run-planner').addEventListener('click', runModel2);
+        document.getElementById('btn-export-planner').addEventListener('click', () => exportModel2Csv(false));
+        document.getElementById('btn-reference-planner').addEventListener('click', () => exportModel2Csv(true));
+
+        /* ═══════════════════════════════════════════════════════════════════════════
+           MODEL 3: COMPARE COUNTRY BIDS
+           ═══════════════════════════════════════════════════════════════════════════ */
+        async function loadModel3() {
+            const tmpl = document.getElementById('m3-template').value;
+            const wt = document.getElementById('m3-wt').value;
+            const wv = document.getElementById('m3-wv').value;
+            const wg = document.getElementById('m3-wg').value;
+            document.getElementById('m3-wt-v').textContent = wt;
+            document.getElementById('m3-wv-v').textContent = wv;
+            document.getElementById('m3-wg-v').textContent = wg;
+
+            const d = await fetchJSON(`/api/bids?template=${encodeURIComponent(tmpl)}&w_travel=${wt}&w_venue=${wv}&w_grid=${wg}`);
+            appState.m3Loaded = true;
+            renderModel3(d);
+        }
+
+        function renderModel3(d) {
+            const cands = d.candidates || [];
+            const elig = cands.filter(c => c.eligible);
+            const inelig = cands.filter(c => !c.eligible);
+            const compact = cands.slice().sort((a, b) => a.mean_inter_venue_km - b.mean_inter_venue_km)[0];
+            const top = cands[0];
+
+            document.getElementById('m3-kpi-count').textContent = `${cands.length}`;
+            document.getElementById('m3-kpi-eligible').textContent = `${elig.length} / ${cands.length}`;
+            document.getElementById('m3-kpi-eligible-sub').textContent = elig.length ? `Eligible: ${elig.map(e => e.country_label).join(', ')}` : 'None pass gate';
+            document.getElementById('m3-kpi-compact').textContent = compact ? compact.country_label : '—';
+            document.getElementById('m3-kpi-compact-sub').textContent = compact ? `${compact.mean_inter_venue_km} km effective avg` : '';
+            document.getElementById('m3-kpi-top').textContent = top ? top.country_label : '—';
+            document.getElementById('m3-kpi-top-sub').textContent = top ? `${top.eligible ? 'PASS' : top.gate_status} · ${top.weighted_score}/100` : '';
+
+            Plotly.newPlot('chart-m3-pareto', [
+                {
+                    type: 'scatter', mode: 'markers+text', name: 'Eligible (Passes Venue Gate)',
+                    x: elig.map(c => c.mean_inter_venue_km), y: elig.map(c => c.readiness_score),
+                    text: elig.map(c => c.country_label), textposition: 'top center', textfont: { color: '#4ade80', size: 12.5 },
+                    marker: { size: elig.map(c => Math.max(16, Math.sqrt(c.total_seats) / 42)), color: '#4ade80', line: { width: 1.5, color: '#fff' } }
+                },
+                {
+                    type: 'scatter', mode: 'markers+text', name: 'Ineligible (Needs More Stadiums)',
+                    x: inelig.map(c => c.mean_inter_venue_km), y: inelig.map(c => c.readiness_score),
+                    text: inelig.map(c => `${c.country_label} (${c.venues_verified}/${c.required_venues})`),
+                    textposition: inelig.map((_, i) => (i % 2 === 0 ? 'top center' : 'bottom center')),
+                    textfont: { color: '#c2bdb4', size: 12 },
+                    marker: { size: inelig.map(c => Math.max(13, Math.sqrt(c.total_seats) / 44)), color: '#ffb020', opacity: 0.65, line: { width: 1, color: '#fff' } }
+                }
+            ], {
+                ...PLOTLY_LAYOUT, showlegend: true, legend: { ...PLOTLY_LAYOUT.legend, orientation: 'h', y: 1.09 },
+                margin: { t: 28, r: 28, b: 54, l: 64 },
+                xaxis: { ...PLOTLY_LAYOUT.xaxis, title: 'Effective Hub Travel Distance (km) — Lower is Better', range: [-140, Math.max(...cands.map(c => c.mean_inter_venue_km)) + 260] },
+                yaxis: { ...PLOTLY_LAYOUT.yaxis, title: 'Stadium Readiness (0–100)', range: [35, 114] }
+            }, PLOTLY_CFG);
+
+            const names = cands.map(c => c.eligible ? `${c.country_label} [PASS]` : `${c.country_label} (${c.venues_verified}/${c.required_venues})`);
+            const opacities = cands.map(c => c.eligible ? 0.95 : 0.42);
+            Plotly.newPlot('chart-m3-bars', [
+                { type: 'bar', name: 'Travel Compactness', x: names, y: cands.map(c => c.travel_compactness_score), marker: { color: '#4cc9f0', opacity: opacities } },
+                { type: 'bar', name: 'Stadium Readiness', x: names, y: cands.map(c => c.readiness_score), marker: { color: '#4285f4', opacity: opacities } },
+                { type: 'bar', name: 'Clean Grid & Rail', x: names, y: cands.map(c => c.grid_transit_score), marker: { color: '#4ade80', opacity: opacities } }
+            ], {
+                ...PLOTLY_LAYOUT, barmode: 'group', showlegend: true, legend: { ...PLOTLY_LAYOUT.legend, orientation: 'h', y: 1.09 },
+                margin: { t: 28, r: 20, b: 92, l: 74 }, xaxis: { ...PLOTLY_LAYOUT.xaxis, tickangle: -16, automargin: true },
+                yaxis: { ...PLOTLY_LAYOUT.yaxis, title: 'Sub-Score (0–100)', range: [0, 112] }
+            }, PLOTLY_CFG);
+
+            document.getElementById('m3-table-wrap').innerHTML = renderTable(cands, [
+                { key: 'country_label', label: 'Host' },
+                { key: 'gate_status', label: 'Gate', render: r => r.eligible ? '<span class="tag green">PASS</span>' : `<span class="tag red">${esc(r.gate_status)}</span>` },
+                { key: 'venues_verified', label: 'Venues', num: true },
+                { key: 'mean_inter_venue_km', label: 'Hub km', num: true },
+                { key: 'avg_airport_km', label: 'Airport km', num: true },
+                { key: 'grid_gco2_kwh', label: 'Grid g/kWh', num: true },
+                { key: 'rail_share_pct', label: 'Rail %', num: true },
+                { key: 'weighted_score', label: 'Score', num: true },
+                { key: 'pool_scope', label: 'Inventory Scope' }
+            ]);
+        }
+
+        ['m3-template', 'm3-wt', 'm3-wv', 'm3-wg'].forEach(id => {
+            document.getElementById(id).addEventListener('input', loadModel3);
+            document.getElementById(id).addEventListener('change', loadModel3);
+        });
+
+        loadModel1().catch(err => console.error(err));
+    </script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+metric,proxy_range,unit,classification,source
+Stadium Electricity Consumption,"20,000 - 35,000 kWh per matchday",kWh/match,PROXY_BENCHMARK,UEFA & FIFA Sustainable Stadium Guidelines
+Stadium Water Consumption,15 - 25 litres per spectator,litres/spectator,PROXY_BENCHMARK,FIFA Environmental Guidelines
+Municipal Solid Waste Generation,0.8 - 1.5 kg per spectator,kg/spectator,PROXY_BENCHMARK,FIFA Waste Management Protocols

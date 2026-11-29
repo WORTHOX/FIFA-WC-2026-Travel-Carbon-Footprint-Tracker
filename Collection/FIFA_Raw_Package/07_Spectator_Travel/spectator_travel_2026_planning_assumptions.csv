@@ -1,0 +1,3 @@
+parameter,classification,mode_distribution,source,notes
+Intercity Travel Mode,PLANNING_ASSUMPTION_PROXY,Domestic aviation dominant for cross-region spectator travel; private vehicle / intercity coach for intra-cluster matches,FIFA 2026 Strategic Host City Operational Plans,No post-tournament empirical intercept surveys exist. Do not treat pre-tournament planning estimates as measured empirical actuals.
+Local Matchday Transit,ESTIMATE_PROXY,Varies by host city transit maturity (e.g. New York/New Jersey MTA/NJ Transit vs. Atlanta MARTA vs. Dallas personal auto),Host City Transit Authority Master Plans,Modal splits must be parameterized per host city in analytical modeling.

@@ -1,0 +1,22 @@
+{
+  "scenario": "Following supporters v1",
+  "supporters_per_team": 1000,
+  "pitch_interval_hours": 48,
+  "road_limit_km": 150,
+  "road_distance_multiplier": 1.2,
+  "car_occupancy": 1.6,
+  "team_origin_airports": {
+    "Algeria": "ALG", "Argentina": "EZE", "Australia": "SYD", "Austria": "VIE",
+    "Belgium": "BRU", "Bosnia & Herzegovina": "SJJ", "Brazil": "GRU", "Canada": "YYZ",
+    "Cape Verde": "RAI", "Colombia": "BOG", "Croatia": "ZAG", "Curaçao": "CUR",
+    "Czech Republic": "PRG", "DR Congo": "FIH", "Ecuador": "UIO", "Egypt": "CAI",
+    "England": "LHR", "France": "CDG", "Germany": "FRA", "Ghana": "ACC",
+    "Haiti": "PAP", "Iran": "IKA", "Iraq": "BGW", "Ivory Coast": "ABJ",
+    "Japan": "HND", "Jordan": "AMM", "Mexico": "MEX", "Morocco": "CMN",
+    "Netherlands": "AMS", "New Zealand": "AKL", "Norway": "OSL", "Panama": "PTY",
+    "Paraguay": "ASU", "Portugal": "LIS", "Qatar": "DOH", "Saudi Arabia": "RUH",
+    "Scotland": "EDI", "Senegal": "DKR", "South Africa": "JNB", "South Korea": "ICN",
+    "Spain": "MAD", "Sweden": "ARN", "Switzerland": "ZRH", "Tunisia": "TUN",
+    "Turkey": "IST", "USA": "JFK", "Uruguay": "MVD", "Uzbekistan": "TAS"
+  }
+}

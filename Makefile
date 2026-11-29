@@ -1,4 +1,4 @@
-.PHONY: all reference extract silver gold eda spectator model test app clean
+.PHONY: all reference extract silver gold eda spectator model test app optimize clean
 
 # ============================================================
 # FIFA WC2026 Carbon Tracker — One-Command Pipeline
@@ -46,8 +46,16 @@ test:
 	python -m pytest tests/ -v --tb=short
 
 app:
-	@echo ">>> Launching Streamlit Multi-Tournament Prototype..."
+	@echo ">>> Launching WC26 Carbon Telemetry Cockpit..."
+	python3 -m app.server
+
+streamlit:
+	@echo ">>> Launching Legacy Streamlit Prototype..."
 	streamlit run app/streamlit_app.py
+
+optimize:
+	@echo ">>> Running the fixed-host 2026 venue assignment optimizer..."
+	python3 venue_optimizer.py
 
 clean:
 	rm -rf data/bronze/*.parquet data/silver/*.parquet data/gold/*.parquet data/gold/*.duckdb
