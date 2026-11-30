@@ -43,6 +43,7 @@ from src.models.spectator_model import (
 )
 from src.optimization.travel import TravelCosts, constrain_bookings, recovery_windows
 from src.optimization.schedule_auditor import (
+    INTERACTIVE_SEARCH_SECONDS,
     OptimizationResult,
     SolverRun,
     TournamentInputs,
@@ -1292,7 +1293,9 @@ def make_handler(state: CockpitState) -> type[BaseHTTPRequestHandler]:
             try:
                 body = self._read_json_body() if self.headers.get("Content-Length") else {}
                 if path == "/api/optimize":
-                    sec = max(5, min(60, int(body.get("time_limit_seconds", 20))))
+                    sec = body.get("time_limit_seconds", 20)
+                    if type(sec) is not int or sec not in INTERACTIVE_SEARCH_SECONDS:
+                        raise ValueError("Choose a search budget of 10, 20, or 40 seconds")
                     with _SOLVER_SEMAPHORE:
                         with state._lock:
                             inputs = state.inputs
@@ -1301,12 +1304,14 @@ def make_handler(state: CockpitState) -> type[BaseHTTPRequestHandler]:
                             inputs, time_limit_seconds=sec, interactive=True, incumbent=incumbent, reference=reference
                         )
                     with state._lock:
-                        if state.best_run is None or res.best_found.carbon_kg <= state.best_run.carbon_kg:
+                        if res.best_found.preferred_to(state.best_run):
                             state.best_run = res.best_found
-                        if res.high_travel_reference and (state.ref_run is None or res.high_travel_reference.carbon_kg >= state.ref_run.carbon_kg):
+                        if res.high_travel_reference and res.high_travel_reference.preferred_to(state.ref_run, maximize=True):
                             state.ref_run = res.high_travel_reference
                         state.reference_error = res.reference_error
-                    self._send_json(build_optimizer_payload(state, include_swaps=False))
+                    payload = build_optimizer_payload(state)
+                    payload["search_savings_kg"] = res.search_savings_kg
+                    self._send_json(payload)
                 elif path == "/api/audit-official":
                     official_assign = load_official_openfootball_assignment(state.inputs)
                     self._send_json(build_optimizer_payload(state, True, submitted_assignment=official_assign,

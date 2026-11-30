@@ -29,6 +29,7 @@ if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
 from src.optimization.schedule_auditor import (
+    INTERACTIVE_SEARCH_SECONDS,
     build_schedule_output,
     check_cp_sat_runtime,
     evaluate_assignment,
@@ -744,8 +745,8 @@ with optimizer_tab:
             except (ValueError, pd.errors.ParserError) as exc:
                 st.error(f"Uploaded schedule could not be evaluated: {exc}")
 
-        solve_seconds = st.slider(
-            "CP-SAT time limit for each solve (seconds)", min_value=5, max_value=60, value=20
+        solve_seconds = st.select_slider(
+            "CP-SAT search budget (seconds)", options=INTERACTIVE_SEARCH_SECONDS, value=20
         )
         if st.button("Optimize venue assignments", type="primary", key="run_schedule_optimizer"):
             st.session_state["schedule_optimizer_result"] = None
@@ -761,7 +762,7 @@ with optimizer_tab:
                 try:
                     with st.spinner("Searching for a feasible reference and a lower-travel assignment…"):
                         st.session_state["schedule_optimizer_result"] = optimize_2026_schedule(
-                            optimizer_inputs, solve_seconds
+                            optimizer_inputs, solve_seconds, interactive=True
                         )
                 except (ValueError, RuntimeError) as exc:
                     st.error(f"Optimization did not complete: {exc}")

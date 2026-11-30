@@ -21,6 +21,7 @@ from .travel import TravelCosts, constrain_bookings, recovery_windows
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
+INTERACTIVE_SEARCH_SECONDS = (10, 20, 40)
 _KICKOFF_PATTERN = re.compile(r"(?P<time>\d{1,2}:\d{2})\s+UTC(?P<offset>[+-]\d{1,2})")
 _VENUE_COLUMNS = ("stadium_id", "host_city", "stadium_name_fifa_en", "stadium_name_fifa_2026", "stadium_name_commercial")
 
@@ -68,12 +69,26 @@ class SolverRun:
             return None
         return abs(self.carbon_kg - self.best_bound_kg) / self.carbon_kg
 
+    def preferred_to(self, previous: SolverRun | None, *, maximize: bool = False) -> bool:
+        if previous is None:
+            return True
+        if self.carbon_kg != previous.carbon_kg:
+            return self.carbon_kg > previous.carbon_kg if maximize else self.carbon_kg < previous.carbon_kg
+        if (self.status == "OPTIMAL") != (previous.status == "OPTIMAL"):
+            return self.status == "OPTIMAL"
+        if self.best_bound_kg is None:
+            return False
+        if previous.best_bound_kg is None:
+            return True
+        return self.best_bound_kg < previous.best_bound_kg if maximize else self.best_bound_kg > previous.best_bound_kg
+
 
 @dataclass(frozen=True)
 class OptimizationResult:
     high_travel_reference: SolverRun | None
     best_found: SolverRun
     reference_error: str | None = None
+    search_savings_kg: int | None = None
 
 
 def _require_columns(frame: pd.DataFrame, required: set[str], label: str) -> None:
@@ -306,14 +321,13 @@ def _build_model(inputs: TournamentInputs, maximize: bool) -> tuple[Any, dict[in
             raise ValueError(f"No venue meets the {stage} capacity threshold for {row.match_id}")
         for venue_index in eligible:
             assign[match_index, venue_index] = model.NewBoolVar(f"m{match_index}_v{venue_index}")
-        model.Add(sum(assign[match_index, venue_index] for venue_index in eligible) == 1)
+        model.AddExactlyOne(assign[match_index, venue_index] for venue_index in eligible)
         choice = model.NewIntVar(0, venue_count - 1, f"venue_for_match_{match_index}")
         model.Add(choice == sum(venue_index * assign[match_index, venue_index] for venue_index in eligible))
         venue_choice[match_index] = choice
 
     constrain_bookings(model, assign, inputs.booking_windows, venue_count)
 
-    venue_used = []
     min_venue_matches, max_venue_matches, max_late_ko = 4, 9, 2
     late_ko_indices = {
         index
@@ -321,19 +335,12 @@ def _build_model(inputs: TournamentInputs, maximize: bool) -> tuple[Any, dict[in
         if any(tag in str(row["round"]).casefold() for tag in ("quarter", "semi", "third", "final"))
     }
     for venue_index in range(venue_count):
-        used = model.NewBoolVar(f"venue_used_{venue_index}")
         variables = [assign[i, venue_index] for i in range(match_count) if (i, venue_index) in assign]
-        for variable in variables:
-            model.Add(variable <= used)
-        model.Add(used <= sum(variables))
-        # Balanced city workload aligned with FIFA 2026 actual venue distribution (4-9 total, <=2 late KO).
-        model.Add(sum(variables) >= min_venue_matches * used)
-        model.Add(sum(variables) <= max_venue_matches * used)
+        # All 16 fixed hosts must stage 4–9 matches, as checked by evaluate_assignment.
+        model.AddLinearConstraint(sum(variables), min_venue_matches, max_venue_matches)
         late_vars = [assign[i, venue_index] for i in late_ko_indices if (i, venue_index) in assign]
         if len(late_vars) > max_late_ko:
             model.Add(sum(late_vars) <= max_late_ko)
-        venue_used.append(used)
-    model.Add(sum(venue_used) >= inputs.minimum_venues)
 
     carbon = inputs.costs.objective(model, inputs.team_paths, venue_choice)
     if maximize:
@@ -348,6 +355,11 @@ def _solve(inputs, time_limit_seconds, maximize, seed):
 
     model, venue_choices, carbon = _build_model(inputs, maximize)
     if seed is not None:
+        incumbent = evaluate_assignment(inputs, seed)
+        if not incumbent["feasible"]:
+            raise ValueError("The starting schedule must pass the 2026 venue audit")
+        seed_cost = incumbent["carbon"]["total_kg"]
+        model.Add(carbon >= seed_cost if maximize else carbon <= seed_cost)
         for index, venue_id in seed.items():
             model.AddHint(venue_choices[index], inputs.venue_index[venue_id])
     solver = cp_model.CpSolver()
@@ -362,18 +374,10 @@ def _solve(inputs, time_limit_seconds, maximize, seed):
         audit = evaluate_assignment(inputs, candidate)
         if not audit["feasible"] or audit["carbon"]["total_kg"] != solver.Value(carbon):
             raise RuntimeError("Solver output disagrees with the schedule audit")
-        run = SolverRun(candidate, audit["distance_km"], solver.StatusName(status_code),
-                        solver.Value(carbon), round(solver.BestObjectiveBound()), elapsed)
-        if seed is None:
-            return run
-        incumbent = evaluate_assignment(inputs, seed)
-        seed_cost = incumbent["carbon"]["total_kg"]
-        if (maximize and run.carbon_kg >= seed_cost) or (not maximize and run.carbon_kg <= seed_cost):
-            return run
-    elif seed is None or status_code != cp_model.UNKNOWN:
+        return SolverRun(candidate, audit["distance_km"], solver.StatusName(status_code),
+                         solver.Value(carbon), round(solver.BestObjectiveBound()), elapsed)
+    if seed is None or status_code != cp_model.UNKNOWN:
         raise RuntimeError(f"CP-SAT returned {solver.StatusName(status_code)}")
-    else:
-        incumbent = evaluate_assignment(inputs, seed)
     return SolverRun(seed, incumbent["distance_km"], "FEASIBLE_INCUMBENT",
                      incumbent["carbon"]["total_kg"], None, elapsed)
 
@@ -387,11 +391,13 @@ def optimize_2026_schedule(inputs: TournamentInputs, time_limit_seconds: int = 2
     if not original_audit["feasible"]:
         seed = None
     low_seed = seed
-    if incumbent is not None and (seed is None or incumbent.carbon_kg < original_audit["carbon"]["total_kg"]):
+    starting_kg = original_audit["carbon"]["total_kg"] if seed is not None else None
+    if incumbent is not None and (starting_kg is None or incumbent.carbon_kg < starting_kg):
         low_seed = incumbent.assignment
-    if seed is not None and not interactive:
+        starting_kg = incumbent.carbon_kg
+    if low_seed is not None and (not interactive or incumbent is None):
         matches = dict(zip(inputs.schedule.match_id, inputs.schedule.index))
-        low_seed = seed.copy()
+        low_seed = low_seed.copy()
         while True:
             swaps = recommend_single_swaps(inputs, low_seed, limit=1)
             if swaps.empty:
@@ -399,17 +405,21 @@ def optimize_2026_schedule(inputs: TournamentInputs, time_limit_seconds: int = 2
             swap = swaps.iloc[0]
             a, b = matches[swap.match_a], matches[swap.match_b]
             low_seed[a], low_seed[b] = low_seed[b], low_seed[a]
+            # On a cold interactive start, seed CP-SAT with one improving swap.
+            if interactive:
+                break
     # The cockpit shares one CP-SAT budget across both objectives when it
     # has no audited reference. The offline job budgets each solve separately.
     reference_seconds = time_limit_seconds // 2 if interactive and reference is None else 0
     best = _solve(inputs, time_limit_seconds - reference_seconds, maximize=False, seed=low_seed)
-    if reference is not None:
-        return OptimizationResult(high_travel_reference=reference, best_found=best)
-    try:
-        reference = _solve(inputs, reference_seconds or time_limit_seconds, maximize=True, seed=seed)
-    except RuntimeError as exc:
-        return OptimizationResult(best_found=best, high_travel_reference=None, reference_error=str(exc))
-    return OptimizationResult(high_travel_reference=reference, best_found=best)
+    reference_error = None
+    if reference is None:
+        try:
+            reference = _solve(inputs, reference_seconds or time_limit_seconds, maximize=True, seed=seed)
+        except RuntimeError as exc:
+            reference_error = str(exc)
+    return OptimizationResult(high_travel_reference=reference, best_found=best, reference_error=reference_error,
+                              search_savings_kg=starting_kg - best.carbon_kg if starting_kg is not None else None)
 
 
 def check_cp_sat_runtime(timeout_seconds: int = 15) -> tuple[bool, str | None]:

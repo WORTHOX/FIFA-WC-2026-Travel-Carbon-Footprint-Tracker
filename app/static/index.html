@@ -517,7 +517,6 @@
                         <select id="solve-seconds" class="select-input">
                             <option value="10">10 seconds</option>
                             <option value="20">20 seconds</option>
-                            <option value="30">30 seconds</option>
                             <option value="40" selected>40 seconds</option>
                         </select>
                     </div>
@@ -962,7 +961,10 @@
                 });
                 appState.m1Optimizer = data;
                 renderModel1Optimizer(data);
-                banner.textContent += ` Search request completed in ${elapsed()}s.`;
+                const savings = data.search_savings_kg;
+                const outcome = savings == null ? 'Found a feasible schedule' : savings === 0 ?
+                    'Matched the starting schedule’s footprint' : `Saved ${fmt(savings)} kg CO₂e against the starting schedule`;
+                banner.textContent += ` ${outcome} in ${elapsed()}s.`;
             } catch (err) {
                 banner.className = 'status-line error';
                 banner.textContent = `Search failed. ${err.message} You can retry with the same schedule.`;
@@ -1019,7 +1021,7 @@
             document.getElementById('m1-ledger-title').textContent = best ? 'Suggested 2026 match schedule' :
                 (sub ? 'Checked match schedule' : 'Original 2026 match schedule');
             document.getElementById('m1-scenario').textContent = scenarioText(scenario) +
-                (best ? ' Search: ' + best.status + '. Carbon bound: ' +
+                (best ? ' Displayed schedule: ' + best.status + '. Carbon bound: ' +
                  (best.best_bound_kg == null ? 'unavailable' : tonnes(best.best_bound_kg)) + '.' : '');
             const banner = document.getElementById('m1-audit-banner');
             banner.className = 'status-line';

@@ -13,7 +13,7 @@ import urllib.request
 from http.server import ThreadingHTTPServer
 
 from app.server import PROJECT_ROOT, CockpitState, make_handler
-from src.optimization.schedule_auditor import check_cp_sat_runtime
+from src.optimization.schedule_auditor import SolverRun, check_cp_sat_runtime, evaluate_assignment, optimize_2026_schedule
 
 
 class TestCockpitServer(unittest.TestCase):
@@ -151,12 +151,46 @@ class TestCockpitServer(unittest.TestCase):
         self.assertTrue(uploaded["submitted"]["feasible"])
         self.assertEqual(uploaded["submitted"]["label"], "opt.csv")
 
+    def test_invalid_search_budgets(self) -> None:
+        for seconds in (5, 30, 60, 10.5, None, "20", True):
+            with self.subTest(seconds=seconds), self.assertRaises(urllib.error.HTTPError) as ctx:
+                self._post_json("/api/optimize", {"time_limit_seconds": seconds})
+            with ctx.exception as response:
+                self.assertEqual(response.code, 400)
+                self.assertIn("10, 20, or 40", json.load(response)["detail"])
+
+    def test_equal_cost_retains_strongest_bound(self) -> None:
+        feasible = SolverRun({}, 0, "FEASIBLE", 100, 90, 10)
+        optimal = SolverRun({}, 0, "OPTIMAL", 100, 100, 20)
+        fallback = SolverRun({}, 0, "FEASIBLE_INCUMBENT", 100, None, 40)
+        self.assertFalse(fallback.preferred_to(feasible))
+        self.assertTrue(optimal.preferred_to(feasible))
+        self.assertFalse(feasible.preferred_to(optimal))
+
+    def test_cold_short_search_improves_original(self) -> None:
+        ok, err = check_cp_sat_runtime()
+        if not ok:
+            self.skipTest(f"OR-Tools runtime unavailable here: {err}")
+        inputs = self.state.inputs
+        result = optimize_2026_schedule(inputs, 10, interactive=True)
+        self.assertGreater(result.search_savings_kg, 0)
+        for run in (result.best_found, result.high_travel_reference):
+            audit = evaluate_assignment(inputs, run.assignment)
+            self.assertTrue(audit["feasible"])
+            self.assertEqual(run.carbon_kg, audit["carbon"]["total_kg"])
+
     def test_live_cpsat_solve_endpoint(self) -> None:
         ok, err = check_cp_sat_runtime()
         if not ok:
             self.skipTest(f"OR-Tools runtime unavailable here: {err}")
-        solved = self._post_json("/api/optimize", {"time_limit_seconds": 5})
+        initial = self._get_json("/api/optimizer")
+        solved = self._post_json("/api/optimize", {"time_limit_seconds": 10})
         self.assertIsNotNone(solved["best"])
+        start_kg = initial["official_carbon"]["total_kg"]
+        if initial["best"]:
+            start_kg = min(start_kg, initial["best"]["carbon_kg"])
+        self.assertGreaterEqual(solved["search_savings_kg"], 0)
+        self.assertEqual(start_kg - solved["best"]["carbon_kg"], solved["search_savings_kg"])
         original = self._get_json("/api/optimizer?view=original")
         self.assertIsNone(original["best"])
         self.assertIsNone(original["reference"])
