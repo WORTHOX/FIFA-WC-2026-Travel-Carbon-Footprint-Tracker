@@ -443,6 +443,10 @@
             z-index: 9999;
         }
         .loading-curtain.active { display: flex; }
+        [hidden] { display: none !important; }
+        #m1-controls { border: 0; margin: 0; padding: 0; min-width: 0; }
+        #m1-controls:disabled .btn { opacity: .55; cursor: wait; }
+        #m1-search-progress { accent-color: var(--accent-cyan); width: min(100%, 24rem); }
 
         .loading-box {
             padding: 22px 32px;
@@ -507,50 +511,55 @@
             </div>
 
             <div class="control-bar">
-                <div class="control-group">
+                <fieldset class="control-group" id="m1-controls" aria-label="Schedule actions" disabled>
                     <div class="field-wrap">
                         <label class="input-label" for="solve-seconds">Search Budget</label>
                         <select id="solve-seconds" class="select-input">
                             <option value="10">10 seconds</option>
-                            <option value="20" selected>20 seconds</option>
-                            <option value="40">40 seconds</option>
+                            <option value="20">20 seconds</option>
+                            <option value="30">30 seconds</option>
+                            <option value="40" selected>40 seconds</option>
                         </select>
                     </div>
                     <button class="btn btn-primary" id="btn-run-cpsat" type="button">Find Lower-Carbon Schedule</button>
                     <button class="btn btn-surface" id="btn-audit-official" type="button">Check Official 2026 Schedule</button>
                     <button class="btn btn-surface" id="btn-upload-csv" type="button">Upload CSV</button>
                     <input type="file" id="csv-file-input" accept=".csv" style="display:none;">
-                </div>
+                </fieldset>
                 <div class="control-group">
                     <a href="/api/download?kind=official" class="btn btn-surface">Official 2026 CSV</a>
-                    <a href="/api/download?kind=optimized" class="btn btn-surface">Optimized CSV</a>
-                    <a href="/api/download?kind=reference" class="btn btn-surface">Score reference CSV</a>
+                    <a id="m1-best-download" href="/api/download?kind=optimized" class="btn btn-surface" hidden>Optimized CSV</a>
+                    <a id="m1-ref-download" href="/api/download?kind=reference" class="btn btn-surface" hidden>Score reference CSV</a>
                     <a href="/api/download?kind=template" class="btn btn-surface">Blank CSV</a>
                 </div>
             </div>
 
-            <div id="m1-audit-banner" class="status-line">
-                Loading active 2026 schedule metrics...
+            <div id="m1-audit-banner" class="status-line" role="status">
+                Loading the original 2026 match schedule…
+            </div>
+            <div id="m1-search" hidden>
+                <span id="m1-search-time" role="timer" aria-live="off"></span>
+                <progress id="m1-search-progress" aria-label="Elapsed request time against search budget"></progress>
             </div>
 
             <div class="metric-strip">
                 <div class="metric-item">
-                    <span class="metric-label">Reconstructed grounds</span>
+                    <span class="metric-label">Original 2026 travel CO₂e</span>
                     <span class="metric-value" id="m1-kpi-official">—</span>
                     <span class="metric-sub" id="m1-kpi-official-sub">104 official grounds</span>
                 </div>
                 <div class="metric-item">
-                    <span class="metric-label">Suggested schedule</span>
+                    <span class="metric-label" id="m1-kpi-best-label">Matches</span>
                     <span class="metric-value" id="m1-kpi-best">—</span>
                     <span class="metric-sub" id="m1-kpi-best-sub">4–9 games per city</span>
                 </div>
                 <div class="metric-item">
-                    <span class="metric-label" id="m1-kpi-audit-label">Carbon saved vs reconstructed grounds</span>
+                    <span class="metric-label" id="m1-kpi-audit-label">Team travel CO₂e</span>
                     <span class="metric-value" id="m1-kpi-audit">—</span>
                     <span class="metric-sub" id="m1-kpi-audit-sub">Or checked CSV score</span>
                 </div>
                 <div class="metric-item">
-                    <span class="metric-label">Supporter travel in suggestion</span>
+                    <span class="metric-label">Supporter travel CO₂e</span>
                     <span class="metric-value" id="m1-kpi-fan">—</span>
                     <span class="metric-sub" id="m1-kpi-fan-sub">6.81M attendees</span>
                 </div>
@@ -568,10 +577,10 @@
             <div class="chart-grid">
                 <div class="chart-section">
                     <div class="chart-head">
-                        <span class="chart-title">Team Distance Comparison (Top 18 Teams)</span>
+                        <span class="chart-title">Inter-match travel · top 18 teams</span>
                     </div>
                     <div class="chart-canvas" id="chart-m1-dumbbell"></div>
-                    <p class="chart-caption">Click "Check Official 2026 Schedule" to compare each team’s reconstructed inter-match distance (gold) with the suggested plan (cyan).</p>
+                    <p class="chart-caption" id="m1-team-caption"></p>
                 </div>
 
                 <div class="chart-section">
@@ -606,7 +615,7 @@
 
             <div class="table-section">
                 <div class="table-head">
-                    <h2 class="table-title">Full 104-Match Venue Schedule</h2>
+                    <h2 class="table-title" id="m1-ledger-title">Original 2026 match schedule</h2>
                     <span class="table-meta" id="m1-ledger-chip">104 Matches</span>
                 </div>
                 <div class="table-scroll" id="m1-ledger-wrap"></div>
@@ -917,18 +926,35 @@
            MODEL 1: AUDIT 2026 SCHEDULE
            ═══════════════════════════════════════════════════════════════════════════ */
         async function loadModel1() {
-            const [opt, mc] = await Promise.all([
-                fetchJSON('/api/optimizer'),
-                fetchJSON(`/api/spectator-mc?fans=${appState.mcFans}&n=10000`)
-            ]);
+            const opt = await fetchJSON('/api/optimizer?view=original');
             appState.m1Optimizer = opt;
             renderModel1Optimizer(opt);
-            renderModel1MC(mc);
+            document.getElementById('m1-controls').disabled = false;
         }
 
         async function runLiveCP() {
-            const sec = Number(document.getElementById('solve-seconds').value || 20);
-            showLoading(`Optimizing balanced 2026 schedule (${sec}s)...`);
+            const controls = document.getElementById('m1-controls');
+            if (controls.disabled) return;
+            controls.disabled = true;
+            const sec = Number(document.getElementById('solve-seconds').value);
+            const banner = document.getElementById('m1-audit-banner');
+            const search = document.getElementById('m1-search');
+            const progress = document.getElementById('m1-search-progress');
+            const timer = document.getElementById('m1-search-time');
+            const started = performance.now();
+            const elapsed = () => Math.floor((performance.now() - started) / 1000);
+            banner.className = 'status-line';
+            banner.textContent = 'Searching for a lower-carbon venue assignment. You can explore the displayed schedule while you wait.';
+            progress.max = sec;
+            function tick() {
+                const seconds = elapsed();
+                timer.textContent = `${seconds}s elapsed · ${sec}s solver budget`;
+                if (seconds < sec) progress.value = seconds;
+                else progress.removeAttribute('value');
+            }
+            tick();
+            search.hidden = false;
+            const interval = setInterval(tick, 250);
             try {
                 const data = await fetchJSON('/api/optimize', {
                     method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -936,8 +962,15 @@
                 });
                 appState.m1Optimizer = data;
                 renderModel1Optimizer(data);
-            } catch (err) { alert(err.message); }
-            finally { hideLoading(); }
+                banner.textContent += ` Search request completed in ${elapsed()}s.`;
+            } catch (err) {
+                banner.className = 'status-line error';
+                banner.textContent = `Search failed. ${err.message} You can retry with the same schedule.`;
+            } finally {
+                clearInterval(interval);
+                search.hidden = true;
+                controls.disabled = false;
+            }
         }
 
         async function auditOfficial2026() {
@@ -974,11 +1007,17 @@
             const sub = data.submitted;
             document.getElementById('m1-kpi-official').textContent = tonnes(official.total_kg);
             document.getElementById('m1-kpi-official-sub').textContent = fmt(data.official_2026_km) + ' inter-match team km';
-            document.getElementById('m1-kpi-best').textContent = best ? tonnes(best.carbon_kg) : 'Run search';
-            document.getElementById('m1-kpi-best-sub').textContent = best ? fmt(best.distance_km) + ' inter-match team km' : '';
-            document.getElementById('m1-kpi-fan').textContent = best ? tonnes(active.supporter_kg) : '—';
-            document.getElementById('m1-kpi-fan-sub').textContent = best ?
-                tonnes(active.supporter_access_kg) + ' arrival/return · ' + tonnes(active.supporter_intermatch_kg) + ' between games' : '';
+            document.getElementById('m1-kpi-best-label').textContent = best ? 'Suggested schedule CO₂e' : 'Matches';
+            document.getElementById('m1-kpi-best').textContent = best ? tonnes(best.carbon_kg) : fmt(data.schedule_rows.length);
+            document.getElementById('m1-kpi-best-sub').textContent = best ? fmt(best.distance_km) + ' inter-match team km' :
+                fmt(new Set(data.schedule_rows.map(r => r.venue_id)).size) + ' host venues';
+            document.getElementById('m1-kpi-fan').textContent = tonnes(active.supporter_kg);
+            document.getElementById('m1-kpi-fan-sub').textContent =
+                tonnes(active.supporter_access_kg) + ' arrival/return · ' + tonnes(active.supporter_intermatch_kg) + ' between games';
+            document.getElementById('m1-best-download').hidden = !best;
+            document.getElementById('m1-ref-download').hidden = !data.reference;
+            document.getElementById('m1-ledger-title').textContent = best ? 'Suggested 2026 match schedule' :
+                (sub ? 'Checked match schedule' : 'Original 2026 match schedule');
             document.getElementById('m1-scenario').textContent = scenarioText(scenario) +
                 (best ? ' Search: ' + best.status + '. Carbon bound: ' +
                  (best.best_bound_kg == null ? 'unavailable' : tonnes(best.best_bound_kg)) + '.' : '');
@@ -995,13 +1034,18 @@
                     ' CO₂e (' + tonnes(sub.carbon.team_kg) + ' teams, ' + tonnes(sub.carbon.supporter_kg) +
                     ' supporters). ' + (sub.feasible ? 'Passes current planning rules.' : sub.violations.slice(0, 4).join(' · '));
                 banner.classList.add(sub.feasible ? 'ok' : 'error');
-            } else {
+            } else if (best) {
                 label.textContent = 'Carbon saved vs reconstructed grounds';
-                const comparable = best && data.official_feasible;
+                const comparable = data.official_feasible;
                 auditKpi.textContent = comparable ? tonnes(official.total_kg - best.carbon_kg) : '—';
                 detail.textContent = comparable ? ((1 - best.carbon_kg / official.total_kg) * 100).toFixed(1) + '% of scenario emissions' : '';
-                banner.textContent = best ? 'Suggested schedule: ' + tonnes(active.team_kg) + ' team travel + ' +
-                    tonnes(active.supporter_kg) + ' supporter travel.' : 'Showing reconstructed grounds. Run a search for a feasible suggestion.';
+                banner.textContent = 'Best known schedule · ' + tonnes(active.team_kg) + ' team travel + ' +
+                    tonnes(active.supporter_kg) + ' supporter travel.';
+            } else {
+                label.textContent = 'Team travel CO₂e';
+                auditKpi.textContent = tonnes(official.team_kg);
+                detail.textContent = 'Modeled for the original schedule';
+                banner.textContent = 'Original 2026 schedule · Venue assignments reconstructed from OpenFootball. Travel emissions are modeled estimates.';
             }
 
             const swapsPanel = document.getElementById('m1-swaps-panel');
@@ -1020,22 +1064,29 @@
             }
 
             const rows = (data.team_breakdown || []).slice();
-            const hasSub = rows.some(r => r.submitted_km != null);
-            rows.sort((a, b) => (hasSub ? (b.submitted_km || 0) - (a.submitted_km || 0) : b.team_geodesic_km - a.team_geodesic_km));
+            const comparison = sub ? 'submitted_km' : 'original_km';
+            const hasComparison = best != null && rows.some(r => r[comparison] != null);
+            const rankBy = hasComparison ? comparison : 'team_geodesic_km';
+            rows.sort((a, b) => b[rankBy] - a[rankBy]);
+            const comparisonName = sub ? 'Checked schedule' : 'Original 2026';
+            document.getElementById('m1-team-caption').textContent = hasComparison ?
+                comparisonName + ' distances appear in gold and suggested distances in cyan.' :
+                (sub ? 'Distance traveled between games in the checked schedule.' :
+                    'Distance traveled between games in the original 2026 venue assignment.');
             const top = rows.slice(0, 18).reverse();
             const traces = [];
             top.forEach(r => {
-                const x0 = hasSub ? r.team_geodesic_km : 0;
-                const x1 = hasSub ? r.submitted_km : r.team_geodesic_km;
-                const col = !hasSub ? 'rgba(76,201,240,0.45)' : (x1 >= x0 ? 'rgba(74,222,128,0.6)' : 'rgba(234,67,53,0.65)');
+                const x0 = hasComparison ? r.team_geodesic_km : 0;
+                const x1 = hasComparison ? r[comparison] : r.team_geodesic_km;
+                const col = !hasComparison ? 'rgba(255,176,32,0.45)' : (x1 >= x0 ? 'rgba(74,222,128,0.6)' : 'rgba(234,67,53,0.65)');
                 traces.push({ type: 'scatter', mode: 'lines', x: [x0, x1], y: [r.team, r.team], line: { color: col, width: 2.5 }, showlegend: false, hoverinfo: 'skip' });
             });
-            if (hasSub) {
-                traces.push({ type: 'scatter', mode: 'markers', name: 'Checked Schedule', x: top.map(r => r.submitted_km), y: top.map(r => r.team), marker: { color: '#ffb020', size: 10, symbol: 'diamond' } });
+            if (hasComparison) {
+                traces.push({ type: 'scatter', mode: 'markers', name: comparisonName, x: top.map(r => r[comparison]), y: top.map(r => r.team), marker: { color: '#ffb020', size: 10, symbol: 'diamond' } });
             }
-            traces.push({ type: 'scatter', mode: 'markers', name: data.best ? 'Suggested' : 'Displayed assignment', x: top.map(r => r.team_geodesic_km), y: top.map(r => r.team), marker: { color: '#4cc9f0', size: 10 } });
+            traces.push({ type: 'scatter', mode: 'markers', name: best ? 'Suggested' : (sub ? 'Checked schedule' : 'Original 2026'), x: top.map(r => r.team_geodesic_km), y: top.map(r => r.team), marker: { color: best ? '#4cc9f0' : '#ffb020', size: 10 } });
             Plotly.newPlot('chart-m1-dumbbell', traces, {
-                ...PLOTLY_LAYOUT, showlegend: hasSub, legend: { ...PLOTLY_LAYOUT.legend, orientation: 'h', y: 1.09 },
+                ...PLOTLY_LAYOUT, showlegend: hasComparison, legend: { ...PLOTLY_LAYOUT.legend, orientation: 'h', y: 1.09 },
                 margin: { t: 28, r: 20, b: 50, l: 140 }, xaxis: { ...PLOTLY_LAYOUT.xaxis, title: 'Team Travel Distance (km)' }, yaxis: { ...PLOTLY_LAYOUT.yaxis, automargin: true }
             }, PLOTLY_CFG);
 
@@ -1062,6 +1113,7 @@
             document.getElementById('m1-ledger-wrap').innerHTML = renderTable(sched, [
                 { key: 'match_id', label: 'ID' }, { key: 'match_date', label: 'Date' }, { key: 'round', label: 'Round' },
                 { key: 'team1', label: 'Team 1' }, { key: 'team2', label: 'Team 2' },
+                { key: 'stadium_name', label: 'Stadium' },
                 { key: 'host_city', label: 'Host City' }, { key: 'regional_cluster', label: 'Region' }, { key: 'stadium_capacity', label: 'Seats', num: true }
             ]);
         }
@@ -1393,7 +1445,12 @@
             document.getElementById(id).addEventListener('change', loadModel3);
         });
 
-        loadModel1().catch(err => console.error(err));
+        loadModel1().catch(err => {
+            document.getElementById('m1-audit-banner').textContent = 'Could not load the original schedule. ' + err.message;
+        });
+        loadSpectatorMCOnly(appState.mcFans).catch(err => {
+            document.getElementById('m1-mc-summary').textContent = err.message;
+        });
     </script>
 </body>
 </html>

@@ -504,23 +504,28 @@ def _team_itinerary_paths(inputs: TournamentInputs, assignment: dict[int, str]) 
 
 
 def build_optimizer_payload(state: CockpitState, include_swaps: bool = False, *,
-                            submitted_assignment=None, submitted_label=None) -> dict[str, Any]:
+                            submitted_assignment=None, submitted_label=None,
+                            original_only: bool = False) -> dict[str, Any]:
     """Model 1 payload: Schedule Carbon Auditor state, team paths, city loads, and swaps."""
     with state._lock:
         inputs = state.inputs
-        best = state.best_run
-        ref = state.ref_run
-        ref_err = state.reference_error
+        best = None if original_only else state.best_run
+        ref = None if original_only else state.ref_run
+        ref_err = None if original_only else state.reference_error
 
+    official = load_official_openfootball_assignment(inputs)
     active_assignment = best.assignment if best is not None else submitted_assignment
     if active_assignment is None:
-        active_assignment = load_official_openfootball_assignment(inputs)
+        active_assignment = official
 
     active_schedule = build_schedule_output(inputs, active_assignment)
     active_schedule["match_date"] = active_schedule["match_date"].astype(str)
     active_schedule["group"] = active_schedule["group"].fillna("")
 
     merged_teams = team_travel_breakdown(inputs, active_assignment).copy()
+    if best is not None and submitted_assignment is None:
+        baseline = team_travel_breakdown(inputs, official).set_index("team")["team_geodesic_km"]
+        merged_teams["original_km"] = merged_teams["team"].map(baseline)
     submitted_eval: dict[str, Any] | None = None
     submitted_score: float | None = None
     swaps_list: list[dict[str, Any]] = []
@@ -556,9 +561,8 @@ def build_optimizer_payload(state: CockpitState, include_swaps: bool = False, *,
     ].merge(venue_counts, left_on=["stadium_id", "host_city"], right_on=["venue_id", "host_city"], how="left")
     venue_map_df["matches"] = venue_map_df["matches"].fillna(0).astype(int)
 
-    active_carbon = evaluate_assignment(inputs, active_assignment)["carbon"]
-    official = load_official_openfootball_assignment(inputs)
     official_audit = evaluate_assignment(inputs, official)
+    active_carbon = (official_audit if active_assignment == official else evaluate_assignment(inputs, active_assignment))["carbon"]
     return {
         "warnings": list(inputs.data_warnings),
         "minimum_rest_hours": inputs.minimum_rest_hours,
@@ -1239,7 +1243,7 @@ def make_handler(state: CockpitState) -> type[BaseHTTPRequestHandler]:
                         "venues": len(inputs.venues),
                     })
                 elif path == "/api/optimizer":
-                    self._send_json(build_optimizer_payload(state, include_swaps=False))
+                    self._send_json(build_optimizer_payload(state, original_only=qs.get("view") == ["original"]))
                 elif path == "/api/spectator-mc":
                     fans = int(qs.get("fans", ["6810966"])[0])
                     n_iter = int(qs.get("n", ["10000"])[0])
@@ -1290,7 +1294,12 @@ def make_handler(state: CockpitState) -> type[BaseHTTPRequestHandler]:
                 if path == "/api/optimize":
                     sec = max(5, min(60, int(body.get("time_limit_seconds", 20))))
                     with _SOLVER_SEMAPHORE:
-                        res: OptimizationResult = optimize_2026_schedule(state.inputs, time_limit_seconds=sec)
+                        with state._lock:
+                            inputs = state.inputs
+                            incumbent, reference = state.best_run, state.ref_run
+                        res: OptimizationResult = optimize_2026_schedule(
+                            inputs, time_limit_seconds=sec, interactive=True, incumbent=incumbent, reference=reference
+                        )
                     with state._lock:
                         if state.best_run is None or res.best_found.carbon_kg <= state.best_run.carbon_kg:
                             state.best_run = res.best_found

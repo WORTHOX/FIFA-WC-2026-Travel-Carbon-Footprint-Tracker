@@ -378,13 +378,18 @@ def _solve(inputs, time_limit_seconds, maximize, seed):
                      incumbent["carbon"]["total_kg"], None, elapsed)
 
 
-def optimize_2026_schedule(inputs: TournamentInputs, time_limit_seconds: int = 20) -> OptimizationResult:
+def optimize_2026_schedule(inputs: TournamentInputs, time_limit_seconds: int = 20, *,
+                           interactive: bool = False, incumbent: SolverRun | None = None,
+                           reference: SolverRun | None = None) -> OptimizationResult:
     """Search for low and high scenario emissions under identical booking rules."""
     seed = load_official_openfootball_assignment(inputs)
-    if not evaluate_assignment(inputs, seed)["feasible"]:
+    original_audit = evaluate_assignment(inputs, seed)
+    if not original_audit["feasible"]:
         seed = None
     low_seed = seed
-    if seed is not None:
+    if incumbent is not None and (seed is None or incumbent.carbon_kg < original_audit["carbon"]["total_kg"]):
+        low_seed = incumbent.assignment
+    if seed is not None and not interactive:
         matches = dict(zip(inputs.schedule.match_id, inputs.schedule.index))
         low_seed = seed.copy()
         while True:
@@ -394,9 +399,14 @@ def optimize_2026_schedule(inputs: TournamentInputs, time_limit_seconds: int = 2
             swap = swaps.iloc[0]
             a, b = matches[swap.match_a], matches[swap.match_b]
             low_seed[a], low_seed[b] = low_seed[b], low_seed[a]
-    best = _solve(inputs, time_limit_seconds, maximize=False, seed=low_seed)
+    # The cockpit shares one CP-SAT budget across both objectives when it
+    # has no audited reference. The offline job budgets each solve separately.
+    reference_seconds = time_limit_seconds // 2 if interactive and reference is None else 0
+    best = _solve(inputs, time_limit_seconds - reference_seconds, maximize=False, seed=low_seed)
+    if reference is not None:
+        return OptimizationResult(high_travel_reference=reference, best_found=best)
     try:
-        reference = _solve(inputs, time_limit_seconds, maximize=True, seed=seed)
+        reference = _solve(inputs, reference_seconds or time_limit_seconds, maximize=True, seed=seed)
     except RuntimeError as exc:
         return OptimizationResult(best_found=best, high_travel_reference=None, reference_error=str(exc))
     return OptimizationResult(high_travel_reference=reference, best_found=best)

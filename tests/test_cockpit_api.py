@@ -157,6 +157,21 @@ class TestCockpitServer(unittest.TestCase):
             self.skipTest(f"OR-Tools runtime unavailable here: {err}")
         solved = self._post_json("/api/optimize", {"time_limit_seconds": 5})
         self.assertIsNotNone(solved["best"])
+        original = self._get_json("/api/optimizer?view=original")
+        self.assertIsNone(original["best"])
+        self.assertIsNone(original["reference"])
+        self.assertEqual(original["active_carbon"], original["official_carbon"])
+        with urllib.request.urlopen(f"http://127.0.0.1:{self.port}/api/download?kind=official") as resp:
+            official_rows = list(csv.DictReader(io.StringIO(resp.read().decode())))
+        self.assertEqual(len(original["schedule_rows"]), 104)
+        self.assertEqual(
+            {r["match_id"]: r["venue_id"] for r in original["schedule_rows"]},
+            {r["match_id"]: r["venue_id"] for r in official_rows},
+        )
+        self.assertEqual(
+            {r["team"]: r["original_km"] for r in solved["team_breakdown"]},
+            {r["team"]: r["team_geodesic_km"] for r in original["team_breakdown"]},
+        )
         self.assertIn(solved["best"]["status"], ("FEASIBLE", "OPTIMAL", "SAVED_FEASIBLE", "FEASIBLE_INCUMBENT"))
         for city in solved["city_stage_load"]:
             self.assertGreaterEqual(city["total"], 4)
