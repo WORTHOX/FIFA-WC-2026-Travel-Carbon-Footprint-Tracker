@@ -312,6 +312,15 @@
             color: var(--text-muted);
             line-height: 1.35;
         }
+        .audience-context {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+            gap: 20px 36px;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border-line);
+        }
+        .audience-context .metric-value { font-size: 1.55rem; }
+        .audience-context a { color: var(--accent-cyan); }
 
         /* ── Borderless Chart Sections ── */
         .chart-grid {
@@ -506,7 +515,7 @@
                 <div class="page-eyebrow">Model 1 · 2026 Match Schedule Auditor</div>
                 <h1 class="page-title">How much travel carbon could a venue change save?</h1>
                 <p class="page-subtitle">
-                    Compare the reconstructed 2026 grounds with a schedule for the same fixtures and supporter cohort. Every suggested venue hosts 4–9 matches.
+                    Changing venues changes how far the teams and the fans following them travel. The schedule audit counts their journeys from home, between games and back home.
                 </p>
             </div>
 
@@ -543,28 +552,47 @@
 
             <div class="metric-strip">
                 <div class="metric-item">
-                    <span class="metric-label">Original 2026 travel CO₂e</span>
+                    <span class="metric-label">Original schedule · teams + following fans</span>
                     <span class="metric-value" id="m1-kpi-official">—</span>
-                    <span class="metric-sub" id="m1-kpi-official-sub">104 official grounds</span>
+                    <span class="metric-sub" id="m1-kpi-official-sub"></span>
                 </div>
                 <div class="metric-item">
                     <span class="metric-label" id="m1-kpi-best-label">Matches</span>
                     <span class="metric-value" id="m1-kpi-best">—</span>
-                    <span class="metric-sub" id="m1-kpi-best-sub">4–9 games per city</span>
+                    <span class="metric-sub" id="m1-kpi-best-sub"></span>
                 </div>
                 <div class="metric-item">
                     <span class="metric-label" id="m1-kpi-audit-label">Team travel CO₂e</span>
                     <span class="metric-value" id="m1-kpi-audit">—</span>
-                    <span class="metric-sub" id="m1-kpi-audit-sub">Or checked CSV score</span>
+                    <span class="metric-sub" id="m1-kpi-audit-sub"></span>
                 </div>
                 <div class="metric-item">
-                    <span class="metric-label">Supporter travel CO₂e</span>
+                    <span class="metric-label" id="m1-kpi-fan-label">Following fans · original schedule</span>
                     <span class="metric-value" id="m1-kpi-fan">—</span>
-                    <span class="metric-sub" id="m1-kpi-fan-sub">6.81M attendees</span>
+                    <span class="metric-sub" id="m1-kpi-fan-sub"></span>
                 </div>
             </div>
 
             <p id="m1-scenario" class="chart-caption"></p>
+            <section class="audience-context" aria-label="Tournament-wide estimates">
+                <div class="metric-item">
+                    <span class="metric-label">All spectators · travel to the tournament and home</span>
+                    <span class="metric-value" id="m1-audience-total">—</span>
+                    <span class="metric-sub" id="m1-audience-basis">Loading attendance estimate…</span>
+                    <span class="metric-sub">This audience overlaps with the following fans above. Adding both figures would count some journeys twice.</span>
+                    <div class="control-group" role="group" aria-label="Attendance assumption">
+                        <button class="btn btn-surface btn-active-pill mc-basis-btn" data-fans="6810966" type="button">6.81M match visits · FIFA</button>
+                        <button class="btn btn-surface mc-basis-btn" data-fans="6000000" type="button">6.00M match visits · early estimate</button>
+                    </div>
+                    <span class="metric-sub">Official attendance source · <a href="https://inside.fifa.com/en/tournament-organisation/fifa-world-cup-2026-by-the-numbers/fan-experience">FIFA’s fan experience report</a></span>
+                </div>
+                <div class="metric-item">
+                    <span class="metric-label">Independent estimate · whole tournament</span>
+                    <span class="metric-value">≈ 7.8 Mt CO₂e</span>
+                    <span class="metric-sub">Greenly estimated 6.82 Mt CO₂e from spectator travel, assuming one match per visitor. Its tournament total also covers team flights, stadiums, hotels and other activities. <a href="https://greenly.earth/en-gb/leaf-media/data-stories/fifa-world-cup-2026whats-the-real-carbon-footprint">Greenly’s 2026 estimate</a></span>
+                </div>
+            </section>
+            <p class="chart-caption">CO₂e means carbon dioxide equivalent. Schedule figures are rounded to the nearest metric tonne (t). One tonne is 1,000 kg. One megatonne (Mt) is 1 million tonnes.</p>
             <div id="m1-swaps-panel" class="table-section" style="display:none;">
                 <div class="table-head">
                     <h2 class="table-title">Venue swaps that save modeled CO₂e</h2>
@@ -601,11 +629,7 @@
 
                 <div class="chart-section">
                     <div class="chart-head">
-                        <span class="chart-title">Separate attendance scenario · round trips</span>
-                        <div class="control-group" style="gap:8px;">
-                            <button class="btn btn-surface btn-active-pill mc-basis-btn" data-fans="6810966" style="height:32px; padding:0 10px; font-size:0.84rem;" type="button">6.81M Official</button>
-                            <button class="btn btn-surface mc-basis-btn" data-fans="6000000" style="height:32px; padding:0 10px; font-size:0.84rem;" type="button">6.00M Early</button>
-                        </div>
+                        <span class="chart-title">All spectators · variation in round-trip emissions</span>
                     </div>
                     <div class="chart-canvas" id="chart-m1-mc"></div>
                     <p class="chart-caption" id="m1-mc-summary">Loading spectator uncertainty range...</p>
@@ -1001,7 +1025,7 @@
         }
 
         function renderModel1Optimizer(data) {
-            const tonnes = kg => fmt(Math.round(kg / 1000)) + ' t';
+            const tonnes = kg => fmt(Math.round(kg / 1000)) + ' t CO₂e';
             const official = data.official_carbon;
             const active = data.active_carbon;
             const scenario = data.scenario;
@@ -1009,18 +1033,21 @@
             const sub = data.submitted;
             document.getElementById('m1-kpi-official').textContent = tonnes(official.total_kg);
             document.getElementById('m1-kpi-official-sub').textContent = fmt(data.official_2026_km) + ' inter-match team km';
-            document.getElementById('m1-kpi-best-label').textContent = best ? 'Suggested schedule CO₂e' : 'Matches';
+            document.getElementById('m1-kpi-best-label').textContent = best ? 'Suggested schedule · teams + following fans' : 'Matches';
             document.getElementById('m1-kpi-best').textContent = best ? tonnes(best.carbon_kg) : fmt(data.schedule_rows.length);
             document.getElementById('m1-kpi-best-sub').textContent = best ? fmt(best.distance_km) + ' inter-match team km' :
                 fmt(new Set(data.schedule_rows.map(r => r.venue_id)).size) + ' host venues';
             document.getElementById('m1-kpi-fan').textContent = tonnes(active.supporter_kg);
+            document.getElementById('m1-kpi-fan-label').textContent = 'Following fans · ' +
+                (best ? 'suggested schedule' : sub ? 'checked schedule' : 'original schedule');
             document.getElementById('m1-kpi-fan-sub').textContent =
                 tonnes(active.supporter_access_kg) + ' arrival/return · ' + tonnes(active.supporter_intermatch_kg) + ' between games';
             document.getElementById('m1-best-download').hidden = !best;
             document.getElementById('m1-ref-download').hidden = !data.reference;
             document.getElementById('m1-ledger-title').textContent = best ? 'Suggested 2026 match schedule' :
                 (sub ? 'Checked match schedule' : 'Original 2026 match schedule');
-            document.getElementById('m1-scenario').textContent = scenarioText(scenario) +
+            document.getElementById('m1-scenario').textContent = 'The schedule audit includes ' +
+                fmt(data.team_breakdown.length) + ' teams and ' + fmt(scenario.unique_supporters) + ' following fans. ' + scenarioText(scenario) +
                 (best ? ' Displayed schedule: ' + best.status + '. Carbon bound: ' +
                  (best.best_bound_kg == null ? 'unavailable' : tonnes(best.best_bound_kg)) + '.' : '');
             const banner = document.getElementById('m1-audit-banner');
@@ -1033,16 +1060,16 @@
                 auditKpi.textContent = sub.score_0_100 == null ? 'Unscored' : fmt(sub.score_0_100) + ' / 100';
                 detail.textContent = 'Relative to suggested and high-carbon reference assignments';
                 banner.textContent = sub.label + ' · ' + tonnes(sub.carbon.total_kg) +
-                    ' CO₂e (' + tonnes(sub.carbon.team_kg) + ' teams, ' + tonnes(sub.carbon.supporter_kg) +
-                    ' supporters). ' + (sub.feasible ? 'Passes current planning rules.' : sub.violations.slice(0, 4).join(' · '));
+                    ' (' + tonnes(sub.carbon.team_kg) + ' teams, ' + tonnes(sub.carbon.supporter_kg) +
+                    ' following fans). ' + (sub.feasible ? 'Passes current planning rules.' : sub.violations.slice(0, 4).join(' · '));
                 banner.classList.add(sub.feasible ? 'ok' : 'error');
             } else if (best) {
                 label.textContent = 'Carbon saved vs reconstructed grounds';
                 const comparable = data.official_feasible;
                 auditKpi.textContent = comparable ? tonnes(official.total_kg - best.carbon_kg) : '—';
-                detail.textContent = comparable ? ((1 - best.carbon_kg / official.total_kg) * 100).toFixed(1) + '% of scenario emissions' : '';
+                detail.textContent = comparable ? ((1 - best.carbon_kg / official.total_kg) * 100).toFixed(1) + '% of team and following-fan emissions' : '';
                 banner.textContent = 'Best known schedule · ' + tonnes(active.team_kg) + ' team travel + ' +
-                    tonnes(active.supporter_kg) + ' supporter travel.';
+                    tonnes(active.supporter_kg) + ' following-fan travel.';
             } else {
                 label.textContent = 'Team travel CO₂e';
                 auditKpi.textContent = tonnes(official.team_kg);
@@ -1058,8 +1085,8 @@
                     { key: 'stage', label: 'Stage' },
                     { key: 'match_a', label: 'Match A' }, { key: 'from_city_a', label: 'Current A' }, { key: 'to_city_a', label: 'Swap To' },
                     { key: 'match_b', label: 'Match B' }, { key: 'from_city_b', label: 'Current B' }, { key: 'to_city_b', label: 'Swap To' },
-                    { key: 'carbon_kg_saved', label: 'CO₂e saved (kg)', num: true },
-                    { key: 'team_travel_km_saved', label: 'Km Saved', num: true }
+                    { key: 'carbon_kg_saved', label: 'Emissions saved (kg CO₂e)', num: true },
+                    { key: 'team_travel_km_saved', label: 'Team distance saved (km)', num: true }
                 ]);
             } else {
                 swapsPanel.style.display = 'none';
@@ -1150,17 +1177,33 @@
 
         async function loadSpectatorMCOnly(fans) {
             appState.mcFans = fans;
-            document.querySelectorAll('.mc-basis-btn').forEach(b => b.classList.toggle('btn-active-pill', Number(b.dataset.fans) === fans));
-            const mc = await fetchJSON(`/api/spectator-mc?fans=${fans}&n=10000`);
-            renderModel1MC(mc);
+            document.querySelectorAll('.mc-basis-btn').forEach(b => {
+                const selected = Number(b.dataset.fans) === fans;
+                b.classList.toggle('btn-active-pill', selected);
+                b.setAttribute('aria-pressed', String(selected));
+            });
+            try {
+                const mc = await fetchJSON(`/api/spectator-mc?fans=${fans}&n=10000`);
+                if (appState.mcFans === fans) renderModel1MC(mc);
+            } catch (error) {
+                if (appState.mcFans !== fans) return;
+                document.getElementById('m1-audience-total').textContent = 'Unavailable';
+                document.getElementById('m1-audience-basis').textContent = 'Could not load the selected attendance estimate.';
+                document.getElementById('m1-mc-summary').textContent = error.message;
+                Plotly.purge('chart-m1-mc');
+            }
         }
 
         function renderModel1MC(mc) {
             const s = mc.summary || {};
+            document.getElementById('m1-audience-total').textContent = fmt(mc.point_total_mt) + ' Mt CO₂e';
+            document.getElementById('m1-audience-basis').textContent =
+                `${fmt(mc.total_fans_input)} match visits ÷ ${mc.matches_per_visitor} matches per person = ${fmt(mc.unique_visitors)} estimated visitors. Each makes one round trip.`;
             document.getElementById('m1-mc-summary').textContent =
-                `Attendance scenario: ${fmt(mc.unique_visitors)} estimated visitors at ${mc.matches_per_visitor} matches/person. Base: ${mc.point_total_mt} Mt · Median: ${s.median_mt} Mt · 95% scenario range: ${s.ci_low_mt}–${s.ci_high_mt} Mt across ${fmt(mc.n_iterations)} simulations (35% int'l air, 52% domestic air, 13% ground at 1.6 car occupancy).`;
+                `The middle 95% of ${fmt(mc.n_iterations)} simulations span ${s.ci_low_mt}–${s.ci_high_mt} Mt CO₂e. The median is ${s.median_mt} Mt CO₂e. The base estimate assumes 35% international air, 52% domestic air and 13% ground travel using a car with 1.6 occupants.`;
             Plotly.newPlot('chart-m1-mc', [{
-                type: 'bar', x: mc.histogram.centers, y: mc.histogram.counts, marker: { color: '#4cc9f0', opacity: 0.85 }
+                type: 'bar', x: mc.histogram.centers, y: mc.histogram.counts, marker: { color: '#4cc9f0', opacity: 0.85 },
+                hovertemplate: '%{x:.3f} Mt CO₂e · %{y} simulations<extra></extra>'
             }], {
                 ...PLOTLY_LAYOUT,
                 margin: { t: 38, r: 22, b: 54, l: 64 },
@@ -1172,9 +1215,9 @@
                     { type: 'line', x0: s.ci_high_mt, x1: s.ci_high_mt, y0: 0, y1: 1, yref: 'paper', line: { color: '#ea4335', width: 2, dash: 'dash' } }
                 ],
                 annotations: [
-                    { x: s.ci_low_mt, y: 1.04, yref: 'paper', xanchor: 'center', text: `P2.5: ${s.ci_low_mt}`, showarrow: false, font: { color: '#ea4335', size: 12 } },
-                    { x: s.median_mt, y: 1.04, yref: 'paper', xanchor: 'center', text: `Median: ${s.median_mt}`, showarrow: false, font: { color: '#4ade80', size: 12 } },
-                    { x: s.ci_high_mt, y: 1.04, yref: 'paper', xanchor: 'center', text: `P97.5: ${s.ci_high_mt}`, showarrow: false, font: { color: '#ea4335', size: 12 } }
+                    { x: s.ci_low_mt, y: 1.04, yref: 'paper', text: '2.5%', showarrow: false, font: { color: '#ea4335', size: 12 } },
+                    { x: s.median_mt, y: 1.04, yref: 'paper', text: 'Median', showarrow: false, font: { color: '#4ade80', size: 12 } },
+                    { x: s.ci_high_mt, y: 1.04, yref: 'paper', text: '97.5%', showarrow: false, font: { color: '#ea4335', size: 12 } }
                 ]
             }, PLOTLY_CFG);
         }
@@ -1450,9 +1493,7 @@
         loadModel1().catch(err => {
             document.getElementById('m1-audit-banner').textContent = 'Could not load the original schedule. ' + err.message;
         });
-        loadSpectatorMCOnly(appState.mcFans).catch(err => {
-            document.getElementById('m1-mc-summary').textContent = err.message;
-        });
+        loadSpectatorMCOnly(appState.mcFans);
     </script>
 </body>
 </html>
