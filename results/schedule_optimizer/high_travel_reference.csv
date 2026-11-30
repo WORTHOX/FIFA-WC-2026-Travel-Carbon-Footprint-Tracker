@@ -1,105 +1,105 @@
 match_number,match_date,match_time,round,group,team1,team2,city,stadium,timezone,schedule_status,match_id,venue_id,host_city,stadium_name,regional_cluster,stadium_capacity
-,2026-06-11,13:00 UTC-6,Matchday 1,Group A,Mexico,South Africa,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M001,VEN_11,New York / New Jersey,New York New Jersey Stadium,East,80663
-,2026-06-11,20:00 UTC-6,Matchday 1,Group A,South Korea,Czech Republic,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M002,VEN_09,Miami,Miami Stadium,East,64478
-,2026-06-18,12:00 UTC-4,Matchday 8,Group A,Czech Republic,South Africa,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M025,VEN_13,San Francisco Bay Area,San Francisco Bay Area Stadium,West,68827
-,2026-06-18,19:00 UTC-6,Matchday 8,Group A,Mexico,South Korea,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M028,VEN_05,Houston,Houston Stadium,Central,68777
-,2026-06-24,19:00 UTC-6,Matchday 14,Group A,Czech Republic,Mexico,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M053,VEN_01,Atlanta,Atlanta Stadium,East,68239
-,2026-06-24,19:00 UTC-6,Matchday 14,Group A,South Africa,South Korea,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M054,VEN_11,New York / New Jersey,New York New Jersey Stadium,East,80663
-,2026-06-12,15:00 UTC-4,Matchday 2,Group B,Canada,Bosnia & Herzegovina,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M003,VEN_07,Los Angeles,Los Angeles Stadium,West,70492
+,2026-06-11,13:00 UTC-6,Matchday 1,Group A,Mexico,South Africa,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M001,VEN_08,Mexico City,Mexico City Stadium,Central,80824
+,2026-06-11,20:00 UTC-6,Matchday 1,Group A,South Korea,Czech Republic,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M002,VEN_03,Dallas,Dallas Stadium,Central,70649
+,2026-06-18,12:00 UTC-4,Matchday 8,Group A,Czech Republic,South Africa,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M025,VEN_02,Boston,Boston Stadium,East,64146
+,2026-06-18,19:00 UTC-6,Matchday 8,Group A,Mexico,South Korea,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M028,VEN_16,Vancouver,BC Place Vancouver,West,52497
+,2026-06-24,19:00 UTC-6,Matchday 14,Group A,Czech Republic,Mexico,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M053,VEN_04,Guadalajara,Guadalajara Stadium,Central,45664
+,2026-06-24,19:00 UTC-6,Matchday 14,Group A,South Africa,South Korea,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M054,VEN_08,Mexico City,Mexico City Stadium,Central,80824
+,2026-06-12,15:00 UTC-4,Matchday 2,Group B,Canada,Bosnia & Herzegovina,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M003,VEN_14,Seattle,Seattle Stadium,West,66925
 ,2026-06-13,12:00 UTC-7,Matchday 3,Group B,Qatar,Switzerland,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M005,VEN_04,Guadalajara,Guadalajara Stadium,Central,45664
-,2026-06-18,12:00 UTC-7,Matchday 8,Group B,Switzerland,Bosnia & Herzegovina,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M026,VEN_02,Boston,Boston Stadium,East,64146
-,2026-06-18,15:00 UTC-7,Matchday 8,Group B,Canada,Qatar,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M027,VEN_10,Monterrey,Monterrey Stadium,Central,51243
-,2026-06-24,12:00 UTC-7,Matchday 14,Group B,Switzerland,Canada,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M050,VEN_13,San Francisco Bay Area,San Francisco Bay Area Stadium,West,68827
-,2026-06-24,12:00 UTC-7,Matchday 14,Group B,Bosnia & Herzegovina,Qatar,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M049,VEN_06,Kansas City,Kansas City Stadium,Central,69045
-,2026-06-13,18:00 UTC-4,Matchday 3,Group C,Brazil,Morocco,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M006,VEN_11,New York / New Jersey,New York New Jersey Stadium,East,80663
-,2026-06-13,21:00 UTC-4,Matchday 3,Group C,Haiti,Scotland,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M007,VEN_12,Philadelphia,Philadelphia Stadium,East,68324
-,2026-06-19,18:00 UTC-4,Matchday 9,Group C,Scotland,Morocco,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M030,VEN_07,Los Angeles,Los Angeles Stadium,West,70492
-,2026-06-19,20:30 UTC-4,Matchday 9,Group C,Brazil,Haiti,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M031,VEN_16,Vancouver,BC Place Vancouver,West,52497
-,2026-06-24,18:00 UTC-4,Matchday 14,Group C,Scotland,Brazil,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M052,VEN_03,Dallas,Dallas Stadium,Central,70649
-,2026-06-24,18:00 UTC-4,Matchday 14,Group C,Morocco,Haiti,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M051,VEN_02,Boston,Boston Stadium,East,64146
-,2026-06-12,18:00 UTC-7,Matchday 2,Group D,USA,Paraguay,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M004,VEN_16,Vancouver,BC Place Vancouver,West,52497
-,2026-06-13,21:00 UTC-7,Matchday 3,Group D,Australia,Turkey,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M008,VEN_15,Toronto,Toronto Stadium,East,43036
-,2026-06-19,12:00 UTC-7,Matchday 9,Group D,USA,Australia,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M029,VEN_01,Atlanta,Atlanta Stadium,East,68239
-,2026-06-19,20:00 UTC-7,Matchday 9,Group D,Turkey,Paraguay,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M032,VEN_06,Kansas City,Kansas City Stadium,Central,69045
-,2026-06-25,19:00 UTC-7,Matchday 15,Group D,Turkey,USA,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M060,VEN_10,Monterrey,Monterrey Stadium,Central,51243
-,2026-06-25,19:00 UTC-7,Matchday 15,Group D,Paraguay,Australia,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M059,VEN_16,Vancouver,BC Place Vancouver,West,52497
-,2026-06-14,12:00 UTC-5,Matchday 4,Group E,Germany,Curaçao,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M009,VEN_13,San Francisco Bay Area,San Francisco Bay Area Stadium,West,68827
-,2026-06-14,19:00 UTC-4,Matchday 4,Group E,Ivory Coast,Ecuador,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M011,VEN_14,Seattle,Seattle Stadium,West,66925
+,2026-06-18,12:00 UTC-7,Matchday 8,Group B,Switzerland,Bosnia & Herzegovina,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M026,VEN_09,Miami,Miami Stadium,East,64478
+,2026-06-18,15:00 UTC-7,Matchday 8,Group B,Canada,Qatar,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M027,VEN_08,Mexico City,Mexico City Stadium,Central,80824
+,2026-06-24,12:00 UTC-7,Matchday 14,Group B,Switzerland,Canada,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M050,VEN_02,Boston,Boston Stadium,East,64146
+,2026-06-24,12:00 UTC-7,Matchday 14,Group B,Bosnia & Herzegovina,Qatar,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M049,VEN_16,Vancouver,BC Place Vancouver,West,52497
+,2026-06-13,18:00 UTC-4,Matchday 3,Group C,Brazil,Morocco,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M006,VEN_13,San Francisco Bay Area,San Francisco Bay Area Stadium,West,68827
+,2026-06-13,21:00 UTC-4,Matchday 3,Group C,Haiti,Scotland,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M007,VEN_16,Vancouver,BC Place Vancouver,West,52497
+,2026-06-19,18:00 UTC-4,Matchday 9,Group C,Scotland,Morocco,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M030,VEN_11,New York / New Jersey,New York New Jersey Stadium,East,80663
+,2026-06-19,20:30 UTC-4,Matchday 9,Group C,Brazil,Haiti,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M031,VEN_06,Kansas City,Kansas City Stadium,Central,69045
+,2026-06-24,18:00 UTC-4,Matchday 14,Group C,Scotland,Brazil,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M052,VEN_05,Houston,Houston Stadium,Central,68777
+,2026-06-24,18:00 UTC-4,Matchday 14,Group C,Morocco,Haiti,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M051,VEN_07,Los Angeles,Los Angeles Stadium,West,70492
+,2026-06-12,18:00 UTC-7,Matchday 2,Group D,USA,Paraguay,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M004,VEN_09,Miami,Miami Stadium,East,64478
+,2026-06-13,21:00 UTC-7,Matchday 3,Group D,Australia,Turkey,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M008,VEN_02,Boston,Boston Stadium,East,64146
+,2026-06-19,12:00 UTC-7,Matchday 9,Group D,USA,Australia,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M029,VEN_13,San Francisco Bay Area,San Francisco Bay Area Stadium,West,68827
+,2026-06-19,20:00 UTC-7,Matchday 9,Group D,Turkey,Paraguay,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M032,VEN_07,Los Angeles,Los Angeles Stadium,West,70492
+,2026-06-25,19:00 UTC-7,Matchday 15,Group D,Turkey,USA,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M060,VEN_15,Toronto,Toronto Stadium,East,43036
+,2026-06-25,19:00 UTC-7,Matchday 15,Group D,Paraguay,Australia,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M059,VEN_10,Monterrey,Monterrey Stadium,Central,51243
+,2026-06-14,12:00 UTC-5,Matchday 4,Group E,Germany,Curaçao,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M009,VEN_06,Kansas City,Kansas City Stadium,Central,69045
+,2026-06-14,19:00 UTC-4,Matchday 4,Group E,Ivory Coast,Ecuador,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M011,VEN_07,Los Angeles,Los Angeles Stadium,West,70492
 ,2026-06-20,16:00 UTC-4,Matchday 10,Group E,Germany,Ivory Coast,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M034,VEN_09,Miami,Miami Stadium,East,64478
-,2026-06-20,19:00 UTC-5,Matchday 10,Group E,Ecuador,Curaçao,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M035,VEN_11,New York / New Jersey,New York New Jersey Stadium,East,80663
-,2026-06-25,16:00 UTC-4,Matchday 15,Group E,Curaçao,Ivory Coast,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M055,VEN_07,Los Angeles,Los Angeles Stadium,West,70492
-,2026-06-25,16:00 UTC-4,Matchday 15,Group E,Ecuador,Germany,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M056,VEN_14,Seattle,Seattle Stadium,West,66925
-,2026-06-14,15:00 UTC-5,Matchday 4,Group F,Netherlands,Japan,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M010,VEN_08,Mexico City,Mexico City Stadium,Central,80824
-,2026-06-14,20:00 UTC-6,Matchday 4,Group F,Sweden,Tunisia,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M012,VEN_05,Houston,Houston Stadium,Central,68777
-,2026-06-20,12:00 UTC-5,Matchday 10,Group F,Netherlands,Sweden,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M033,VEN_14,Seattle,Seattle Stadium,West,66925
+,2026-06-20,19:00 UTC-5,Matchday 10,Group E,Ecuador,Curaçao,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M035,VEN_14,Seattle,Seattle Stadium,West,66925
+,2026-06-25,16:00 UTC-4,Matchday 15,Group E,Curaçao,Ivory Coast,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M055,VEN_14,Seattle,Seattle Stadium,West,66925
+,2026-06-25,16:00 UTC-4,Matchday 15,Group E,Ecuador,Germany,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M056,VEN_11,New York / New Jersey,New York New Jersey Stadium,East,80663
+,2026-06-14,15:00 UTC-5,Matchday 4,Group F,Netherlands,Japan,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M010,VEN_10,Monterrey,Monterrey Stadium,Central,51243
+,2026-06-14,20:00 UTC-6,Matchday 4,Group F,Sweden,Tunisia,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M012,VEN_14,Seattle,Seattle Stadium,West,66925
+,2026-06-20,12:00 UTC-5,Matchday 10,Group F,Netherlands,Sweden,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M033,VEN_12,Philadelphia,Philadelphia Stadium,East,68324
 ,2026-06-20,22:00 UTC-6,Matchday 10,Group F,Tunisia,Japan,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M036,VEN_15,Toronto,Toronto Stadium,East,43036
-,2026-06-25,18:00 UTC-5,Matchday 15,Group F,Japan,Sweden,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M057,VEN_08,Mexico City,Mexico City Stadium,Central,80824
-,2026-06-25,18:00 UTC-5,Matchday 15,Group F,Tunisia,Netherlands,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M058,VEN_05,Houston,Houston Stadium,Central,68777
-,2026-06-15,12:00 UTC-7,Matchday 5,Group G,Belgium,Egypt,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M014,VEN_09,Miami,Miami Stadium,East,64478
-,2026-06-15,18:00 UTC-7,Matchday 5,Group G,Iran,New Zealand,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M016,VEN_02,Boston,Boston Stadium,East,64146
-,2026-06-21,12:00 UTC-7,Matchday 11,Group G,Belgium,Iran,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M038,VEN_13,San Francisco Bay Area,San Francisco Bay Area Stadium,West,68827
-,2026-06-21,18:00 UTC-7,Matchday 11,Group G,New Zealand,Egypt,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M040,VEN_16,Vancouver,BC Place Vancouver,West,52497
-,2026-06-26,20:00 UTC-7,Matchday 16,Group G,Egypt,Iran,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M065,VEN_12,Philadelphia,Philadelphia Stadium,East,68324
-,2026-06-26,20:00 UTC-7,Matchday 16,Group G,New Zealand,Belgium,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M066,VEN_02,Boston,Boston Stadium,East,64146
-,2026-06-15,12:00 UTC-4,Matchday 5,Group H,Spain,Cape Verde,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M013,VEN_07,Los Angeles,Los Angeles Stadium,West,70492
-,2026-06-15,18:00 UTC-4,Matchday 5,Group H,Saudi Arabia,Uruguay,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M015,VEN_06,Kansas City,Kansas City Stadium,Central,69045
-,2026-06-21,12:00 UTC-4,Matchday 11,Group H,Spain,Saudi Arabia,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M037,VEN_12,Philadelphia,Philadelphia Stadium,East,68324
-,2026-06-21,18:00 UTC-4,Matchday 11,Group H,Uruguay,Cape Verde,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M039,VEN_07,Los Angeles,Los Angeles Stadium,West,70492
-,2026-06-26,19:00 UTC-5,Matchday 16,Group H,Cape Verde,Saudi Arabia,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M063,VEN_15,Toronto,Toronto Stadium,East,43036
-,2026-06-26,18:00 UTC-6,Matchday 16,Group H,Uruguay,Spain,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M064,VEN_04,Guadalajara,Guadalajara Stadium,Central,45664
-,2026-06-16,15:00 UTC-4,Matchday 6,Group I,France,Senegal,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M017,VEN_10,Monterrey,Monterrey Stadium,Central,51243
-,2026-06-16,18:00 UTC-4,Matchday 6,Group I,Iraq,Norway,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M018,VEN_08,Mexico City,Mexico City Stadium,Central,80824
-,2026-06-22,17:00 UTC-4,Matchday 12,Group I,France,Iraq,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M042,VEN_03,Dallas,Dallas Stadium,Central,70649
-,2026-06-22,20:00 UTC-4,Matchday 12,Group I,Norway,Senegal,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M043,VEN_14,Seattle,Seattle Stadium,West,66925
+,2026-06-25,18:00 UTC-5,Matchday 15,Group F,Japan,Sweden,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M057,VEN_13,San Francisco Bay Area,San Francisco Bay Area Stadium,West,68827
+,2026-06-25,18:00 UTC-5,Matchday 15,Group F,Tunisia,Netherlands,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M058,VEN_03,Dallas,Dallas Stadium,Central,70649
+,2026-06-15,12:00 UTC-7,Matchday 5,Group G,Belgium,Egypt,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M014,VEN_11,New York / New Jersey,New York New Jersey Stadium,East,80663
+,2026-06-15,18:00 UTC-7,Matchday 5,Group G,Iran,New Zealand,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M016,VEN_09,Miami,Miami Stadium,East,64478
+,2026-06-21,12:00 UTC-7,Matchday 11,Group G,Belgium,Iran,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M038,VEN_02,Boston,Boston Stadium,East,64146
+,2026-06-21,18:00 UTC-7,Matchday 11,Group G,New Zealand,Egypt,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M040,VEN_13,San Francisco Bay Area,San Francisco Bay Area Stadium,West,68827
+,2026-06-26,20:00 UTC-7,Matchday 16,Group G,Egypt,Iran,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M065,VEN_04,Guadalajara,Guadalajara Stadium,Central,45664
+,2026-06-26,20:00 UTC-7,Matchday 16,Group G,New Zealand,Belgium,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M066,VEN_09,Miami,Miami Stadium,East,64478
+,2026-06-15,12:00 UTC-4,Matchday 5,Group H,Spain,Cape Verde,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M013,VEN_05,Houston,Houston Stadium,Central,68777
+,2026-06-15,18:00 UTC-4,Matchday 5,Group H,Saudi Arabia,Uruguay,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M015,VEN_01,Atlanta,Atlanta Stadium,East,68239
+,2026-06-21,12:00 UTC-4,Matchday 11,Group H,Spain,Saudi Arabia,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M037,VEN_16,Vancouver,BC Place Vancouver,West,52497
+,2026-06-21,18:00 UTC-4,Matchday 11,Group H,Uruguay,Cape Verde,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M039,VEN_03,Dallas,Dallas Stadium,Central,70649
+,2026-06-26,19:00 UTC-5,Matchday 16,Group H,Cape Verde,Saudi Arabia,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M063,VEN_12,Philadelphia,Philadelphia Stadium,East,68324
+,2026-06-26,18:00 UTC-6,Matchday 16,Group H,Uruguay,Spain,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M064,VEN_02,Boston,Boston Stadium,East,64146
+,2026-06-16,15:00 UTC-4,Matchday 6,Group I,France,Senegal,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M017,VEN_08,Mexico City,Mexico City Stadium,Central,80824
+,2026-06-16,18:00 UTC-4,Matchday 6,Group I,Iraq,Norway,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M018,VEN_10,Monterrey,Monterrey Stadium,Central,51243
+,2026-06-22,17:00 UTC-4,Matchday 12,Group I,France,Iraq,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M042,VEN_07,Los Angeles,Los Angeles Stadium,West,70492
+,2026-06-22,20:00 UTC-4,Matchday 12,Group I,Norway,Senegal,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M043,VEN_06,Kansas City,Kansas City Stadium,Central,69045
 ,2026-06-26,15:00 UTC-4,Matchday 16,Group I,Norway,France,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M061,VEN_06,Kansas City,Kansas City Stadium,Central,69045
-,2026-06-26,15:00 UTC-4,Matchday 16,Group I,Senegal,Iraq,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M062,VEN_09,Miami,Miami Stadium,East,64478
-,2026-06-16,20:00 UTC-5,Matchday 6,Group J,Argentina,Algeria,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M019,VEN_14,Seattle,Seattle Stadium,West,66925
-,2026-06-16,21:00 UTC-7,Matchday 6,Group J,Austria,Jordan,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M020,VEN_03,Dallas,Dallas Stadium,Central,70649
-,2026-06-22,12:00 UTC-5,Matchday 12,Group J,Argentina,Austria,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M041,VEN_02,Boston,Boston Stadium,East,64146
-,2026-06-22,20:00 UTC-7,Matchday 12,Group J,Jordan,Algeria,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M044,VEN_05,Houston,Houston Stadium,Central,68777
-,2026-06-27,21:00 UTC-5,Matchday 17,Group J,Algeria,Austria,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M071,VEN_07,Los Angeles,Los Angeles Stadium,West,70492
-,2026-06-27,21:00 UTC-5,Matchday 17,Group J,Jordan,Argentina,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M072,VEN_08,Mexico City,Mexico City Stadium,Central,80824
-,2026-06-17,12:00 UTC-5,Matchday 7,Group K,Portugal,DR Congo,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M021,VEN_16,Vancouver,BC Place Vancouver,West,52497
-,2026-06-17,20:00 UTC-6,Matchday 7,Group K,Uzbekistan,Colombia,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M024,VEN_11,New York / New Jersey,New York New Jersey Stadium,East,80663
-,2026-06-23,12:00 UTC-5,Matchday 13,Group K,Portugal,Uzbekistan,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M045,VEN_08,Mexico City,Mexico City Stadium,Central,80824
-,2026-06-23,20:00 UTC-6,Matchday 13,Group K,Colombia,DR Congo,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M048,VEN_04,Guadalajara,Guadalajara Stadium,Central,45664
-,2026-06-27,19:30 UTC-4,Matchday 17,Group K,Colombia,Portugal,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M069,VEN_11,New York / New Jersey,New York New Jersey Stadium,East,80663
-,2026-06-27,19:30 UTC-4,Matchday 17,Group K,DR Congo,Uzbekistan,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M070,VEN_03,Dallas,Dallas Stadium,Central,70649
-,2026-06-17,15:00 UTC-5,Matchday 7,Group L,England,Croatia,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M022,VEN_07,Los Angeles,Los Angeles Stadium,West,70492
-,2026-06-17,19:00 UTC-4,Matchday 7,Group L,Ghana,Panama,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M023,VEN_04,Guadalajara,Guadalajara Stadium,Central,45664
-,2026-06-23,16:00 UTC-4,Matchday 13,Group L,England,Ghana,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M046,VEN_09,Miami,Miami Stadium,East,64478
+,2026-06-26,15:00 UTC-4,Matchday 16,Group I,Senegal,Iraq,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M062,VEN_01,Atlanta,Atlanta Stadium,East,68239
+,2026-06-16,20:00 UTC-5,Matchday 6,Group J,Argentina,Algeria,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M019,VEN_16,Vancouver,BC Place Vancouver,West,52497
+,2026-06-16,21:00 UTC-7,Matchday 6,Group J,Austria,Jordan,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M020,VEN_07,Los Angeles,Los Angeles Stadium,West,70492
+,2026-06-22,12:00 UTC-5,Matchday 12,Group J,Argentina,Austria,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M041,VEN_08,Mexico City,Mexico City Stadium,Central,80824
+,2026-06-22,20:00 UTC-7,Matchday 12,Group J,Jordan,Algeria,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M044,VEN_09,Miami,Miami Stadium,East,64478
+,2026-06-27,21:00 UTC-5,Matchday 17,Group J,Algeria,Austria,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M071,VEN_10,Monterrey,Monterrey Stadium,Central,51243
+,2026-06-27,21:00 UTC-5,Matchday 17,Group J,Jordan,Argentina,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M072,VEN_14,Seattle,Seattle Stadium,West,66925
+,2026-06-17,12:00 UTC-5,Matchday 7,Group K,Portugal,DR Congo,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M021,VEN_13,San Francisco Bay Area,San Francisco Bay Area Stadium,West,68827
+,2026-06-17,20:00 UTC-6,Matchday 7,Group K,Uzbekistan,Colombia,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M024,VEN_05,Houston,Houston Stadium,Central,68777
+,2026-06-23,12:00 UTC-5,Matchday 13,Group K,Portugal,Uzbekistan,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M045,VEN_11,New York / New Jersey,New York New Jersey Stadium,East,80663
+,2026-06-23,20:00 UTC-6,Matchday 13,Group K,Colombia,DR Congo,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M048,VEN_12,Philadelphia,Philadelphia Stadium,East,68324
+,2026-06-27,19:30 UTC-4,Matchday 17,Group K,Colombia,Portugal,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M069,VEN_05,Houston,Houston Stadium,Central,68777
+,2026-06-27,19:30 UTC-4,Matchday 17,Group K,DR Congo,Uzbekistan,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M070,VEN_08,Mexico City,Mexico City Stadium,Central,80824
+,2026-06-17,15:00 UTC-5,Matchday 7,Group L,England,Croatia,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M022,VEN_04,Guadalajara,Guadalajara Stadium,Central,45664
+,2026-06-17,19:00 UTC-4,Matchday 7,Group L,Ghana,Panama,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M023,VEN_14,Seattle,Seattle Stadium,West,66925
+,2026-06-23,16:00 UTC-4,Matchday 13,Group L,England,Ghana,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M046,VEN_01,Atlanta,Atlanta Stadium,East,68239
 ,2026-06-23,19:00 UTC-4,Matchday 13,Group L,Panama,Croatia,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M047,VEN_15,Toronto,Toronto Stadium,East,43036
-,2026-06-27,17:00 UTC-4,Matchday 17,Group L,Panama,England,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M068,VEN_14,Seattle,Seattle Stadium,West,66925
-,2026-06-27,17:00 UTC-4,Matchday 17,Group L,Croatia,Ghana,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M067,VEN_13,San Francisco Bay Area,San Francisco Bay Area Stadium,West,68827
-73.0,2026-06-28,12:00 UTC-7,Round of 32,,South Africa,Canada,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M073,VEN_01,Atlanta,Atlanta Stadium,East,68239
-74.0,2026-06-29,16:30 UTC-4,Round of 32,,Germany,Paraguay,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M075,VEN_12,Philadelphia,Philadelphia Stadium,East,68324
-75.0,2026-06-29,19:00 UTC-6,Round of 32,,Netherlands,Morocco,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M076,VEN_04,Guadalajara,Guadalajara Stadium,Central,45664
-76.0,2026-06-29,12:00 UTC-5,Round of 32,,Brazil,Japan,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M074,VEN_02,Boston,Boston Stadium,East,64146
-77.0,2026-06-30,17:00 UTC-4,Round of 32,,France,Sweden,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M078,VEN_14,Seattle,Seattle Stadium,West,66925
-78.0,2026-06-30,12:00 UTC-5,Round of 32,,Ivory Coast,Norway,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M077,VEN_16,Vancouver,BC Place Vancouver,West,52497
-79.0,2026-06-30,19:00 UTC-6,Round of 32,,Mexico,Ecuador,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M079,VEN_01,Atlanta,Atlanta Stadium,East,68239
+,2026-06-27,17:00 UTC-4,Matchday 17,Group L,Panama,England,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M068,VEN_16,Vancouver,BC Place Vancouver,West,52497
+,2026-06-27,17:00 UTC-4,Matchday 17,Group L,Croatia,Ghana,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M067,VEN_07,Los Angeles,Los Angeles Stadium,West,70492
+73.0,2026-06-28,12:00 UTC-7,Round of 32,,South Africa,Canada,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M073,VEN_13,San Francisco Bay Area,San Francisco Bay Area Stadium,West,68827
+74.0,2026-06-29,16:30 UTC-4,Round of 32,,Germany,Paraguay,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M075,VEN_09,Miami,Miami Stadium,East,64478
+75.0,2026-06-29,19:00 UTC-6,Round of 32,,Netherlands,Morocco,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M076,VEN_12,Philadelphia,Philadelphia Stadium,East,68324
+76.0,2026-06-29,12:00 UTC-5,Round of 32,,Brazil,Japan,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M074,VEN_04,Guadalajara,Guadalajara Stadium,Central,45664
+77.0,2026-06-30,17:00 UTC-4,Round of 32,,France,Sweden,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M078,VEN_02,Boston,Boston Stadium,East,64146
+78.0,2026-06-30,12:00 UTC-5,Round of 32,,Ivory Coast,Norway,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M077,VEN_07,Los Angeles,Los Angeles Stadium,West,70492
+79.0,2026-06-30,19:00 UTC-6,Round of 32,,Mexico,Ecuador,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M079,VEN_16,Vancouver,BC Place Vancouver,West,52497
 80.0,2026-07-01,12:00 UTC-4,Round of 32,,England,DR Congo,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M080,VEN_08,Mexico City,Mexico City Stadium,Central,80824
-81.0,2026-07-01,17:00 UTC-7,Round of 32,,USA,Bosnia & Herzegovina,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M082,VEN_07,Los Angeles,Los Angeles Stadium,West,70492
-82.0,2026-07-01,13:00 UTC-7,Round of 32,,Belgium,Senegal,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M081,VEN_13,San Francisco Bay Area,San Francisco Bay Area Stadium,West,68827
-83.0,2026-07-02,19:00 UTC-4,Round of 32,,Portugal,Croatia,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M084,VEN_04,Guadalajara,Guadalajara Stadium,Central,45664
-84.0,2026-07-02,12:00 UTC-7,Round of 32,,Spain,Austria,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M083,VEN_16,Vancouver,BC Place Vancouver,West,52497
-85.0,2026-07-02,20:00 UTC-7,Round of 32,,Switzerland,Algeria,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M085,VEN_11,New York / New Jersey,New York New Jersey Stadium,East,80663
-86.0,2026-07-03,18:00 UTC-4,Round of 32,,Argentina,Cape Verde,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M087,VEN_10,Monterrey,Monterrey Stadium,Central,51243
-87.0,2026-07-03,20:30 UTC-5,Round of 32,,Colombia,Ghana,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M088,VEN_09,Miami,Miami Stadium,East,64478
+81.0,2026-07-01,17:00 UTC-7,Round of 32,,USA,Bosnia & Herzegovina,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M082,VEN_04,Guadalajara,Guadalajara Stadium,Central,45664
+82.0,2026-07-01,13:00 UTC-7,Round of 32,,Belgium,Senegal,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M081,VEN_14,Seattle,Seattle Stadium,West,66925
+83.0,2026-07-02,19:00 UTC-4,Round of 32,,Portugal,Croatia,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M084,VEN_09,Miami,Miami Stadium,East,64478
+84.0,2026-07-02,12:00 UTC-7,Round of 32,,Spain,Austria,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M083,VEN_01,Atlanta,Atlanta Stadium,East,68239
+85.0,2026-07-02,20:00 UTC-7,Round of 32,,Switzerland,Algeria,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M085,VEN_16,Vancouver,BC Place Vancouver,West,52497
+86.0,2026-07-03,18:00 UTC-4,Round of 32,,Argentina,Cape Verde,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M087,VEN_14,Seattle,Seattle Stadium,West,66925
+87.0,2026-07-03,20:30 UTC-5,Round of 32,,Colombia,Ghana,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M088,VEN_07,Los Angeles,Los Angeles Stadium,West,70492
 88.0,2026-07-03,13:00 UTC-5,Round of 32,,Australia,Egypt,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M086,VEN_02,Boston,Boston Stadium,East,64146
-89.0,2026-07-04,17:00 UTC-4,Round of 16,,Paraguay,France,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M090,VEN_16,Vancouver,BC Place Vancouver,West,52497
-90.0,2026-07-04,12:00 UTC-5,Round of 16,,Canada,Morocco,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M089,VEN_14,Seattle,Seattle Stadium,West,66925
-91.0,2026-07-05,16:00 UTC-4,Round of 16,,Brazil,Norway,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M091,VEN_08,Mexico City,Mexico City Stadium,Central,80824
-92.0,2026-07-05,18:00 UTC-6,Round of 16,,Mexico,England,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M092,VEN_02,Boston,Boston Stadium,East,64146
-93.0,2026-07-06,14:00 UTC-5,Round of 16,,Portugal,Spain,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M093,VEN_11,New York / New Jersey,New York New Jersey Stadium,East,80663
-94.0,2026-07-06,17:00 UTC-7,Round of 16,,USA,Belgium,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M094,VEN_09,Miami,Miami Stadium,East,64478
-95.0,2026-07-07,12:00 UTC-4,Round of 16,,Argentina,Egypt,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M095,VEN_13,San Francisco Bay Area,San Francisco Bay Area Stadium,West,68827
-96.0,2026-07-07,13:00 UTC-7,Round of 16,,Switzerland,Colombia,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M096,VEN_16,Vancouver,BC Place Vancouver,West,52497
-97.0,2026-07-09,16:00 UTC-4,Quarter-final,,France,Morocco,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M097,VEN_08,Mexico City,Mexico City Stadium,Central,80824
-98.0,2026-07-10,12:00 UTC-7,Quarter-final,,Spain,Belgium,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M098,VEN_13,San Francisco Bay Area,San Francisco Bay Area Stadium,West,68827
-99.0,2026-07-11,17:00 UTC-4,Quarter-final,,Norway,England,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M099,VEN_14,Seattle,Seattle Stadium,West,66925
-100.0,2026-07-11,20:00 UTC-5,Quarter-final,,Argentina,Switzerland,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M100,VEN_04,Guadalajara,Guadalajara Stadium,Central,45664
+89.0,2026-07-04,17:00 UTC-4,Round of 16,,Paraguay,France,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M090,VEN_13,San Francisco Bay Area,San Francisco Bay Area Stadium,West,68827
+90.0,2026-07-04,12:00 UTC-5,Round of 16,,Canada,Morocco,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M089,VEN_03,Dallas,Dallas Stadium,Central,70649
+91.0,2026-07-05,16:00 UTC-4,Round of 16,,Brazil,Norway,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M091,VEN_15,Toronto,Toronto Stadium,East,43036
+92.0,2026-07-05,18:00 UTC-6,Round of 16,,Mexico,England,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M092,VEN_14,Seattle,Seattle Stadium,West,66925
+93.0,2026-07-06,14:00 UTC-5,Round of 16,,Portugal,Spain,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M093,VEN_16,Vancouver,BC Place Vancouver,West,52497
+94.0,2026-07-06,17:00 UTC-7,Round of 16,,USA,Belgium,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M094,VEN_13,San Francisco Bay Area,San Francisco Bay Area Stadium,West,68827
+95.0,2026-07-07,12:00 UTC-4,Round of 16,,Argentina,Egypt,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M095,VEN_09,Miami,Miami Stadium,East,64478
+96.0,2026-07-07,13:00 UTC-7,Round of 16,,Switzerland,Colombia,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M096,VEN_02,Boston,Boston Stadium,East,64146
+97.0,2026-07-09,16:00 UTC-4,Quarter-final,,France,Morocco,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M097,VEN_07,Los Angeles,Los Angeles Stadium,West,70492
+98.0,2026-07-10,12:00 UTC-7,Quarter-final,,Spain,Belgium,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M098,VEN_04,Guadalajara,Guadalajara Stadium,Central,45664
+99.0,2026-07-11,17:00 UTC-4,Quarter-final,,Norway,England,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M099,VEN_08,Mexico City,Mexico City Stadium,Central,80824
+100.0,2026-07-11,20:00 UTC-5,Quarter-final,,Argentina,Switzerland,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M100,VEN_13,San Francisco Bay Area,San Francisco Bay Area Stadium,West,68827
 101.0,2026-07-14,14:00 UTC-5,Semi-final,,France,Spain,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M101,VEN_02,Boston,Boston Stadium,East,64146
 102.0,2026-07-15,15:00 UTC-4,Semi-final,,England,Argentina,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M102,VEN_11,New York / New Jersey,New York New Jersey Stadium,East,80663
-103.0,2026-07-18,17:00 UTC-4,Match for third place,,France,England,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M103,VEN_13,San Francisco Bay Area,San Francisco Bay Area Stadium,West,68827
+103.0,2026-07-18,17:00 UTC-4,Match for third place,,France,England,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M103,VEN_04,Guadalajara,Guadalajara Stadium,Central,45664
 104.0,2026-07-19,15:00 UTC-4,Final,,Spain,Argentina,,,,PRE_TOURNAMENT_SCHEDULE_BASELINE,M104,VEN_08,Mexico City,Mexico City Stadium,Central,80824

@@ -17,6 +17,7 @@ from typing import Any
 
 import pandas as pd
 
+from .event_impact import event_impact
 from .travel import TravelCosts, constrain_bookings, recovery_windows
 
 
@@ -242,11 +243,11 @@ def load_2026_inputs(project_root: Path = PROJECT_ROOT) -> TournamentInputs:
     if unknown_stages:
         raise ValueError("Capacity rule registry has no threshold for: " + ", ".join(unknown_stages))
 
-    costs = TravelCosts(project_root, distance_matrix, list(zip(venues.latitude, venues.longitude)), team_paths)
+    costs = TravelCosts(project_root, distance_matrix, list(zip(venues.latitude, venues.longitude)), team_paths, team_only=True)
     warnings = (
         "The reference grounds come from the packaged OpenFootball data for the listed fixtures.",
         "Knockout participants are treated as the listed fixture scenario; bracket-slot uncertainty is not modeled in this first slice.",
-        "Carbon estimates use a fixed supporter cohort, proxy home airports and modeled road or air legs.",
+        "Carbon estimates use proxy team home airports and modeled road or air legs.",
         "The 72-hour rule checks kickoff-to-kickoff intervals only; travel time and post-match recovery are not available.",
     )
     return TournamentInputs(
@@ -599,7 +600,7 @@ def _swap_tier(row: pd.Series, match_index: int, opening_index: int) -> str:
 
 
 def recommend_single_swaps(inputs: TournamentInputs, assignment: dict[int, str], limit: int = 10) -> pd.DataFrame:
-    """Suggest same-stage two-match venue swaps that reduce combined scenario emissions under the booking rules."""
+    """Suggest same-stage two-match venue swaps that reduce team travel emissions under the booking rules."""
     current = evaluate_assignment(inputs, assignment)
     if not current["feasible"]:
         return pd.DataFrame()
@@ -668,6 +669,25 @@ def recommend_single_swaps(inputs: TournamentInputs, assignment: dict[int, str],
     )
 
 
+def load_saved_run(inputs: TournamentInputs, csv_path: Path) -> SolverRun | None:
+    try:
+        frame = pd.read_csv(csv_path)
+        assignment = parse_submitted_assignment(inputs, frame)
+        ev = evaluate_assignment(inputs, assignment)
+        if not ev["feasible"] or ev["distance_km"] is None:
+            return None
+        return SolverRun(
+            assignment=assignment,
+            distance_km=int(ev["distance_km"]),
+            status="SAVED_FEASIBLE",
+            carbon_kg=ev["carbon"]["total_kg"],
+            best_bound_kg=None,
+            solve_seconds=0.0,
+        )
+    except (OSError, ValueError, KeyError):
+        return None
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Allocate 2026 matches to host venues with CP-SAT")
     parser.add_argument("--project-root", type=Path, default=PROJECT_ROOT)
@@ -676,10 +696,11 @@ def main() -> None:
     args = parser.parse_args()
 
     inputs = load_2026_inputs(args.project_root)
-    result = optimize_2026_schedule(inputs, args.time_limit_seconds)
+    incumbent = load_saved_run(inputs, args.output_dir / "optimized_schedule.csv")
+    result = optimize_2026_schedule(inputs, args.time_limit_seconds, incumbent=incumbent)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     report = {
-        "objective": "Combined team and following-supporter travel, kg CO2e",
+        "objective": "Team travel from home, between matches and back home, kg CO2e",
         "scenario": inputs.costs.assumptions,
         "time_limit_seconds_per_solve": args.time_limit_seconds,
         "reconstructed": evaluate_assignment(inputs, load_official_openfootball_assignment(inputs)),
@@ -695,6 +716,7 @@ def main() -> None:
         csv_bytes = build_schedule_output(inputs, run.assignment).to_csv(index=False).encode("utf-8")
         path.write_bytes(csv_bytes)
         report["schedules"][path.name] = {
+            "event_impact": event_impact(report["reconstructed"]["carbon"]["team_kg"], run.carbon_kg),
             "sha256": hashlib.sha256(csv_bytes).hexdigest(),
             "status": run.status,
             "best_bound_kg": run.best_bound_kg,

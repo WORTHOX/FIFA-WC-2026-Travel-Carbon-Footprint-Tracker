@@ -30,16 +30,10 @@ import numpy as np
 import pandas as pd
 
 from src.models.spectator_model import (
-    AVG_DOMESTIC_AIR_KM,
-    AVG_GROUND_KM,
-    AVG_INTL_DISTANCE_KM,
-    DOMESTIC_AIR_FACTOR,
-    DOMESTIC_AIR_FAN_PCT,
-    DOMESTIC_GROUND_FAN_PCT,
-    GROUND_FACTOR,
-    INTERNATIONAL_FAN_PCT,
-    INTL_AIR_FACTOR,
-    ROUND_TRIP_MULTIPLIER,
+    DOMESTIC_AIR_FACTOR, INTL_AIR_FACTOR, ROUND_TRIP_MULTIPLIER,
+)
+from src.optimization.event_impact import (
+    GROUND_KG_PER_PASSENGER_KM, OFFICIAL_MATCH_VISITS, event_impact, spectator_round_trips,
 )
 from src.optimization.travel import TravelCosts, constrain_bookings, recovery_windows
 from src.optimization.schedule_auditor import (
@@ -50,6 +44,7 @@ from src.optimization.schedule_auditor import (
     build_schedule_output,
     evaluate_assignment,
     load_2026_inputs,
+    load_saved_run,
     load_official_openfootball_assignment,
     optimize_2026_schedule,
     parse_submitted_assignment,
@@ -245,27 +240,8 @@ class CockpitState:
     def _hydrate_saved_runs(self) -> None:
         assert self._inputs is not None
         directory = self.project_root / "results/schedule_optimizer"
-        self.best_run = _run_from_saved_csv(self._inputs, directory / "optimized_schedule.csv")
-        self.ref_run = _run_from_saved_csv(self._inputs, directory / "high_travel_reference.csv")
-
-
-def _run_from_saved_csv(inputs: TournamentInputs, csv_path: Path) -> SolverRun | None:
-    try:
-        frame = pd.read_csv(csv_path)
-        assignment = parse_submitted_assignment(inputs, frame)
-        ev = evaluate_assignment(inputs, assignment)
-        if not ev["feasible"] or ev["distance_km"] is None:
-            return None
-        return SolverRun(
-            assignment=assignment,
-            distance_km=int(ev["distance_km"]),
-            status="SAVED_FEASIBLE",
-            carbon_kg=ev["carbon"]["total_kg"],
-            best_bound_kg=None,
-            solve_seconds=0.0,
-        )
-    except (OSError, ValueError, KeyError):
-        return None
+        self.best_run = load_saved_run(self._inputs, directory / "optimized_schedule.csv")
+        self.ref_run = load_saved_run(self._inputs, directory / "high_travel_reference.csv")
 
 
 def _haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
@@ -515,7 +491,7 @@ def build_optimizer_payload(state: CockpitState, include_swaps: bool = False, *,
         ref_err = None if original_only else state.reference_error
 
     official = load_official_openfootball_assignment(inputs)
-    active_assignment = best.assignment if best is not None else submitted_assignment
+    active_assignment = submitted_assignment if submitted_assignment is not None else (best.assignment if best else None)
     if active_assignment is None:
         active_assignment = official
 
@@ -524,7 +500,7 @@ def build_optimizer_payload(state: CockpitState, include_swaps: bool = False, *,
     active_schedule["group"] = active_schedule["group"].fillna("")
 
     merged_teams = team_travel_breakdown(inputs, active_assignment).copy()
-    if best is not None and submitted_assignment is None:
+    if best is not None or submitted_assignment is not None:
         baseline = team_travel_breakdown(inputs, official).set_index("team")["team_geodesic_km"]
         merged_teams["original_km"] = merged_teams["team"].map(baseline)
     submitted_eval: dict[str, Any] | None = None
@@ -533,6 +509,12 @@ def build_optimizer_payload(state: CockpitState, include_swaps: bool = False, *,
 
     if submitted_assignment is not None:
         submitted_eval = evaluate_assignment(inputs, submitted_assignment)
+        merged_teams["submitted_km"] = merged_teams["team_geodesic_km"]
+        if best is None:
+            merged_teams["delta_km"] = 0
+        else:
+            suggested = team_travel_breakdown(inputs, best.assignment).set_index("team")["team_geodesic_km"]
+            merged_teams["delta_km"] = merged_teams["submitted_km"] - merged_teams["team"].map(suggested)
         if (
             submitted_eval["feasible"]
             and best is not None
@@ -542,11 +524,6 @@ def build_optimizer_payload(state: CockpitState, include_swaps: bool = False, *,
             submitted_score = score_submitted_schedule(
                 submitted_eval["carbon"]["total_kg"], ref.carbon_kg, best.carbon_kg
             )
-        sub_df = team_travel_breakdown(inputs, submitted_assignment).rename(
-            columns={"team_geodesic_km": "submitted_km"}
-        )
-        merged_teams = merged_teams.merge(sub_df[["team", "submitted_km"]], on="team", how="left")
-        merged_teams["delta_km"] = merged_teams["submitted_km"] - merged_teams["team_geodesic_km"]
         if include_swaps and submitted_eval["feasible"]:
             swaps_df = recommend_single_swaps(inputs, submitted_assignment, limit=10)
             if not swaps_df.empty:
@@ -563,18 +540,27 @@ def build_optimizer_payload(state: CockpitState, include_swaps: bool = False, *,
     venue_map_df["matches"] = venue_map_df["matches"].fillna(0).astype(int)
 
     official_audit = evaluate_assignment(inputs, official)
-    active_carbon = (official_audit if active_assignment == official else evaluate_assignment(inputs, active_assignment))["carbon"]
+    if submitted_eval is not None:
+        active_carbon = submitted_eval["carbon"]
+    elif active_assignment == official:
+        active_carbon = official_audit["carbon"]
+    else:
+        active_carbon = evaluate_assignment(inputs, active_assignment)["carbon"]
     return {
         "warnings": list(inputs.data_warnings),
         "minimum_rest_hours": inputs.minimum_rest_hours,
         "minimum_venues": inputs.minimum_venues,
         "scenario": inputs.costs.assumptions,
         "active_carbon": active_carbon,
+        "event_impact": {
+            visits: event_impact(official_audit["carbon"]["team_kg"], active_carbon["team_kg"], visits)
+            for visits in (OFFICIAL_MATCH_VISITS, 6_000_000)
+        },
         "official_carbon": official_audit["carbon"],
         "official_feasible": official_audit["feasible"],
         "official_2026_km": official_audit["distance_km"],
         "official_team_co2e_tonnes": official_audit["carbon"]["team_kg"] / 1000,
-        "best_team_co2e_tonnes": active_carbon["team_kg"] / 1000 if best else None,
+        "best_team_co2e_tonnes": best.carbon_kg / 1000 if best else None,
         "best": {
             "distance_km": best.distance_km,
             "status": best.status,
@@ -622,7 +608,7 @@ def build_optimizer_payload(state: CockpitState, include_swaps: bool = False, *,
     }
 
 
-def compute_spectator_mc(total_fans: int = 6_810_966, n_iterations: int = 10_000, matches_per_visitor: float = 2.0) -> dict[str, Any]:
+def compute_spectator_mc(total_fans: int = OFFICIAL_MATCH_VISITS, n_iterations: int = 10_000, matches_per_visitor: float = 2.0) -> dict[str, Any]:
     """Model 1 spectator demand & Monte Carlo uncertainty ledger."""
     n_iterations = max(500, min(25_000, int(n_iterations)))
     total_fans = max(3_000_000, min(8_500_000, int(total_fans)))
@@ -630,27 +616,7 @@ def compute_spectator_mc(total_fans: int = 6_810_966, n_iterations: int = 10_000
     if not math.isfinite(matches_per_visitor) or matches_per_visitor < 1:
         raise ValueError("Matches per visitor must be finite and at least one")
     unique_visitors = round(total_fans / matches_per_visitor)
-    ground_pkm_factor = GROUND_FACTOR / 1.6  # Convert DEFRA per-vehicle car factor cleanly to per-passenger at 1.6 occupancy
-    segs_spec = [
-        ("International Air", INTERNATIONAL_FAN_PCT, AVG_INTL_DISTANCE_KM, INTL_AIR_FACTOR),
-        ("Domestic Air", DOMESTIC_AIR_FAN_PCT, AVG_DOMESTIC_AIR_KM, DOMESTIC_AIR_FACTOR),
-        ("Ground / Rail", DOMESTIC_GROUND_FAN_PCT, AVG_GROUND_KM, ground_pkm_factor),
-    ]
-    segments = []
-    for name, pct, dist_km, factor in segs_spec:
-        count = int(unique_visitors * pct)
-        co2_tonnes = (count * dist_km * factor * ROUND_TRIP_MULTIPLIER) / 1000.0
-        segments.append({
-            "segment": name,
-            "spectator_count": count,
-            "fan_pct": round(pct * 100, 1),
-            "avg_distance_km": dist_km,
-            "factor_kg_per_km": factor,
-            "total_co2e_mt": round(co2_tonnes / 1e6, 4),
-        })
-    total_mt = sum(s["total_co2e_mt"] for s in segments)
-    for s in segments:
-        s["co2_share_pct"] = round(100.0 * s["total_co2e_mt"] / total_mt, 1) if total_mt > 0 else 0.0
+    total_kg, segments = spectator_round_trips(unique_visitors)
 
     rng = np.random.default_rng(42)
     intl_pct = rng.uniform(0.30, 0.40, size=n_iterations)
@@ -670,7 +636,7 @@ def compute_spectator_mc(total_fans: int = 6_810_966, n_iterations: int = 10_000
         * (
             intl_pct * intl_dist * INTL_AIR_FACTOR
             + dom_air_pct * dom_dist * DOMESTIC_AIR_FACTOR
-            + ground_pct * grd_dist * ground_pkm_factor
+            + ground_pct * grd_dist * GROUND_KG_PER_PASSENGER_KM
         )
         * ROUND_TRIP_MULTIPLIER
         / 1e9
@@ -683,7 +649,7 @@ def compute_spectator_mc(total_fans: int = 6_810_966, n_iterations: int = 10_000
         "unique_visitors": unique_visitors,
         "matches_per_visitor": matches_per_visitor,
         "n_iterations": n_iterations,
-        "point_total_mt": round(total_mt, 3),
+        "point_total_mt": round(total_kg / 1e9, 3),
         "segments": segments,
         "summary": {
             "mean_mt": round(float(np.mean(mc_mt)), 3),

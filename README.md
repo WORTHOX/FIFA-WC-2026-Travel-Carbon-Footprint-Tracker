@@ -9,7 +9,7 @@
 
 Tracks and compares the **carbon footprint** of team and spectator travel across **five FIFA World Cups** (2010 South Africa → 2026 USA/CAN/MEX), using a Medallion Architecture data pipeline with Machine Learning optimization.
 
-**Provisional prior estimate:** Earlier project scenarios reported regional hub clustering savings of **~1.14 Mt CO₂e (−14.7%)**. This estimate is pending reconciliation of schedule feasibility, emissions-factor units, and spectator assumptions; it is not the output of the new CP-SAT venue optimizer.
+For the saved 2026 venue assignment, team travel falls by about 3,772 t CO₂e (11.58%). With audience travel and other event activities held fixed, that saves 0.0524% of the estimated tournament footprint. The dashboard recalculates these values for each new schedule. [Saved run and assumptions](results/schedule_optimizer/run_summary.json)
 
 ---
 
@@ -104,9 +104,9 @@ make app
 ### Run the 2026 Venue Assignment Optimizer
 The cockpit compares the reconstructed 2026 grounds, validated CSV venue assignments, and solver suggestions using the same travel scenario. Run `make optimize` to regenerate the feasible low- and high-carbon CSVs in `results/schedule_optimizer/`. The national planner also exports its first feasible reference schedule and its suggestion for the selected host, K and format.
 
-[Scenario settings](data/reference/travel_scenario.json) specify the minimum interval between stadium kickoffs (48 hours by default), illustrative home airports and a cohort of 1,000 repeat supporters per team. Restart the app and regenerate schedules after editing these settings. The national planner uses one host gateway for its unnamed teams and a fixed 18:00 UTC kickoff for template dates. Both models count one arrival, successive match journeys, and one return per cohort and delegation. They use the [project's factor table](data/reference/dim_emission_factors.csv), with coach/occupied car below 150 km, and charter/economy short-, medium- or long-haul air above that threshold. Ground distance uses a 1.2 multiplier. The objective sums kg CO₂e rounded per component per leg. Outputs are scenario estimates. Actual ticket-holder origins, rail timetables, base-camp detours and local matchday travel remain outside the calculation.
+Model 1 scores **team travel**. Each delegation travels from an illustrative home airport to its first venue, between its matches and home from its final venue. The solver uses coach travel below 150 km and charter flights for longer journeys. The model applies a 1.2 road distance multiplier and rounds each leg to kg CO₂e. Stadium kickoffs must be at least 48 hours apart. National bid planning retains its separate team-and-following-supporter scenario. [Scenario settings](data/reference/travel_scenario.json) · [Emissions factors](data/reference/dim_emission_factors.csv)
 
-The score compares combined scenario emissions between feasible endpoints. An unknown solver bound means the improvement has no optimality certificate. The separate attendance simulation assumes two matches per visitor by default and is excluded from the schedule score.
+The event comparison adds team travel for the selected schedule, spectator return trips for the selected attendance assumption (two match visits per person), and 932,104 t CO₂e for other event activities. The last figure is Greenly’s 7,767,543 t CO₂e estimate less its team and spectator travel entries. Audience travel and other activities are held fixed across venue assignments. The event percentage measures the contribution of team routing under those assumptions. Match-specific fan itineraries and changes in spectator behaviour are unknown. [Greenly’s 2026 estimate](https://greenly.earth/en-gb/leaf-media/data-stories/fifa-world-cup-2026whats-the-real-carbon-footprint)
 
 ---
 

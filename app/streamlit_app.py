@@ -28,7 +28,9 @@ PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
+from src.optimization.event_impact import event_impact
 from src.optimization.schedule_auditor import (
+    load_official_openfootball_assignment,
     INTERACTIVE_SEARCH_SECONDS,
     build_schedule_output,
     check_cp_sat_runtime,
@@ -697,7 +699,7 @@ with optimizer_tab:
     st.header("2026 Match-to-Venue Optimizer")
     st.markdown(
         "Assign 104 fixtures to 16 stadiums and minimize modeled travel emissions "
-        "for the teams and their following supporters."
+        "for the teams. Compare the resulting change with the estimated tournament footprint."
     )
 
     try:
@@ -772,11 +774,18 @@ with optimizer_tab:
             reference = result.high_travel_reference
             best = result.best_found
             metric_cols = st.columns(3)
-            metric_cols[0].metric("Suggested emissions", f"{best.carbon_kg / 1000:,.1f} t CO₂e")
+            metric_cols[0].metric("Suggested team emissions", f"{best.carbon_kg / 1000:,.1f} t CO₂e")
             metric_cols[1].metric("Team inter-match distance", f"{best.distance_km:,} km")
             if reference is not None:
                 metric_cols[2].metric("Saved vs high-carbon reference",
                                       f"{(reference.carbon_kg - best.carbon_kg) / 1000:,.1f} t CO₂e")
+            original_team = evaluate_assignment(optimizer_inputs, load_official_openfootball_assignment(optimizer_inputs))["carbon"]["team_kg"]
+            impact = event_impact(original_team, best.carbon_kg)
+            st.write(
+                f"Estimated event footprint: {impact['original_event_kg'] / 1000:,.0f} → "
+                f"{impact['compared_event_kg'] / 1000:,.0f} t CO₂e ({impact['event_reduction_pct']:.3f}% reduction). "
+                "Both schedules use the same estimated spectator round trips and other event activities."
+            )
             gap = best.relative_gap
             gap_text = f"{gap:.1%}" if gap is not None else "unavailable"
             st.caption(
@@ -852,7 +861,7 @@ with optimizer_tab:
                     )
                     st.subheader("Submitted schedule score")
                     score_text = f"{submitted_score:.0f} / 100" if submitted_score is not None else "Not scoreable"
-                    st.metric("Combined travel carbon score", score_text)
+                    st.metric("Team travel carbon score", score_text)
                     if reference is None:
                         st.caption("The score needs a feasible high-travel reference, which the solver did not find.")
                     elif submitted_score is None:
@@ -862,7 +871,7 @@ with optimizer_tab:
                         )
                     else:
                         st.caption(
-                            "The score uses the combined scenario CO₂e of the submitted, reference and suggested schedules."
+                            "The score uses the team travel CO₂e of the submitted, reference and suggested schedules."
                         )
                     submitted_teams = team_travel_breakdown(optimizer_inputs, submitted_assignment).rename(
                         columns={"team_geodesic_km": "submitted_km"}
@@ -894,8 +903,7 @@ with optimizer_tab:
                 st.subheader("Team travel by team")
                 st.dataframe(team_results, use_container_width=True, hide_index=True)
             st.info(
-                f"Scenario: {optimizer_inputs.costs.assumptions['supporters_per_team']:,} supporters per team, "
-                f"proxy home airports and a {optimizer_inputs.costs.hours} h minimum stadium kickoff interval."
+                f"Team travel uses proxy home airports and a {optimizer_inputs.costs.hours} h minimum stadium kickoff interval."
             )
 
 

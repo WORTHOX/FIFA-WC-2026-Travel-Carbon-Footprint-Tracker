@@ -6,9 +6,21 @@ from src.optimization.schedule_auditor import (
     evaluate_assignment, load_2026_inputs, load_official_openfootball_assignment, recommend_single_swaps,
 )
 from src.optimization.travel import Leg, TravelCosts, recovery_windows
+from src.optimization.event_impact import event_impact, spectator_round_trips
 
 
 class TravelScenarioTest(unittest.TestCase):
+    def test_event_comparison_counts_each_component_once_and_preserves_increases(self):
+        visitors = 3_405_483
+        fan_kg, modes = spectator_round_trips(visitors)
+        self.assertEqual(sum(mode["spectator_count"] for mode in modes), visitors)
+        self.assertEqual(sum(mode["total_kg"] for mode in modes), fan_kg)
+        impact = event_impact(32_573_680, 33_573_680)
+        self.assertEqual(impact["original_event_kg"], 32_573_680 + fan_kg + 932_104_000)
+        self.assertEqual(impact["compared_event_kg"], impact["original_event_kg"] + 1_000_000)
+        self.assertLess(impact["event_reduction_pct"], 0)
+        self.assertEqual(impact["offset_kg_per_visitor"], -1_000_000 / visitors)
+
     def test_exact_pitch_interval_is_allowed(self):
         start = datetime(2026, 6, 1, 22, tzinfo=timezone.utc)
         times = [start, start + timedelta(hours=48), start + timedelta(hours=47, minutes=59)]

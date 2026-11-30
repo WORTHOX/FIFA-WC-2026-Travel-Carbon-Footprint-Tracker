@@ -58,10 +58,10 @@ class Leg:
 class TravelCosts:
     """Each team's cohort enters once, follows that team's fixtures and returns once."""
 
-    def __init__(self, root: Path, distances, coordinates, teams, *, common_origin=None):
+    def __init__(self, root: Path, distances, coordinates, teams, *, common_origin=None, team_only=False):
         spec = json.loads((root / "data/reference/travel_scenario.json").read_text())
         self.hours = spec["pitch_interval_hours"]
-        followers = spec["supporters_per_team"]
+        followers = 0 if team_only else spec["supporters_per_team"]
         for setting in ("road_limit_km", "road_distance_multiplier", "car_occupancy"):
             if not math.isfinite(spec[setting]) or spec[setting] <= 0:
                 raise ValueError(f"{setting} must be finite and positive")
@@ -94,7 +94,7 @@ class TravelCosts:
         self.origin = {t: [leg(haversine_km(point, venue)) for venue in coordinates]
                        for t, point in points.items()}
         self.assumptions = {
-            "scenario": spec["scenario"], "supporters_per_team": followers,
+            "scenario": "Team travel" if team_only else spec["scenario"], "supporters_per_team": followers,
             "unique_supporters": followers * len(teams), "origin_basis": origin_basis,
             "origin_airports": origins, "pitch_interval_hours": self.hours,
             "road_limit_km": spec["road_limit_km"], "car_occupancy": spec["car_occupancy"],

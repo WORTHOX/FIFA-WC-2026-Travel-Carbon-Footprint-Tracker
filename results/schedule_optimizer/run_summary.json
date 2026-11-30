@@ -1,9 +1,9 @@
 {
-  "objective": "Combined team and following-supporter travel, kg CO2e",
+  "objective": "Team travel from home, between matches and back home, kg CO2e",
   "scenario": {
-    "scenario": "Following supporters v1",
-    "supporters_per_team": 1000,
-    "unique_supporters": 48000,
+    "scenario": "Team travel",
+    "supporters_per_team": 0,
+    "unique_supporters": 0,
     "origin_basis": "One illustrative home airport per team",
     "origin_airports": {
       "Mexico": "MEX",
@@ -67,55 +67,79 @@
     "violations": [],
     "distance_km": 196958,
     "carbon": {
-      "road_kg": 59955,
-      "air_kg": 246608319,
+      "road_kg": 622,
+      "air_kg": 32573058,
       "team_kg": 32573680,
-      "supporter_kg": 214094594,
-      "supporter_access_kg": 190541767,
-      "supporter_intermatch_kg": 23552827,
-      "total_kg": 246668274
+      "supporter_kg": 0,
+      "supporter_access_kg": 0,
+      "supporter_intermatch_kg": 0,
+      "total_kg": 32573680
     },
     "cross_cluster_groups": 7
   },
   "reference_error": null,
   "schedules": {
     "optimized_schedule.csv": {
-      "sha256": "ce419f274e2743aa7d74172416c6eefc81bfea8fa37033f01eb925e5157c94ac",
+      "event_impact": {
+        "original_team_kg": 32573680,
+        "compared_team_kg": 28801311,
+        "spectator_kg": 6233237850,
+        "other_event_kg": 932104000,
+        "original_event_kg": 7197915530,
+        "compared_event_kg": 7194143161,
+        "saved_kg": 3772369,
+        "event_reduction_pct": 0.05240918685801805,
+        "team_reduction_pct": 11.581034135535193,
+        "offset_kg_per_visitor": 1.1077339102852664
+      },
+      "sha256": "3180d372ddec2e91ea7a34c0397da0fc46f6ea757182f77338182559fd66fa4b",
       "status": "FEASIBLE",
-      "best_bound_kg": 184861046,
-      "relative_gap": 0.16268959989775142,
-      "solve_seconds": 20.203598416992463,
+      "best_bound_kg": 24193098,
+      "relative_gap": 0.16000011249487914,
+      "solve_seconds": 20.27651220804546,
       "feasible": true,
       "violations": [],
-      "distance_km": 170597,
+      "distance_km": 135903,
       "carbon": {
-        "road_kg": 75512,
-        "air_kg": 220704077,
-        "team_kg": 29255153,
-        "supporter_kg": 191524436,
-        "supporter_access_kg": 172417182,
-        "supporter_intermatch_kg": 19107254,
-        "total_kg": 220779589
+        "road_kg": 943,
+        "air_kg": 28800368,
+        "team_kg": 28801311,
+        "supporter_kg": 0,
+        "supporter_access_kg": 0,
+        "supporter_intermatch_kg": 0,
+        "total_kg": 28801311
       },
-      "cross_cluster_groups": 7
+      "cross_cluster_groups": 4
     },
     "high_travel_reference.csv": {
-      "sha256": "de060d84e2fe86989f0bf036512ee59c99fee796d2e6684789cd4b3048b3aad2",
+      "event_impact": {
+        "original_team_kg": 32573680,
+        "compared_team_kg": 46639245,
+        "spectator_kg": 6233237850,
+        "other_event_kg": 932104000,
+        "original_event_kg": 7197915530,
+        "compared_event_kg": 7211981095,
+        "saved_kg": -14065565,
+        "event_reduction_pct": -0.1954116430149327,
+        "team_reduction_pct": -43.18076741712941,
+        "offset_kg_per_visitor": -4.130270214239801
+      },
+      "sha256": "fdc3239491e515f97f0747101adf161c18cf82cebd0804f1fd0850c7ba7a75dc",
       "status": "FEASIBLE",
-      "best_bound_kg": 466854256,
-      "relative_gap": 0.3043421712417438,
-      "solve_seconds": 20.10341049998533,
+      "best_bound_kg": 61360102,
+      "relative_gap": 0.31563240356914013,
+      "solve_seconds": 20.143401834066026,
       "feasible": true,
       "violations": [],
-      "distance_km": 494058,
+      "distance_km": 471675,
       "carbon": {
-        "road_kg": 0,
-        "air_kg": 357923148,
-        "team_kg": 47281812,
-        "supporter_kg": 310641336,
-        "supporter_access_kg": 209257698,
-        "supporter_intermatch_kg": 101383638,
-        "total_kg": 357923148
+        "road_kg": 23,
+        "air_kg": 46639222,
+        "team_kg": 46639245,
+        "supporter_kg": 0,
+        "supporter_access_kg": 0,
+        "supporter_intermatch_kg": 0,
+        "total_kg": 46639245
       },
       "cross_cluster_groups": 12
     }

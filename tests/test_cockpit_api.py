@@ -141,6 +141,7 @@ class TestCockpitServer(unittest.TestCase):
         self.assertTrue(official["submitted"]["feasible"])
         self.assertEqual(official["submitted"]["violations"], [])
         self.assertGreater(len(official["swaps"]), 0)
+        self.assertEqual(official["event_impact"]["6810966"]["saved_kg"], 0)
 
         with urllib.request.urlopen(f"http://127.0.0.1:{self.port}/api/download?kind=optimized") as resp:
             csv_text = resp.read().decode("utf-8")
@@ -150,6 +151,7 @@ class TestCockpitServer(unittest.TestCase):
         )
         self.assertTrue(uploaded["submitted"]["feasible"])
         self.assertEqual(uploaded["submitted"]["label"], "opt.csv")
+        self.assertEqual(uploaded["event_impact"]["6810966"]["compared_team_kg"], uploaded["submitted"]["carbon"]["team_kg"])
 
     def test_invalid_search_budgets(self) -> None:
         for seconds in (5, 30, 60, 10.5, None, "20", True):
@@ -191,6 +193,13 @@ class TestCockpitServer(unittest.TestCase):
             start_kg = min(start_kg, initial["best"]["carbon_kg"])
         self.assertGreaterEqual(solved["search_savings_kg"], 0)
         self.assertEqual(start_kg - solved["best"]["carbon_kg"], solved["search_savings_kg"])
+        impact = solved["event_impact"]["6810966"]
+        self.assertEqual(solved["best"]["carbon_kg"], solved["active_carbon"]["team_kg"])
+        self.assertEqual(impact["original_team_kg"], solved["official_carbon"]["team_kg"])
+        self.assertEqual(impact["compared_team_kg"], solved["best"]["carbon_kg"])
+        self.assertEqual(impact["original_event_kg"] - impact["compared_event_kg"], impact["saved_kg"])
+        self.assertEqual(impact["saved_kg"], solved["event_impact"]["6000000"]["saved_kg"])
+        self.assertGreater(impact["original_event_kg"], solved["event_impact"]["6000000"]["original_event_kg"])
         original = self._get_json("/api/optimizer?view=original")
         self.assertIsNone(original["best"])
         self.assertIsNone(original["reference"])

@@ -513,9 +513,9 @@
         <section id="page-model1" class="model-page active">
             <div class="page-header">
                 <div class="page-eyebrow">Model 1 · 2026 Match Schedule Auditor</div>
-                <h1 class="page-title">How much travel carbon could a venue change save?</h1>
+                <h1 class="page-title">How much can team travel cut the World Cup footprint?</h1>
                 <p class="page-subtitle">
-                    Changing venues changes how far the teams and the fans following them travel. The schedule audit counts their journeys from home, between games and back home.
+                    Compare the original 104 fixtures with a venue plan that minimizes team travel emissions. Both event estimates use the same spectator attendance, travel mix and other event activities.
                 </p>
             </div>
 
@@ -552,24 +552,24 @@
 
             <div class="metric-strip">
                 <div class="metric-item">
-                    <span class="metric-label">Original schedule · teams + following fans</span>
+                    <span class="metric-label">Original event estimate</span>
                     <span class="metric-value" id="m1-kpi-official">—</span>
                     <span class="metric-sub" id="m1-kpi-official-sub"></span>
                 </div>
                 <div class="metric-item">
-                    <span class="metric-label" id="m1-kpi-best-label">Matches</span>
+                    <span class="metric-label" id="m1-kpi-best-label">Event with suggested schedule</span>
                     <span class="metric-value" id="m1-kpi-best">—</span>
                     <span class="metric-sub" id="m1-kpi-best-sub"></span>
                 </div>
                 <div class="metric-item">
-                    <span class="metric-label" id="m1-kpi-audit-label">Team travel CO₂e</span>
+                    <span class="metric-label" id="m1-kpi-audit-label">Event emissions saved</span>
                     <span class="metric-value" id="m1-kpi-audit">—</span>
                     <span class="metric-sub" id="m1-kpi-audit-sub"></span>
                 </div>
                 <div class="metric-item">
-                    <span class="metric-label" id="m1-kpi-fan-label">Following fans · original schedule</span>
-                    <span class="metric-value" id="m1-kpi-fan">—</span>
-                    <span class="metric-sub" id="m1-kpi-fan-sub"></span>
+                    <span class="metric-label" id="m1-impact-label">Team share of original event</span>
+                    <span class="metric-value" id="m1-impact-value">—</span>
+                    <span class="metric-sub" id="m1-impact-detail"></span>
                 </div>
             </div>
 
@@ -579,7 +579,7 @@
                     <span class="metric-label">All spectators · travel to the tournament and home</span>
                     <span class="metric-value" id="m1-audience-total">—</span>
                     <span class="metric-sub" id="m1-audience-basis">Loading attendance estimate…</span>
-                    <span class="metric-sub">This audience overlaps with the following fans above. Adding both figures would count some journeys twice.</span>
+                    <span class="metric-sub">This estimate covers one return trip per visitor. Fan journeys between matches are unknown. Their response to venue changes is outside this comparison.</span>
                     <div class="control-group" role="group" aria-label="Attendance assumption">
                         <button class="btn btn-surface btn-active-pill mc-basis-btn" data-fans="6810966" type="button">6.81M match visits · FIFA</button>
                         <button class="btn btn-surface mc-basis-btn" data-fans="6000000" type="button">6.00M match visits · early estimate</button>
@@ -587,9 +587,9 @@
                     <span class="metric-sub">Official attendance source · <a href="https://inside.fifa.com/en/tournament-organisation/fifa-world-cup-2026-by-the-numbers/fan-experience">FIFA’s fan experience report</a></span>
                 </div>
                 <div class="metric-item">
-                    <span class="metric-label">Independent estimate · whole tournament</span>
-                    <span class="metric-value">≈ 7.8 Mt CO₂e</span>
-                    <span class="metric-sub">Greenly estimated 6.82 Mt CO₂e from spectator travel, assuming one match per visitor. Its tournament total also covers team flights, stadiums, hotels and other activities. <a href="https://greenly.earth/en-gb/leaf-media/data-stories/fifa-world-cup-2026whats-the-real-carbon-footprint">Greenly’s 2026 estimate</a></span>
+                    <span class="metric-label">Other event activities · held fixed</span>
+                    <span class="metric-value" id="m1-other-event">—</span>
+                    <span class="metric-sub">We take Greenly’s 7.77 Mt CO₂e tournament estimate, remove its team and spectator travel entries, and use the remainder for stadiums, hotels, local transport and other activities. <a href="https://greenly.earth/en-gb/leaf-media/data-stories/fifa-world-cup-2026whats-the-real-carbon-footprint">Greenly’s 2026 estimate</a></span>
                 </div>
             </section>
             <p class="chart-caption">CO₂e means carbon dioxide equivalent. Schedule figures are rounded to the nearest metric tonne (t). One tonne is 1,000 kg. One megatonne (Mt) is 1 million tonnes.</p>
@@ -1024,57 +1024,61 @@
             finally { hideLoading(); }
         }
 
+        const tonnes = kg => fmt(Math.round(kg / 1000)) + ' t CO₂e';
+
+        function renderEventImpact() {
+            const data = appState.m1Optimizer;
+            if (!data) return;
+            const impact = data.event_impact[appState.mcFans];
+            const hasComparison = Boolean(data.submitted || data.best);
+            const feasible = !data.submitted || data.submitted.feasible;
+            const direction = impact.saved_kg < 0 ? 'increase' : 'reduction';
+            const percentage = value => fmt(Number(Math.abs(value).toFixed(3))) + '%';
+            document.getElementById('m1-kpi-official').textContent = tonnes(impact.original_event_kg);
+            document.getElementById('m1-kpi-official-sub').textContent = tonnes(impact.original_team_kg) + ' from team travel';
+            document.getElementById('m1-kpi-best-label').textContent = data.submitted ? 'Event with checked schedule' : 'Event with suggested schedule';
+            document.getElementById('m1-kpi-best').textContent = hasComparison ? tonnes(impact.compared_event_kg) : '—';
+            document.getElementById('m1-kpi-best-sub').textContent = hasComparison ? tonnes(impact.compared_team_kg) + ' from team travel' :
+                'Run a search or check a schedule to compare.';
+            document.getElementById('m1-kpi-audit-label').textContent = impact.saved_kg < 0 ? 'Event emissions increase' : 'Event emissions saved';
+            document.getElementById('m1-kpi-audit').textContent = hasComparison ? tonnes(Math.abs(impact.saved_kg)) : '—';
+            document.getElementById('m1-kpi-audit-sub').textContent = !hasComparison ? '' :
+                percentage(impact.event_reduction_pct) + ' event ' + direction + ' · ' + percentage(impact.team_reduction_pct) + ' team ' + direction;
+            const offset = hasComparison && feasible && impact.saved_kg > 0;
+            document.getElementById('m1-impact-label').textContent = offset ? 'Fan travel break-even' : 'Team share of original event';
+            document.getElementById('m1-impact-value').textContent = offset ?
+                fmt(Number(impact.offset_kg_per_visitor.toPrecision(3))) + ' kg CO₂e / visitor' :
+                percentage(100 * impact.original_team_kg / impact.original_event_kg);
+            document.getElementById('m1-impact-detail').textContent = offset ?
+                'An increase of this much per visitor would cancel the team savings.' :
+                'Upper limit on the event reduction from changing team travel alone.';
+            document.getElementById('m1-other-event').textContent = tonnes(impact.other_event_kg);
+        }
+
         function renderModel1Optimizer(data) {
-            const tonnes = kg => fmt(Math.round(kg / 1000)) + ' t CO₂e';
-            const official = data.official_carbon;
-            const active = data.active_carbon;
-            const scenario = data.scenario;
             const best = data.best;
             const sub = data.submitted;
-            document.getElementById('m1-kpi-official').textContent = tonnes(official.total_kg);
-            document.getElementById('m1-kpi-official-sub').textContent = fmt(data.official_2026_km) + ' inter-match team km';
-            document.getElementById('m1-kpi-best-label').textContent = best ? 'Suggested schedule · teams + following fans' : 'Matches';
-            document.getElementById('m1-kpi-best').textContent = best ? tonnes(best.carbon_kg) : fmt(data.schedule_rows.length);
-            document.getElementById('m1-kpi-best-sub').textContent = best ? fmt(best.distance_km) + ' inter-match team km' :
-                fmt(new Set(data.schedule_rows.map(r => r.venue_id)).size) + ' host venues';
-            document.getElementById('m1-kpi-fan').textContent = tonnes(active.supporter_kg);
-            document.getElementById('m1-kpi-fan-label').textContent = 'Following fans · ' +
-                (best ? 'suggested schedule' : sub ? 'checked schedule' : 'original schedule');
-            document.getElementById('m1-kpi-fan-sub').textContent =
-                tonnes(active.supporter_access_kg) + ' arrival/return · ' + tonnes(active.supporter_intermatch_kg) + ' between games';
+            const scheduleName = sub ? 'Checked' : best ? 'Suggested' : 'Original';
+            renderEventImpact();
             document.getElementById('m1-best-download').hidden = !best;
             document.getElementById('m1-ref-download').hidden = !data.reference;
-            document.getElementById('m1-ledger-title').textContent = best ? 'Suggested 2026 match schedule' :
-                (sub ? 'Checked match schedule' : 'Original 2026 match schedule');
-            document.getElementById('m1-scenario').textContent = 'The schedule audit includes ' +
-                fmt(data.team_breakdown.length) + ' teams and ' + fmt(scenario.unique_supporters) + ' following fans. ' + scenarioText(scenario) +
-                (best ? ' Displayed schedule: ' + best.status + '. Carbon bound: ' +
-                 (best.best_bound_kg == null ? 'unavailable' : tonnes(best.best_bound_kg)) + '.' : '');
+            document.getElementById('m1-ledger-title').textContent = scheduleName + ' 2026 match schedule';
+            document.getElementById('m1-scenario').textContent =
+                'Team travel includes one trip from a home airport, travel between matches and a return home for each of the ' +
+                fmt(data.team_breakdown.length) + ' teams. The model uses coaches below ' + data.scenario.road_limit_km +
+                ' km and charter flights for longer legs.' +
+                (best && !sub ? ' Solver status ' + best.status + '. Team emissions lower bound ' +
+                    (best.best_bound_kg == null ? 'unavailable' : tonnes(best.best_bound_kg)) + '.' : '');
             const banner = document.getElementById('m1-audit-banner');
             banner.className = 'status-line';
-            const auditKpi = document.getElementById('m1-kpi-audit');
-            const label = document.getElementById('m1-kpi-audit-label');
-            const detail = document.getElementById('m1-kpi-audit-sub');
             if (sub) {
-                label.textContent = 'Submitted carbon score';
-                auditKpi.textContent = sub.score_0_100 == null ? 'Unscored' : fmt(sub.score_0_100) + ' / 100';
-                detail.textContent = 'Relative to suggested and high-carbon reference assignments';
-                banner.textContent = sub.label + ' · ' + tonnes(sub.carbon.total_kg) +
-                    ' (' + tonnes(sub.carbon.team_kg) + ' teams, ' + tonnes(sub.carbon.supporter_kg) +
-                    ' following fans). ' + (sub.feasible ? 'Passes current planning rules.' : sub.violations.slice(0, 4).join(' · '));
+                const score = sub.score_0_100 == null ? '' : ' Team travel score ' + fmt(sub.score_0_100) + ' / 100.';
+                banner.textContent = sub.label + ' · ' + (sub.feasible ? 'Passes current planning rules.' + score :
+                    'Infeasible schedule. ' + sub.violations.slice(0, 4).join(' · '));
                 banner.classList.add(sub.feasible ? 'ok' : 'error');
-            } else if (best) {
-                label.textContent = 'Carbon saved vs reconstructed grounds';
-                const comparable = data.official_feasible;
-                auditKpi.textContent = comparable ? tonnes(official.total_kg - best.carbon_kg) : '—';
-                detail.textContent = comparable ? ((1 - best.carbon_kg / official.total_kg) * 100).toFixed(1) + '% of team and following-fan emissions' : '';
-                banner.textContent = 'Best known schedule · ' + tonnes(active.team_kg) + ' team travel + ' +
-                    tonnes(active.supporter_kg) + ' following-fan travel.';
             } else {
-                label.textContent = 'Team travel CO₂e';
-                auditKpi.textContent = tonnes(official.team_kg);
-                detail.textContent = 'Modeled for the original schedule';
-                banner.textContent = 'Original 2026 schedule · Venue assignments reconstructed from OpenFootball. Travel emissions are modeled estimates.';
+                banner.textContent = best ? 'Suggested venues for the same 104 fixtures.' :
+                    'Original 2026 schedule · Venue assignments reconstructed from OpenFootball.';
             }
 
             const swapsPanel = document.getElementById('m1-swaps-panel');
@@ -1093,13 +1097,13 @@
             }
 
             const rows = (data.team_breakdown || []).slice();
-            const comparison = sub ? 'submitted_km' : 'original_km';
-            const hasComparison = best != null && rows.some(r => r[comparison] != null);
+            const comparison = 'original_km';
+            const hasComparison = rows.some(r => r[comparison] != null);
             const rankBy = hasComparison ? comparison : 'team_geodesic_km';
             rows.sort((a, b) => b[rankBy] - a[rankBy]);
-            const comparisonName = sub ? 'Checked schedule' : 'Original 2026';
+            const comparisonName = 'Original 2026';
             document.getElementById('m1-team-caption').textContent = hasComparison ?
-                comparisonName + ' distances appear in gold and suggested distances in cyan.' :
+                comparisonName + ' distances appear in gold and the ' + scheduleName.toLowerCase() + ' distances in cyan.' :
                 (sub ? 'Distance traveled between games in the checked schedule.' :
                     'Distance traveled between games in the original 2026 venue assignment.');
             const top = rows.slice(0, 18).reverse();
@@ -1113,7 +1117,7 @@
             if (hasComparison) {
                 traces.push({ type: 'scatter', mode: 'markers', name: comparisonName, x: top.map(r => r[comparison]), y: top.map(r => r.team), marker: { color: '#ffb020', size: 10, symbol: 'diamond' } });
             }
-            traces.push({ type: 'scatter', mode: 'markers', name: best ? 'Suggested' : (sub ? 'Checked schedule' : 'Original 2026'), x: top.map(r => r.team_geodesic_km), y: top.map(r => r.team), marker: { color: best ? '#4cc9f0' : '#ffb020', size: 10 } });
+            traces.push({ type: 'scatter', mode: 'markers', name: scheduleName, x: top.map(r => r.team_geodesic_km), y: top.map(r => r.team), marker: { color: hasComparison ? '#4cc9f0' : '#ffb020', size: 10 } });
             Plotly.newPlot('chart-m1-dumbbell', traces, {
                 ...PLOTLY_LAYOUT, showlegend: hasComparison, legend: { ...PLOTLY_LAYOUT.legend, orientation: 'h', y: 1.09 },
                 margin: { t: 28, r: 20, b: 50, l: 140 }, xaxis: { ...PLOTLY_LAYOUT.xaxis, title: 'Team Travel Distance (km)' }, yaxis: { ...PLOTLY_LAYOUT.yaxis, automargin: true }
@@ -1177,6 +1181,7 @@
 
         async function loadSpectatorMCOnly(fans) {
             appState.mcFans = fans;
+            renderEventImpact();
             document.querySelectorAll('.mc-basis-btn').forEach(b => {
                 const selected = Number(b.dataset.fans) === fans;
                 b.classList.toggle('btn-active-pill', selected);
